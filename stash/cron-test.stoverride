@@ -1,0 +1,14 @@
+name: 'cron 存活测试'
+category: sign
+desc: |-
+    - 每分钟弹一条通知，收到就说明 Stash 的 cron 正常工作
+    - 验证完请删除
+cron:
+    script:
+        -   name: crontest
+            cron: '* * * * *'
+            timeout: 30
+script-providers:
+    crontest:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/crontest.js
+        interval: 86400
