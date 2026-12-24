@@ -1,0 +1,9 @@
+#!name=探针 webapi.qmai.cn
+#!desc=仅用于确认 Loon 能否拦截并注入该域名的请求，验证完请删除
+#!author=converted
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/probe.js") with tag="probe-qmai"
+
+[MITM]
+hostname = %APPEND% webapi.qmai.cn
