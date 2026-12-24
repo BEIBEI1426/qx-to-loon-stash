@@ -1,0 +1,17 @@
+name: '定时任务探针'
+category: sign
+desc: |-
+    - 每分钟触发一次，用来确认 Stash 的 cron 是否真的在跑
+    - 命中会在 qmai 上留一个 ?cronprobe=1 的请求，并弹通知
+http:
+    mitm:
+        - 'webapi.qmai.cn'
+cron:
+    script:
+        -   name: cronprobe
+            cron: '* * * * *'
+            timeout: 30
+script-providers:
+    cronprobe:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cron-probe.js
+        interval: 86400
