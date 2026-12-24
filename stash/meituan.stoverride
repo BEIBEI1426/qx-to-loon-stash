@@ -136,5 +136,5 @@ rules:
     - IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
 script-providers:
     meituan:
-        url: https://raw.githubusercontent.com/qx-placeholder/MT.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js
         interval: 86400

@@ -103,9 +103,9 @@ DOMAIN-SUFFIX, biz.weibo.com, REJECT
 
 [Rewrite]
 # ==== heiliao ====
-response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/hlwxx_remove_ads.js") with requires_body=true, tag="heiliao"
-response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)/ then script("https://raw.githubusercontent.com/qx-placeholder/hlwxx_remove_ads.js") with requires_body=true, tag="heiliao"
-response if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)/ then script("https://raw.githubusercontent.com/qx-placeholder/hlwxx_remove_ads.js") with requires_body=true, tag="heiliao"
+response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlwxx_remove_ads.js") with requires_body=true, tag="heiliao"
+response if ${url} ~= /^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlwxx_remove_ads.js") with requires_body=true, tag="heiliao"
+response if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlwxx_remove_ads.js") with requires_body=true, tag="heiliao"
 request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?$/ then reject(404)
 request if ${url} ~= /^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?$/ then reject(404)
@@ -120,14 +120,14 @@ request if ${url} ~= /^https?:\/\/static\.cloudflareinsights\.com\/beacon/ then 
 request if ${url} ~= /^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|gtm\.js)(?:\?.*)?$/ then reject(404)
 request if ${url} ~= /^https?:\/\/(?:www\.)?google-analytics\.com\// then reject(404)
 # ==== cmcc ====
-response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)/ then script("https://raw.githubusercontent.com/qx-placeholder/cmcc-ad-clean.js") with requires_body=true, tag="cmcc"
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-ad-clean.js") with requires_body=true, tag="cmcc"
 request if ${url} ~= /^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.png/ then reject_img(200)
 request if ${url} ~= /^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.html/ then reject(200)
 request if ${url} ~= /^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit/ then reject(404)
 # ==== xclean ====
-response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes)/ then script("https://raw.githubusercontent.com/qx-placeholder/XClean.js") with requires_body=true, tag="xclean"
-response if ${url} ~= /^https:\/\/x\.com\/(?!i\/api\/|sw\.js|manifest\.json)/ then script("https://raw.githubusercontent.com/qx-placeholder/XClean.js") with requires_body=true, tag="xclean"
-response if ${url} ~= /^https:\/\/abs\.twimg\.com\/x-web\/xchat\/embed\/(?:[a-f0-9]{40}\/)?assets\/isStringUnion-[A-Za-z0-9_-]+\.js(?:\?[^#]*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/XClean.js") with requires_body=true, tag="xclean"
+response if ${url} ~= /^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XClean.js") with requires_body=true, tag="xclean"
+response if ${url} ~= /^https:\/\/x\.com\/(?!i\/api\/|sw\.js|manifest\.json)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XClean.js") with requires_body=true, tag="xclean"
+response if ${url} ~= /^https:\/\/abs\.twimg\.com\/x-web\/xchat\/embed\/(?:[a-f0-9]{40}\/)?assets\/isStringUnion-[A-Za-z0-9_-]+\.js(?:\?[^#]*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XClean.js") with requires_body=true, tag="xclean"
 # ==== didi ====
 request if ${url} ~= /^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getMulti\?/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget/ then reject_dict(200)
@@ -158,31 +158,31 @@ request if ${url} ~= /^https?:\/\/api-htp\.beizi\.biz\/mb\/sdk0\/json(?:\?|$)/ t
 request if ${url} ~= /^https?:\/\/adservice\.sigmob\.cn\/(?:hb\/v2\/ad|ad\/v4)(?:\?|$)/ then reject(200)
 request if ${url} ~= /^https?:\/\/tm\.sigmob\.cn\/(?:waterfall\/v1|strategy\/v6)(?:\?|$)/ then reject(200)
 request if ${url} ~= /^https?:\/\/(?:mi|v2mi)\.gdt\.qq\.com\/(?:gdt_mview\.fcg|server_bidding2)(?:\?|$)/ then reject(200)
-response if ${url} ~= /^https:\/\/api\.hellobike\.com(?::443)?\/secretkey(?:\?|$)/ then script("https://raw.githubusercontent.com/qx-placeholder/easybike-ad.js") with requires_body=true, tag="hellobike"
-request if ${url} ~= /^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)/ then script("https://raw.githubusercontent.com/qx-placeholder/easybike-ad.js") with requires_body=true, tag="hellobike"
-response if ${url} ~= /^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)/ then script("https://raw.githubusercontent.com/qx-placeholder/easybike-ad.js") with requires_body=true, tag="hellobike"
-response if ${url} ~= /^https:\/\/taxiapi\.hellobike\.com(?::443)?\/api(?:\?|$)/ then script("https://raw.githubusercontent.com/qx-placeholder/easybike-ad.js") with requires_body=true, tag="hellobike"
+response if ${url} ~= /^https:\/\/api\.hellobike\.com(?::443)?\/secretkey(?:\?|$)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/easybike-ad.js") with requires_body=true, tag="hellobike"
+request if ${url} ~= /^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/easybike-ad.js") with requires_body=true, tag="hellobike"
+response if ${url} ~= /^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/easybike-ad.js") with requires_body=true, tag="hellobike"
+response if ${url} ~= /^https:\/\/taxiapi\.hellobike\.com(?::443)?\/api(?:\?|$)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/easybike-ad.js") with requires_body=true, tag="hellobike"
 # ==== pinduoduo ====
-response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\?/ then script("https://raw.githubusercontent.com/qx-placeholder/Pinduoduo.js") with requires_body=true, tag="pinduoduo"
-response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\// then script("https://raw.githubusercontent.com/qx-placeholder/Pinduoduo.js") with requires_body=true, tag="pinduoduo"
-response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather/ then script("https://raw.githubusercontent.com/qx-placeholder/Pinduoduo.js") with requires_body=true, tag="pinduoduo"
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\?/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Pinduoduo.js") with requires_body=true, tag="pinduoduo"
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Pinduoduo.js") with requires_body=true, tag="pinduoduo"
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Pinduoduo.js") with requires_body=true, tag="pinduoduo"
 # ==== txvideo ====
-request if ${url} ~= /^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/Txvideoad.js") with requires_body=true, tag="txvideo"
-response if ${url} ~= /^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/Txvideoad.js") with requires_body=true, tag="txvideo"
-response if ${url} ~= /^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/Txvideoad.js") with requires_body=true, tag="txvideo"
-response if ${url} ~= /^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/Txvideoad.js") with requires_body=true, tag="txvideo"
-response if ${url} ~= /^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/Txvideoad.js") with requires_body=true, tag="txvideo"
+request if ${url} ~= /^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Txvideoad.js") with requires_body=true, tag="txvideo"
+response if ${url} ~= /^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Txvideoad.js") with requires_body=true, tag="txvideo"
+response if ${url} ~= /^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Txvideoad.js") with requires_body=true, tag="txvideo"
+response if ${url} ~= /^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Txvideoad.js") with requires_body=true, tag="txvideo"
+response if ${url} ~= /^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Txvideoad.js") with requires_body=true, tag="txvideo"
 # ==== txsports ====
-response if ${url} ~= /^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js") with requires_body=true, tag="txsports"
-response if ${url} ~= /^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js") with requires_body=true, tag="txsports"
-response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js") with requires_body=true, tag="txsports"
-response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js") with requires_body=true, tag="txsports"
-response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js") with requires_body=true, tag="txsports"
-response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js") with requires_body=true, tag="txsports"
-response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js") with requires_body=true, tag="txsports"
-response if ${url} ~= /^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
 # ==== xhey ====
-response if ${url} ~= /^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)/ then script("https://raw.githubusercontent.com/qx-placeholder/xhey-ad-clean.js") with requires_body=true, tag="xhey"
+response if ${url} ~= /^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js") with requires_body=true, tag="xhey"
 request if ${url} ~= /^https?:\/\/(?:api|da|tk|adx)\.anythinktech\.com\// then reject(404)
 request if ${url} ~= /^https?:\/\/api\.toponadss\.com\// then reject(404)
 request if ${url} ~= /^https?:\/\/mobads(?:-logs)?\.baidu\.com\// then reject(404)
@@ -198,18 +198,18 @@ request if ${url} ~= /^https?:\/\/da\.statisticslinks\.com\/v1\/open\/da(?:\?.*)
 request if ${url} ~= /^https?:\/\/tk\.statisticslinks\.com\/v2\/open\/a_tk(?:\?.*)?$/ then reject(404)
 request if ${url} ~= /^https?:\/\/sdkquic\.e\.qq\.com\/launch(?:\?.*)?$/ then reject(404)
 request if ${url} ~= /^https?:\/\/als\.baidu\.com\/clog\/glog(?:\?.*)?$/ then reject(404)
-response if ${url} ~= /^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$/ then script("https://raw.githubusercontent.com/qx-placeholder/xhey-ad-clean.js") with requires_body=true, tag="xhey"
+response if ${url} ~= /^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js") with requires_body=true, tag="xhey"
 # ==== meituan ====
 request if ${url} ~= /^https?:\/\/(httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\// then reject(404)
 request if ${url} ~= /^http:\/\/103\.37\.155\.60\/fetch/ then reject(404)
-response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab/ then script("https://raw.githubusercontent.com/qx-placeholder/MT.js") with requires_body=true, tag="meituan"
-response if ${url} ~= /^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$)/ then script("https://raw.githubusercontent.com/qx-placeholder/MT.js") with requires_body=true, tag="meituan"
-response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display/ then script("https://raw.githubusercontent.com/qx-placeholder/MT.js") with requires_body=true, tag="meituan"
-response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword/ then script("https://raw.githubusercontent.com/qx-placeholder/MT.js") with requires_body=true, tag="meituan"
-response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\// then script("https://raw.githubusercontent.com/qx-placeholder/MT.js") with requires_body=true, tag="meituan"
-response if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/ then script("https://raw.githubusercontent.com/qx-placeholder/MT.js") with requires_body=true, tag="meituan"
-response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry/ then script("https://raw.githubusercontent.com/qx-placeholder/MT.js") with requires_body=true, tag="meituan"
-response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/ then script("https://raw.githubusercontent.com/qx-placeholder/MT.js") with requires_body=true, tag="meituan"
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js") with requires_body=true, tag="meituan"
+response if ${url} ~= /^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js") with requires_body=true, tag="meituan"
+response if ${url} ~= /^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js") with requires_body=true, tag="meituan"
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js") with requires_body=true, tag="meituan"
+response if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js") with requires_body=true, tag="meituan"
+response if ${url} ~= /^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js") with requires_body=true, tag="meituan"
+response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js") with requires_body=true, tag="meituan"
+response if ${url} ~= /^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js") with requires_body=true, tag="meituan"
 # ==== guazi ====
 request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/splashInfo/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/noticeInfo/ then reject_dict(200)
@@ -228,18 +228,18 @@ request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/liveEventAdInfo/ then reject
 request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/novelAdInfo/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/sportAdInfo/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/CommentAd\/show/ then reject_dict(200)
-response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav/ then script("https://raw.githubusercontent.com/qx-placeholder/TilingSales_getNav.js") with requires_body=true, tag="guazi"
-response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo/ then script("https://raw.githubusercontent.com/qx-placeholder/TilingSales_getNav.js") with requires_body=true, tag="guazi"
-response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo/ then script("https://raw.githubusercontent.com/qx-placeholder/TilingSales_getNav.js") with requires_body=true, tag="guazi"
-response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement/ then script("https://raw.githubusercontent.com/qx-placeholder/TilingSales_getNav.js") with requires_body=true, tag="guazi"
-response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne/ then script("https://raw.githubusercontent.com/qx-placeholder/TilingSales_getNav.js") with requires_body=true, tag="guazi"
-response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail/ then script("https://raw.githubusercontent.com/qx-placeholder/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
 # ==== bili ====
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
 request if ${url} ~= /^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\// then reject_dict(200)
 request if ${url} ~= /^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\// then reject(200)
 request if ${url} ~= /^https:\/\/api-pt\.chuangyuejoy\.com\/ad\// then reject_dict(200)
@@ -272,8 +272,8 @@ request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wechatmypubapi\/myInfo\/listIcons/
 request if ${url} ~= /^https:\/\/a1d5b283e-wx621112590b635086\.sh\.wxgateway\.com\/xcxhomeapi\/home\/screen/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/mapi\.dianping\.com\/baymax\/adrec\/getrecads/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/mapi\.dianping\.com\/baymax\/getSlotAds/ then reject_dict(200)
-response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query/ then script("https://raw.githubusercontent.com/qx-placeholder/MeiTuanNoAd.js") with requires_body=true, tag="wxmini"
-response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate/ then script("https://raw.githubusercontent.com/qx-placeholder/MeiTuanNoAd.js") with requires_body=true, tag="wxmini"
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js") with requires_body=true, tag="wxmini"
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js") with requires_body=true, tag="wxmini"
 request if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/resources/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/npay\.meituan\.com\/conch\/flow\/mypage-wallet-info/ then reject_dict(200)
@@ -294,8 +294,8 @@ response if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/livefeed\/feed/ then respo
 response if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home/ then response.json.jq("del(.vip_banner, .tools)")
 response if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile/ then response.json.jq("del(.banner, .duxiaoman_entry, .recom_naws_list, .vip_banner, .namoaixud_entry, .user.user_growth, .zone_info[1].commerce, .zone_info[2].banner, .zone_info[0].common_func, .zone_info[3].game, .zone_info[4].auxiliary_func) | .custom_grid |= map(select(.type != 60 and .type != 53 and .type != 58 and .type != 50 and .type != 10 and .type != 64 and .type != 51 and .type != 52 and .type != 55 and .type != 57 and .type != 62))")
 response if ${url} ~= /^https:\/\/tieba\.baidu\.com\/c\/f\/frs\/frsBottom/ then response.json.jq("del(.card_activity.small_card, .card_activity.big_card, .ai_chatroom_guide)")
-response if ${url} ~= /^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)$|tiebaads\/commonbatch|c\/s\/sync$)/ then script("https://raw.githubusercontent.com/qx-placeholder/tieba-json.js") with requires_body=true, tag="tieba"
-response if ${url} ~= /^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd/ then script("https://raw.githubusercontent.com/qx-placeholder/tieba-proto.js") with requires_body=true, tag="tieba"
+response if ${url} ~= /^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)$|tiebaads\/commonbatch|c\/s\/sync$)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/tieba-json.js") with requires_body=true, tag="tieba"
+response if ${url} ~= /^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/tieba-proto.js") with requires_body=true, tag="tieba"
 # ==== t3 ====
 request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/popup/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/negativeScreen/ then reject_dict(200)

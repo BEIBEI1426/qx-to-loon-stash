@@ -44,5 +44,5 @@ cron:
             timeout: 60
 script-providers:
     pdddk:
-        url: https://raw.githubusercontent.com/qx-placeholder/pdddk.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js
         interval: 86400

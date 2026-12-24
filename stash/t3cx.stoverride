@@ -32,5 +32,5 @@ cron:
             timeout: 60
 script-providers:
     t3cx:
-        url: https://raw.githubusercontent.com/qx-placeholder/t3.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js
         interval: 86400

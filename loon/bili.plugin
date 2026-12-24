@@ -2,11 +2,11 @@
 #!desc=去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
-response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$/ then script("https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
+response if ${url} ~= /^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js") with requires_body=true, tag="bili"
 request if ${url} ~= /^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\// then reject_dict(200)
 request if ${url} ~= /^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\// then reject(200)
 request if ${url} ~= /^https:\/\/api-pt\.chuangyuejoy\.com\/ad\// then reject_dict(200)

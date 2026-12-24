@@ -36,5 +36,5 @@ http:
             binary-mode: false
 script-providers:
     xclean:
-        url: https://raw.githubusercontent.com/qx-placeholder/XClean.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XClean.js
         interval: 86400

@@ -2,11 +2,11 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-response if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)/ then script("https://raw.githubusercontent.com/qx-placeholder/mlnb.js") with requires_body=true, tag="mlnb"
-request if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/.*/ then script("https://raw.githubusercontent.com/qx-placeholder/mlnb.js") with tag="mlnb"
+response if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js") with requires_body=true, tag="mlnb"
+request if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/.*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js") with tag="mlnb"
 
 [Script]
-cron "25 8,12,20 * * *" then script("https://raw.githubusercontent.com/qx-placeholder/mlnb.js") with tag="mlnb"
+cron "25 8,12,20 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js") with tag="mlnb"
 
 [Mitm]
 hostname = webapi.qmai.cn

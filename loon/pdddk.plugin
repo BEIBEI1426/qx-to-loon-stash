@@ -2,12 +2,12 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\// then script("https://raw.githubusercontent.com/qx-placeholder/pdddk.js") with tag="pdddk"
-request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\// then script("https://raw.githubusercontent.com/qx-placeholder/pdddk.js") with tag="pdddk"
-request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\// then script("https://raw.githubusercontent.com/qx-placeholder/pdddk.js") with tag="pdddk"
+request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js") with tag="pdddk"
+request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js") with tag="pdddk"
+request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js") with tag="pdddk"
 
 [Script]
-cron "18 8 * * *" then script("https://raw.githubusercontent.com/qx-placeholder/pdddk.js") with tag="pdddk"
+cron "18 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js") with tag="pdddk"
 
 [Mitm]
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com

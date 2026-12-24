@@ -28,5 +28,5 @@ http:
             binary-mode: false
 script-providers:
     migu:
-        url: https://raw.githubusercontent.com/qx-placeholder/migu_vip.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/migu_vip.js
         interval: 86400

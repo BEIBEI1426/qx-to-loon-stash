@@ -80,7 +80,7 @@ http:
             binary-mode: false
 script-providers:
     txsports:
-        url: https://raw.githubusercontent.com/qx-placeholder/txsports-ad-clean.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js
         interval: 86400
 
 # --- 转换说明 ---

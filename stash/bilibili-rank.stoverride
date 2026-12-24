@@ -11,5 +11,5 @@ cron:
             timeout: 60
 script-providers:
     bilibili-rank:
-        url: https://raw.githubusercontent.com/qx-placeholder/TaskHotBiliVideo.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TaskHotBiliVideo.js
         interval: 86400

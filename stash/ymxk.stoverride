@@ -48,5 +48,5 @@ cron:
             timeout: 60
 script-providers:
     ymxk:
-        url: https://raw.githubusercontent.com/qx-placeholder/ymxk.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js
         interval: 86400

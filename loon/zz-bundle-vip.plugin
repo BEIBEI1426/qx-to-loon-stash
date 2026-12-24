@@ -4,26 +4,26 @@
 
 [Rewrite]
 # ==== migu ====
-request if ${url} ~= /^https?:\/\/(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com\/.+/ then script("https://raw.githubusercontent.com/qx-placeholder/migu_vip.js") with tag="migu"
-request if ${url} ~= /^https?:\/\/(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn\/.+/ then script("https://raw.githubusercontent.com/qx-placeholder/migu_vip.js") with tag="migu"
+request if ${url} ~= /^https?:\/\/(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com\/.+/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/migu_vip.js") with tag="migu"
+request if ${url} ~= /^https?:\/\/(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn\/.+/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/migu_vip.js") with tag="migu"
 # ==== mgtv ====
-request if ${url} ~= /^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source/ then script("https://raw.githubusercontent.com/qx-placeholder/mgtv_vip.js") with tag="mgtv"
+request if ${url} ~= /^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mgtv_vip.js") with tag="mgtv"
 # ==== xzimu ====
-response if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus/ then script("https://raw.githubusercontent.com/qx-placeholder/xzimu-unlock.js") with requires_body=true, tag="xzimu"
-request if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post/ then script("https://raw.githubusercontent.com/qx-placeholder/xzimu-unlock.js") with requires_body=true, tag="xzimu"
-response if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post/ then script("https://raw.githubusercontent.com/qx-placeholder/xzimu-unlock.js") with requires_body=true, tag="xzimu"
-request if ${url} ~= /^http:\/\/47\.251\.39\.178:18080\/task\/runSegment/ then script("https://raw.githubusercontent.com/qx-placeholder/xzimu-unlock.js") with requires_body=true, tag="xzimu"
+response if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js") with requires_body=true, tag="xzimu"
+request if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js") with requires_body=true, tag="xzimu"
+response if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js") with requires_body=true, tag="xzimu"
+request if ${url} ~= /^http:\/\/47\.251\.39\.178:18080\/task\/runSegment/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js") with requires_body=true, tag="xzimu"
 # ==== gyrfalcon ====
-response if ${url} ~= /^https://www\.hillnohouse\.com/freev/free_city/ then script("https://raw.githubusercontent.com/qx-placeholder/gyrfalcon_unlock.js") with requires_body=true, tag="gyrfalcon"
+response if ${url} ~= /^https://www\.hillnohouse\.com/freev/free_city/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/gyrfalcon_unlock.js") with requires_body=true, tag="gyrfalcon"
 # ==== cwkj ====
 response if ${url} ~= /^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/userinfo/ then response.json.jq(".info.LevelInfo.Level = 999 | .info.LevelInfo.VipLevel = 8 | .info.LevelInfo.Svip = 8 | .info.LevelInfo.VipExpires = \"2099-01-01T00:00:00Z\" | .info.LevelInfo.SVipExpires = \"2099-01-01T00:00:00Z\"")
 response if ${url} ~= /^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/useropeninfo/ then response.json.jq(".data.LevelInfo.Level = 999 | .data.LevelInfo.VipLevel = 8 | .data.LevelInfo.Svip = 8 | .data.LevelInfo.VipExpires = \"2099-01-01T00:00:00Z\" | .data.LevelInfo.SVipExpires = \"2099-01-01T00:00:00Z\"")
 # ==== xterm256 ====
 response if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/ then response.json.jq(".receipt.in_app[].expires_date_ms = \"4092599349000\" | .latest_receipt_info[].expires_date_ms = \"4092599349000\" | .pending_renewal_info[].auto_renew_status = \"1\"")
 # ==== mtb ====
-response if ${url} ~= /^https:\/\/motibang\.com:8001\/api\/1\/user\/info/ then script("https://raw.githubusercontent.com/qx-placeholder/MTB.js") with requires_body=true, tag="mtb"
+response if ${url} ~= /^https:\/\/motibang\.com:8001\/api\/1\/user\/info/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MTB.js") with requires_body=true, tag="mtb"
 # ==== bpzj ====
-response if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/ then script("https://raw.githubusercontent.com/qx-placeholder/BPZJ.js") with requires_body=true, tag="bpzj"
+response if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/BPZJ.js") with requires_body=true, tag="bpzj"
 
 [MITM]
 hostname = %APPEND% *.miguvideo.com, *.migu.cn, mobile-stream.api.mgtv.com, apps.tltgame.com, 47.251.39.178, www.hillnohouse.com, play.wo1wan.com, buy.itunes.apple.com, motibang.com

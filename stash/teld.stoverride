@@ -26,5 +26,5 @@ cron:
             timeout: 60
 script-providers:
     teld:
-        url: https://raw.githubusercontent.com/qx-placeholder/teld.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js
         interval: 86400

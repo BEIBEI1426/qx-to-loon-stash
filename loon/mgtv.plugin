@@ -2,7 +2,7 @@
 #!desc=会员 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source/ then script("https://raw.githubusercontent.com/qx-placeholder/mgtv_vip.js") with tag="mgtv"
+request if ${url} ~= /^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mgtv_vip.js") with tag="mgtv"
 
 [Mitm]
 hostname = mobile-stream.api.mgtv.com

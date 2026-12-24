@@ -100,5 +100,5 @@ http:
             binary-mode: false
 script-providers:
     guazi:
-        url: https://raw.githubusercontent.com/qx-placeholder/TilingSales_getNav.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js
         interval: 86400

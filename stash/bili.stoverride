@@ -57,7 +57,7 @@ http:
             binary-mode: false
 script-providers:
     bili:
-        url: https://raw.githubusercontent.com/qx-placeholder/bili_view_ad.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js
         interval: 86400
 
 # --- 转换说明 ---

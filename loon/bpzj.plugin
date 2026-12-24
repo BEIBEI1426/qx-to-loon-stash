@@ -2,7 +2,7 @@
 #!desc=会员 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-response if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/ then script("https://raw.githubusercontent.com/qx-placeholder/BPZJ.js") with requires_body=true, tag="bpzj"
+response if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/BPZJ.js") with requires_body=true, tag="bpzj"
 
 [Mitm]
 hostname = buy.itunes.apple.com

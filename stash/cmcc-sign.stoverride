@@ -66,5 +66,5 @@ cron:
             timeout: 60
 script-providers:
     cmcc-sign:
-        url: https://raw.githubusercontent.com/qx-placeholder/cmcc_sign.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js
         interval: 86400

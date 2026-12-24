@@ -2,10 +2,10 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*/ then script("https://raw.githubusercontent.com/qx-placeholder/XXCD.js") with tag="xxcd"
+request if ${url} ~= /^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js") with tag="xxcd"
 
 [Script]
-cron "50 8 * * *" then script("https://raw.githubusercontent.com/qx-placeholder/XXCD.js") with tag="xxcd"
+cron "50 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js") with tag="xxcd"
 
 [Mitm]
 hostname = gateway.starcharge.com, gateway.sccncdn.com

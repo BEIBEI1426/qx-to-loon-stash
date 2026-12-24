@@ -44,5 +44,5 @@ http:
             binary-mode: false
 script-providers:
     xzimu:
-        url: https://raw.githubusercontent.com/qx-placeholder/xzimu-unlock.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js
         interval: 86400

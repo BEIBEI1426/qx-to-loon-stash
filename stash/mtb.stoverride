@@ -18,5 +18,5 @@ http:
             binary-mode: false
 script-providers:
     mtb:
-        url: https://raw.githubusercontent.com/qx-placeholder/MTB.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MTB.js
         interval: 86400

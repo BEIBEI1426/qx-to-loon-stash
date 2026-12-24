@@ -32,5 +32,5 @@ cron:
             timeout: 60
 script-providers:
     pingme:
-        url: https://raw.githubusercontent.com/qx-placeholder/pingme.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js
         interval: 86400
