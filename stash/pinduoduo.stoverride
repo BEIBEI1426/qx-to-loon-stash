@@ -53,5 +53,5 @@ rules:
     - IP-CIDR,117.185.244.145/32,REJECT,no-resolve
 script-providers:
     pinduoduo:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Pinduoduo.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Pinduoduo.js?v3
         interval: 86400

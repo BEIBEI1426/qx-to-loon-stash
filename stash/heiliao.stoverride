@@ -80,7 +80,7 @@ http:
             binary-mode: false
 script-providers:
     heiliao:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlwxx_remove_ads.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlwxx_remove_ads.js?v3
         interval: 86400
 
 # --- 转换说明 ---

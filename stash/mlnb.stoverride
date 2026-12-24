@@ -32,5 +32,5 @@ cron:
             timeout: 60
 script-providers:
     mlnb:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js?v3
         interval: 86400

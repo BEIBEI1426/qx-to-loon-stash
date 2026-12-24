@@ -34,5 +34,5 @@ cron:
             timeout: 60
 script-providers:
     nio:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js?v3
         interval: 86400

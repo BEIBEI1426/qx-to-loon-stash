@@ -30,8 +30,8 @@ request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wechatmypubapi\/myInfo\/listIcons/
 request if ${url} ~= /^https:\/\/a1d5b283e-wx621112590b635086\.sh\.wxgateway\.com\/xcxhomeapi\/home\/screen/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/mapi\.dianping\.com\/baymax\/adrec\/getrecads/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/mapi\.dianping\.com\/baymax\/getSlotAds/ then reject_dict(200)
-response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js") with requires_body=true, tag="wxmini"
-response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js") with requires_body=true, tag="wxmini"
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js?v3") with requires_body=true, tag="wxmini"
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js?v3") with requires_body=true, tag="wxmini"
 request if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/resources/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/npay\.meituan\.com\/conch\/flow\/mypage-wallet-info/ then reject_dict(200)

@@ -34,5 +34,5 @@ cron:
             timeout: 60
 script-providers:
     laoniangjiu:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js?v3
         interval: 86400

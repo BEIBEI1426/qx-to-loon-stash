@@ -2,10 +2,10 @@
 #!desc=会员 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-response if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js") with requires_body=true, tag="xzimu"
-request if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js") with requires_body=true, tag="xzimu"
-response if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js") with requires_body=true, tag="xzimu"
-request if ${url} ~= /^http:\/\/47\.251\.39\.178:18080\/task\/runSegment/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js") with requires_body=true, tag="xzimu"
+response if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js?v3") with requires_body=true, tag="xzimu"
+request if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js?v3") with requires_body=true, tag="xzimu"
+response if ${url} ~= /^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js?v3") with requires_body=true, tag="xzimu"
+request if ${url} ~= /^http:\/\/47\.251\.39\.178:18080\/task\/runSegment/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js?v3") with requires_body=true, tag="xzimu"
 
 [Mitm]
 hostname = apps.tltgame.com, 47.251.39.178

@@ -26,5 +26,5 @@ cron:
             timeout: 60
 script-providers:
     xxcd:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js?v3
         interval: 86400

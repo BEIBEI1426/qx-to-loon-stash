@@ -2,10 +2,10 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js") with tag="alittle"
+request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js?v3") with tag="alittle"
 
 [Script]
-cron "38 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js") with tag="alittle"
+cron "38 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js?v3") with tag="alittle"
 
 [Mitm]
 hostname = crmapi.alittle-group.cn

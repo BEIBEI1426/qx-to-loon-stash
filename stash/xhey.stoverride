@@ -86,5 +86,5 @@ http:
             binary-mode: false
 script-providers:
     xhey:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js?v3
         interval: 86400

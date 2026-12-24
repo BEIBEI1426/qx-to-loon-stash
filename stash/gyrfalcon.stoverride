@@ -18,5 +18,5 @@ http:
             binary-mode: false
 script-providers:
     gyrfalcon:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/gyrfalcon_unlock.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/gyrfalcon_unlock.js?v3
         interval: 86400

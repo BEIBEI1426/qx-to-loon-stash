@@ -18,5 +18,5 @@ http:
             binary-mode: false
 script-providers:
     mgtv:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mgtv_vip.js
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mgtv_vip.js?v3
         interval: 86400

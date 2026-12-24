@@ -2,11 +2,11 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js") with tag="wytc"
-response if ${url} ~= /^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js") with requires_body=true, tag="wytc"
+request if ${url} ~= /^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v3") with tag="wytc"
+response if ${url} ~= /^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v3") with requires_body=true, tag="wytc"
 
 [Script]
-cron "5 9 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js") with tag="wytc"
+cron "5 9 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v3") with tag="wytc"
 
 [Mitm]
 hostname = parking.whcsbc.com

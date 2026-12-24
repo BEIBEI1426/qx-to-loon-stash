@@ -2,10 +2,10 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js") with tag="teld"
+request if ${url} ~= /^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js?v3") with tag="teld"
 
 [Script]
-cron "25 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js") with tag="teld"
+cron "25 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js?v3") with tag="teld"
 
 [Mitm]
 hostname = sgi.teld.cn, sgi.teld.cc
