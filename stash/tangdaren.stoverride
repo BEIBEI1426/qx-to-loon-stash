@@ -1,0 +1,38 @@
+name: '汤小嘟养成记'
+category: sign
+desc: |-
+    - 来源 Xhy333/QuantumultX，已转换为 Stash 格式
+    - 首次进小程序 H5 页面自动抓取 wid + token
+    - 定时：每天 07:00 自动互动 / 收猪 / 开盲盒
+    - 多账号在 QH_TDR 里用 & 分隔
+http:
+    mitm:
+        - '*.weimobcloud.com'
+        - '*.weimob.com'
+        - '*.weimobwmc.com'
+        - 'weimobcloud.com'
+        - 'weimob.com'
+    force-http-engine:
+        - '*.weimobcloud.com'
+        - '*.weimob.com'
+        - '*.weimobwmc.com'
+    script:
+        -   name: tangdaren
+            match: '^https?://.*/h5/'
+            type: request
+            engine: auto
+            require-body: false
+        -   name: tangdaren
+            match: '^https?://.*/h5/'
+            type: response
+            engine: auto
+            require-body: true
+cron:
+    script:
+        -   name: tangdaren
+            cron: '0 7 * * *'
+            timeout: 120
+script-providers:
+    tangdaren:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Tangdaren.js?v1
+        interval: 86400
