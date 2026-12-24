@@ -24,10 +24,12 @@
               resolve({ statusCode: resp.status || resp.statusCode, headers: resp.headers || {}, body: data });
             };
             try {
-              if (method === 'POST') g.$httpClient.post(url, headers, body, cb);
-              else if (method === 'PUT') g.$httpClient.put(url, headers, body, cb);
-              else if (method === 'DELETE') g.$httpClient.delete(url, headers, body, cb);
-              else g.$httpClient.get(url, headers, cb);
+              // Stash/Loon 只支持 (url, cb) 或 ({url, headers, body}, cb)，优先用对象形式
+              var req = { url: url, headers: headers };
+              if (body !== undefined && body !== null) req.body = body;
+              var fn = g.$httpClient[method.toLowerCase()] || g.$httpClient.get;
+              try { fn.call(g.$httpClient, req, cb); }
+              catch (e1) { fn.call(g.$httpClient, url, headers, body, cb); }
             } catch (e) { reject({ error: String(e) }); }
           });
         }

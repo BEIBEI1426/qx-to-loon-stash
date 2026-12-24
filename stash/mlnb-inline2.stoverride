@@ -1,0 +1,25 @@
+name: '茉莉奶白(打开即签到 v2)'
+category: sign
+desc: |-
+    - 修复 httpClient 调用签名后的版本
+    - 抓到登录态后立刻签到，十分钟内只触发一次
+http:
+    mitm:
+        - 'webapi.qmai.cn'
+    force-http-engine:
+        - 'webapi.qmai.cn'
+    script:
+        -   name: mlnbinline2
+            match: '^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)'
+            type: response
+            engine: auto
+            require-body: true
+        -   name: mlnbinline2
+            match: '^https?:\/\/webapi\.qmai\.cn\/web\/.*'
+            type: request
+            engine: auto
+            require-body: false
+script-providers:
+    mlnbinline2:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb-inline2.js
+        interval: 86400
