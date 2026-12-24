@@ -17,6 +17,7 @@ http:
         -   name: txsports
             match: '^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -24,6 +25,7 @@ http:
         -   name: txsports
             match: '^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -31,6 +33,7 @@ http:
         -   name: txsports
             match: '^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -38,6 +41,7 @@ http:
         -   name: txsports
             match: '^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -45,6 +49,7 @@ http:
         -   name: txsports
             match: '^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -52,6 +57,7 @@ http:
         -   name: txsports
             match: '^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -59,6 +65,7 @@ http:
         -   name: txsports
             match: '^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -66,6 +73,7 @@ http:
         -   name: txsports
             match: '^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

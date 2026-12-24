@@ -2,9 +2,7 @@ name: QX 工具合集
 category: bundle
 desc: '|-
 
-  - 由 ZenmoFeiShi/Qx 转换，共 2 条
-
-  - 子规则: bilibili-rank, youtube'
+  - 由 ZenmoFeiShi/Qx 转换，共 2 条'
 http:
   mitm:
   - '*.googlevideo.com'
@@ -29,6 +27,7 @@ http:
   - name: youtube
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -36,6 +35,7 @@ http:
   - name: youtube-2
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -43,6 +43,7 @@ http:
   - name: youtube-2
     match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -50,6 +51,7 @@ http:
   - name: youtube-2
     match: ^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -57,6 +59,7 @@ http:
   - name: youtube-3
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -64,6 +67,7 @@ http:
   - name: youtube-3
     match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -71,6 +75,7 @@ http:
   - name: youtube-3
     match: ^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60

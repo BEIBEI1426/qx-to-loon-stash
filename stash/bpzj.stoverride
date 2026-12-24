@@ -11,6 +11,7 @@ http:
         -   name: bpzj
             match: '^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

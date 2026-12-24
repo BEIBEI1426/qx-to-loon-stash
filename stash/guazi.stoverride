@@ -53,6 +53,7 @@ http:
         -   name: guazi
             match: '^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -60,6 +61,7 @@ http:
         -   name: guazi
             match: '^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -67,6 +69,7 @@ http:
         -   name: guazi
             match: '^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -74,6 +77,7 @@ http:
         -   name: guazi
             match: '^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -81,6 +85,7 @@ http:
         -   name: guazi
             match: '^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -88,6 +93,7 @@ http:
         -   name: guazi
             match: '^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

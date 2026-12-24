@@ -13,6 +13,7 @@ http:
         -   name: xzimu
             match: '^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -20,6 +21,7 @@ http:
         -   name: xzimu
             match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -27,6 +29,7 @@ http:
         -   name: xzimu
             match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -34,6 +37,7 @@ http:
         -   name: xzimu
             match: '^http:\/\/47\.251\.39\.178:18080\/task\/runSegment'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

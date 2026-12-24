@@ -12,6 +12,7 @@ http:
         -   name: ymxk
             match: '^https:\/\/appapi\.changan-mazda\.com\.cn\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -19,6 +20,7 @@ http:
         -   name: ymxk
             match: '^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -26,6 +28,7 @@ http:
         -   name: ymxk
             match: '^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -33,6 +36,7 @@ http:
         -   name: ymxk
             match: '^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

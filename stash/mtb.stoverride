@@ -11,6 +11,7 @@ http:
         -   name: mtb
             match: '^https:\/\/motibang\.com:8001\/api\/1\/user\/info'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

@@ -11,6 +11,7 @@ http:
         -   name: mgtv
             match: '^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60

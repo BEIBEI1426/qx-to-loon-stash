@@ -12,6 +12,7 @@ http:
         -   name: mixc
             match: '^https?:\/\/app\.mixcapp\.com\/mixc\/gateway'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

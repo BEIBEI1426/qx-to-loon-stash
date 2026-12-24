@@ -12,6 +12,7 @@ http:
         -   name: wytc
             match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -19,6 +20,7 @@ http:
         -   name: wytc
             match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

@@ -6,11 +6,10 @@
   var tok = '';
   if (req && req.headers) { for (var k in req.headers) { if (/token|cookie|auth/i.test(k)) tok += k + '=' + String(req.headers[k]).slice(0, 12) + ' '; } }
   var msg = url.slice(0, 90) + ' | 头数:' + keys.length + (tok ? ' | ' + tok.slice(0, 120) : '');
-  var title = '探针命中', sub = '客户端拦到了';
+  try { console.log('[probe] 命中 ' + msg); } catch (e) {}
   try {
-    if (typeof $notify === 'function') $notify(title, sub, msg);
-    else if (typeof $notification !== 'undefined' && $notification.post) $notification.post(title, sub, msg);
-    else console.log(title + ' ' + sub + ' ' + msg);
+    if (typeof $notify === 'function') $notify('探针命中', '客户端拦到了', msg);
+    else if (typeof $notification !== 'undefined' && $notification.post) $notification.post('探针命中', '客户端拦到了', msg);
   } catch (e) {}
   $done({});
 })();

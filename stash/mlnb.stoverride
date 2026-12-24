@@ -12,6 +12,7 @@ http:
         -   name: mlnb
             match: '^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -19,6 +20,7 @@ http:
         -   name: mlnb
             match: '^https?:\/\/webapi\.qmai\.cn\/web\/.*'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60

@@ -14,6 +14,7 @@ http:
         -   name: wxnwhchd
             match: '^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -21,6 +22,7 @@ http:
         -   name: wxnwhchd
             match: '^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60

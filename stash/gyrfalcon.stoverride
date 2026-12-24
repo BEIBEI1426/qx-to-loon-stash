@@ -11,6 +11,7 @@ http:
         -   name: gyrfalcon
             match: '^https://www\.hillnohouse\.com/freev/free_city'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

@@ -71,6 +71,7 @@ http:
         -   name: xhey
             match: '^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -78,6 +79,7 @@ http:
         -   name: xhey
             match: '^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

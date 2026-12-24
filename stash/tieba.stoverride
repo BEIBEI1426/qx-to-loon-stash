@@ -22,6 +22,7 @@ http:
         -   name: tieba
             match: '^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)$|tiebaads\/commonbatch|c\/s\/sync$)'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -29,6 +30,7 @@ http:
         -   name: tieba-2
             match: '^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

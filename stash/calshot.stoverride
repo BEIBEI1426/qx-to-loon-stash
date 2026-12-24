@@ -12,6 +12,7 @@ http:
         -   name: calshot
             match: '^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60

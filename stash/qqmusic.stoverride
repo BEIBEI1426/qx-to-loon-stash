@@ -12,6 +12,7 @@ http:
         -   name: qqmusic
             match: '^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

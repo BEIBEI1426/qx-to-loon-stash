@@ -2,9 +2,7 @@ name: QX 规则库 全量合集
 category: bundle
 desc: '|-
 
-  - 由 ZenmoFeiShi/Qx 转换，共 57 条
-
-  - 子规则: alittle, bili, bilibili-rank, bpzj, calshot, cmcc-sign, cmcc, coolapk, cwkj, didi, guazi, guoquan, gyrfalcon, heiliao, hellobike, hongze, hupu, keep, laichong, laoniangjiu, lbx, meituan, mgtv, midea, migu, mixc, mlnb, mtb, nio, nodeseek, pdddk, pinduoduo, pingme, qqmusic, sf, smzdm, soul, suileyoo, t3, t3cx, teld, tieba, tuhu, txsports, txvideo, weibo, wetalk, wxmini, wxnwhchd, wytc, xclean, xhey, xterm256, xxcd, xzimu, ymxk, youtube'
+  - 由 ZenmoFeiShi/Qx 转换，共 57 条'
 http:
   mitm:
   - crmapi.alittle-group.cn
@@ -634,6 +632,7 @@ http:
   - name: alittle
     match: ^https:\/\/crmapi\.alittle-group\.cn\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -641,6 +640,7 @@ http:
   - name: bili
     match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -648,6 +648,7 @@ http:
   - name: bili
     match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -655,6 +656,7 @@ http:
   - name: bili
     match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -662,6 +664,7 @@ http:
   - name: bili
     match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -669,6 +672,7 @@ http:
   - name: bili
     match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -676,6 +680,7 @@ http:
   - name: bpzj
     match: ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -683,6 +688,7 @@ http:
   - name: calshot
     match: ^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -690,6 +696,7 @@ http:
   - name: cmcc-sign
     match: ^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -697,6 +704,7 @@ http:
   - name: cmcc-sign
     match: ^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/
     type: response
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -704,6 +712,7 @@ http:
   - name: cmcc-sign
     match: ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -711,6 +720,7 @@ http:
   - name: cmcc-sign
     match: ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -718,6 +728,7 @@ http:
   - name: cmcc-sign
     match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -725,6 +736,7 @@ http:
   - name: cmcc-sign
     match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -732,6 +744,7 @@ http:
   - name: cmcc
     match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -739,6 +752,7 @@ http:
   - name: guazi
     match: ^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -746,6 +760,7 @@ http:
   - name: guazi
     match: ^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -753,6 +768,7 @@ http:
   - name: guazi
     match: ^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -760,6 +776,7 @@ http:
   - name: guazi
     match: ^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -767,6 +784,7 @@ http:
   - name: guazi
     match: ^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -774,6 +792,7 @@ http:
   - name: guazi
     match: ^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -781,6 +800,7 @@ http:
   - name: guoquan
     match: ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -788,6 +808,7 @@ http:
   - name: gyrfalcon
     match: ^https://www\.hillnohouse\.com/freev/free_city
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -795,6 +816,7 @@ http:
   - name: heiliao
     match: ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -802,6 +824,7 @@ http:
   - name: heiliao
     match: ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -809,6 +832,7 @@ http:
   - name: heiliao
     match: ^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -816,6 +840,7 @@ http:
   - name: hellobike
     match: ^https:\/\/api\.hellobike\.com(?::443)?\/secretkey(?:\?|$)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -823,6 +848,7 @@ http:
   - name: hellobike
     match: ^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -830,6 +856,7 @@ http:
   - name: hellobike
     match: ^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -837,6 +864,7 @@ http:
   - name: hellobike
     match: ^https:\/\/taxiapi\.hellobike\.com(?::443)?\/api(?:\?|$)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -844,6 +872,7 @@ http:
   - name: hongze
     match: ^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -851,6 +880,7 @@ http:
   - name: laichong
     match: ^https:\/\/saas\.laichon\.com\/api\/app\/.*
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -858,6 +888,7 @@ http:
   - name: laoniangjiu
     match: ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -865,6 +896,7 @@ http:
   - name: laoniangjiu
     match: ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -872,6 +904,7 @@ http:
   - name: lbx
     match: ^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -879,6 +912,7 @@ http:
   - name: meituan
     match: ^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -886,6 +920,7 @@ http:
   - name: meituan
     match: ^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -893,6 +928,7 @@ http:
   - name: meituan
     match: ^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -900,6 +936,7 @@ http:
   - name: meituan
     match: ^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -907,6 +944,7 @@ http:
   - name: meituan
     match: ^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -914,6 +952,7 @@ http:
   - name: meituan
     match: ^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -921,6 +960,7 @@ http:
   - name: meituan
     match: ^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -928,6 +968,7 @@ http:
   - name: meituan
     match: ^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -935,6 +976,7 @@ http:
   - name: mgtv
     match: ^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -942,6 +984,7 @@ http:
   - name: midea
     match: ^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -949,6 +992,7 @@ http:
   - name: midea
     match: ^https:\/\/mcsp\.midea\.com\/api\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -956,6 +1000,7 @@ http:
   - name: midea
     match: ^https:\/\/mcsp-api\.midea\.com\/api\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -963,6 +1008,7 @@ http:
   - name: migu
     match: ^https?:\/\/(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com\/.+
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -970,6 +1016,7 @@ http:
   - name: migu
     match: ^https?:\/\/(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn\/.+
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -977,6 +1024,7 @@ http:
   - name: mixc
     match: ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -984,6 +1032,7 @@ http:
   - name: mlnb
     match: ^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -991,6 +1040,7 @@ http:
   - name: mlnb
     match: ^https?:\/\/webapi\.qmai\.cn\/web\/.*
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -998,6 +1048,7 @@ http:
   - name: mtb
     match: ^https:\/\/motibang\.com:8001\/api\/1\/user\/info
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1005,6 +1056,7 @@ http:
   - name: nio
     match: ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1012,6 +1064,7 @@ http:
   - name: nio
     match: ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1019,6 +1072,7 @@ http:
   - name: nodeseek
     match: ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1026,6 +1080,7 @@ http:
   - name: pdddk
     match: ^https:\/\/m\.pinduoduo\.net\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1033,6 +1088,7 @@ http:
   - name: pdddk
     match: ^https:\/\/api\.pinduoduo\.com\/api\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1040,6 +1096,7 @@ http:
   - name: pdddk
     match: ^https:\/\/mobile\.yangkeduo\.com\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1047,6 +1104,7 @@ http:
   - name: pinduoduo
     match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\?
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1054,6 +1112,7 @@ http:
   - name: pinduoduo
     match: ^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1061,6 +1120,7 @@ http:
   - name: pinduoduo
     match: ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1068,6 +1128,7 @@ http:
   - name: pingme
     match: ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1075,6 +1136,7 @@ http:
   - name: pingme
     match: ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1082,6 +1144,7 @@ http:
   - name: qqmusic
     match: ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1089,6 +1152,7 @@ http:
   - name: suileyoo
     match: ^https:\/\/m\.suileyoo\.com\/api\/user\/profile
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1096,6 +1160,7 @@ http:
   - name: t3cx
     match: ^https:\/\/passenger\.t3go\.cn\/
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1103,6 +1168,7 @@ http:
   - name: t3cx
     match: ^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1110,6 +1176,7 @@ http:
   - name: teld
     match: ^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1117,6 +1184,7 @@ http:
   - name: tieba
     match: ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)$|tiebaads\/commonbatch|c\/s\/sync$)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1124,6 +1192,7 @@ http:
   - name: tieba-2
     match: ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1131,6 +1200,7 @@ http:
   - name: txsports
     match: ^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1138,6 +1208,7 @@ http:
   - name: txsports
     match: ^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1145,6 +1216,7 @@ http:
   - name: txsports
     match: ^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1152,6 +1224,7 @@ http:
   - name: txsports
     match: ^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1159,6 +1232,7 @@ http:
   - name: txsports
     match: ^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1166,6 +1240,7 @@ http:
   - name: txsports
     match: ^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1173,6 +1248,7 @@ http:
   - name: txsports
     match: ^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1180,6 +1256,7 @@ http:
   - name: txsports
     match: ^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1187,6 +1264,7 @@ http:
   - name: txvideo
     match: ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1194,6 +1272,7 @@ http:
   - name: txvideo
     match: ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1201,6 +1280,7 @@ http:
   - name: txvideo
     match: ^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1208,6 +1288,7 @@ http:
   - name: txvideo
     match: ^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1215,6 +1296,7 @@ http:
   - name: txvideo
     match: ^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1222,6 +1304,7 @@ http:
   - name: wetalk
     match: ^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1229,6 +1312,7 @@ http:
   - name: wetalk
     match: ^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1236,6 +1320,7 @@ http:
   - name: wxmini
     match: ^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1243,6 +1328,7 @@ http:
   - name: wxmini
     match: ^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1250,6 +1336,7 @@ http:
   - name: wxnwhchd
     match: ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1257,6 +1344,7 @@ http:
   - name: wxnwhchd
     match: ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1264,6 +1352,7 @@ http:
   - name: wytc
     match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1271,6 +1360,7 @@ http:
   - name: wytc
     match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1278,6 +1368,7 @@ http:
   - name: xclean
     match: ^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1285,6 +1376,7 @@ http:
   - name: xclean
     match: ^https:\/\/x\.com\/(?!i\/api\/|sw\.js|manifest\.json)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1292,6 +1384,7 @@ http:
   - name: xclean
     match: ^https:\/\/abs\.twimg\.com\/x-web\/xchat\/embed\/(?:[a-f0-9]{40}\/)?assets\/isStringUnion-[A-Za-z0-9_-]+\.js(?:\?[^#]*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1299,6 +1392,7 @@ http:
   - name: xhey
     match: ^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1306,6 +1400,7 @@ http:
   - name: xhey
     match: ^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1313,6 +1408,7 @@ http:
   - name: xxcd
     match: ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1320,6 +1416,7 @@ http:
   - name: xzimu
     match: ^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1327,6 +1424,7 @@ http:
   - name: xzimu
     match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1334,6 +1432,7 @@ http:
   - name: xzimu
     match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1341,6 +1440,7 @@ http:
   - name: xzimu
     match: ^http:\/\/47\.251\.39\.178:18080\/task\/runSegment
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1348,6 +1448,7 @@ http:
   - name: ymxk
     match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1355,6 +1456,7 @@ http:
   - name: ymxk
     match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1362,6 +1464,7 @@ http:
   - name: ymxk
     match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1369,6 +1472,7 @@ http:
   - name: ymxk
     match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1376,6 +1480,7 @@ http:
   - name: youtube
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -1383,6 +1488,7 @@ http:
   - name: youtube-2
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1390,6 +1496,7 @@ http:
   - name: youtube-2
     match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1397,6 +1504,7 @@ http:
   - name: youtube-2
     match: ^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1404,6 +1512,7 @@ http:
   - name: youtube-3
     match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1411,6 +1520,7 @@ http:
   - name: youtube-3
     match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -1418,6 +1528,7 @@ http:
   - name: youtube-3
     match: ^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$)
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60

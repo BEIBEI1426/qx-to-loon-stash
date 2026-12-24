@@ -11,6 +11,7 @@ http:
         -   name: pinduoduo
             match: '^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\?'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -18,6 +19,7 @@ http:
         -   name: pinduoduo
             match: '^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -25,6 +27,7 @@ http:
         -   name: pinduoduo
             match: '^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

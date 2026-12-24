@@ -1,8 +1,7 @@
 name: '探针 webapi.qmai.cn'
 category: sign
 desc: |-
-    - 仅用于确认 Stash 是否拦到了 webapi.qmai.cn 的请求
-    - 命中会弹通知，验证完请删除
+    - 仅用于确认 Stash 是否拦到了 webapi.qmai.cn 的请求，验证完请删除
 http:
     mitm:
         - 'webapi.qmai.cn'
@@ -10,6 +9,7 @@ http:
         -   name: probe-qmai
             match: '^https?:\/\/webapi\.qmai\.cn\/'
             type: request
+            engine: auto
             require-body: false
 script-providers:
     probe-qmai:

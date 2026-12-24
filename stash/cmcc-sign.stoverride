@@ -14,6 +14,7 @@ http:
         -   name: cmcc-sign
             match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -21,6 +22,7 @@ http:
         -   name: cmcc-sign
             match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/'
             type: response
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -28,6 +30,7 @@ http:
         -   name: cmcc-sign
             match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -35,6 +38,7 @@ http:
         -   name: cmcc-sign
             match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -42,6 +46,7 @@ http:
         -   name: cmcc-sign
             match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -49,6 +54,7 @@ http:
         -   name: cmcc-sign
             match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

@@ -34,6 +34,7 @@ http:
         -   name: hellobike
             match: '^https:\/\/api\.hellobike\.com(?::443)?\/secretkey(?:\?|$)'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -41,6 +42,7 @@ http:
         -   name: hellobike
             match: '^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -48,6 +50,7 @@ http:
         -   name: hellobike
             match: '^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -55,6 +58,7 @@ http:
         -   name: hellobike
             match: '^https:\/\/taxiapi\.hellobike\.com(?::443)?\/api(?:\?|$)'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

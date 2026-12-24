@@ -12,6 +12,7 @@ http:
         -   name: wetalk
             match: '^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -19,6 +20,7 @@ http:
         -   name: wetalk
             match: '^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

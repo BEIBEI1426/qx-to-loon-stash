@@ -12,6 +12,7 @@ http:
         -   name: alittle
             match: '^https:\/\/crmapi\.alittle-group\.cn\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60

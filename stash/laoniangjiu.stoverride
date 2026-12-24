@@ -14,6 +14,7 @@ http:
         -   name: laoniangjiu
             match: '^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -21,6 +22,7 @@ http:
         -   name: laoniangjiu
             match: '^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

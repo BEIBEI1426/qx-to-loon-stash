@@ -2,9 +2,7 @@ name: QX 会员解锁合集
 category: bundle
 desc: '|-
 
-  - 由 ZenmoFeiShi/Qx 转换，共 8 条
-
-  - 子规则: bpzj, cwkj, gyrfalcon, mgtv, migu, mtb, xterm256, xzimu'
+  - 由 ZenmoFeiShi/Qx 转换，共 8 条'
 http:
   mitm:
   - buy.itunes.apple.com
@@ -34,6 +32,7 @@ http:
   - name: bpzj
     match: ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -41,6 +40,7 @@ http:
   - name: gyrfalcon
     match: ^https://www\.hillnohouse\.com/freev/free_city
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -48,6 +48,7 @@ http:
   - name: mgtv
     match: ^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -55,6 +56,7 @@ http:
   - name: migu
     match: ^https?:\/\/(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com\/.+
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -62,6 +64,7 @@ http:
   - name: migu
     match: ^https?:\/\/(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn\/.+
     type: request
+    engine: auto
     require-body: false
     max-size: 2097152
     timeout: 60
@@ -69,6 +72,7 @@ http:
   - name: mtb
     match: ^https:\/\/motibang\.com:8001\/api\/1\/user\/info
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -76,6 +80,7 @@ http:
   - name: xzimu
     match: ^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -83,6 +88,7 @@ http:
   - name: xzimu
     match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -90,6 +96,7 @@ http:
   - name: xzimu
     match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
     type: response
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60
@@ -97,6 +104,7 @@ http:
   - name: xzimu
     match: ^http:\/\/47\.251\.39\.178:18080\/task\/runSegment
     type: request
+    engine: auto
     require-body: true
     max-size: 2097152
     timeout: 60

@@ -14,6 +14,7 @@ http:
         -   name: midea
             match: '^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -21,6 +22,7 @@ http:
         -   name: midea
             match: '^https:\/\/mcsp\.midea\.com\/api\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -28,6 +30,7 @@ http:
         -   name: midea
             match: '^https:\/\/mcsp-api\.midea\.com\/api\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60

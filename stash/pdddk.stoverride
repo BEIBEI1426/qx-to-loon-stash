@@ -16,6 +16,7 @@ http:
         -   name: pdddk
             match: '^https:\/\/m\.pinduoduo\.net\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -23,6 +24,7 @@ http:
         -   name: pdddk
             match: '^https:\/\/api\.pinduoduo\.com\/api\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
@@ -30,6 +32,7 @@ http:
         -   name: pdddk
             match: '^https:\/\/mobile\.yangkeduo\.com\/'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60

@@ -12,6 +12,7 @@ http:
         -   name: suileyoo
             match: '^https:\/\/m\.suileyoo\.com\/api\/user\/profile'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60

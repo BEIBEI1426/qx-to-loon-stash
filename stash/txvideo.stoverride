@@ -17,6 +17,7 @@ http:
         -   name: txvideo
             match: '^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -24,6 +25,7 @@ http:
         -   name: txvideo
             match: '^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -31,6 +33,7 @@ http:
         -   name: txvideo
             match: '^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -38,6 +41,7 @@ http:
         -   name: txvideo
             match: '^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -45,6 +49,7 @@ http:
         -   name: txvideo
             match: '^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

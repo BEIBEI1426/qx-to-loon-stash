@@ -12,6 +12,7 @@ http:
         -   name: t3cx
             match: '^https:\/\/passenger\.t3go\.cn\/'
             type: request
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60
@@ -19,6 +20,7 @@ http:
         -   name: t3cx
             match: '^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin'
             type: response
+            engine: auto
             require-body: true
             max-size: 2097152
             timeout: 60

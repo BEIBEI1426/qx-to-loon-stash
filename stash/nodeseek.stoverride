@@ -12,6 +12,7 @@ http:
         -   name: nodeseek
             match: '^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$'
             type: request
+            engine: auto
             require-body: false
             max-size: 2097152
             timeout: 60
