@@ -12,6 +12,24 @@
     loon/      57 个 .plugin 单条规则 + _all.plugin 合并版（Loon 3.5.1+ 新语法）
     stash/     57 个 .stoverride
 
+## 一键导入（合集）
+
+Loon 点链接会直接跳进 App 导入，不用手动填地址：
+
+- 全部 57 条：https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FBEIBEI1426%2Fqx-to-loon-stash%2Fmain%2Floon%2Fzz-bundle-all.plugin
+- 去广告 23 条：https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FBEIBEI1426%2Fqx-to-loon-stash%2Fmain%2Floon%2Fzz-bundle-ad.plugin
+- 签到 24 条：https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FBEIBEI1426%2Fqx-to-loon-stash%2Fmain%2Floon%2Fzz-bundle-sign.plugin
+- 会员 8 条：https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FBEIBEI1426%2Fqx-to-loon-stash%2Fmain%2Floon%2Fzz-bundle-vip.plugin
+- 工具 2 条：https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2FBEIBEI1426%2Fqx-to-loon-stash%2Fmain%2Floon%2Fzz-bundle-tool.plugin
+
+Stash 在「覆写 → 添加 → 从 URL」里填（把目标换成分类名 ad / sign / vip / tool）：
+
+    https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/stash/zz-bundle-all.stoverride
+
+合集内部每条规则前都有 `# ==== slug ====` 标记，想删哪条就删那一段；删完可以本地导入，也可以 fork 本仓库改完用你自己的 raw 地址。
+
+## 逐条导入（想精细控制时用）
+
 ## Loon 导入
 
 插件 → 添加 → 填下面的地址（把文件名换成你要的规则）：
