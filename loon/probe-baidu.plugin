@@ -1,0 +1,9 @@
+#!name=探针 www.baidu.com
+#!desc=验证 MITM 是否正常工作，用完请删除
+#!author=converted
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/www\.baidu\.com\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/probe.js") with tag="probe-baidu"
+
+[MITM]
+hostname = %APPEND% www.baidu.com
