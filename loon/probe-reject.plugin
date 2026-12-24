@@ -1,0 +1,9 @@
+#!name=探针 reject qmai
+#!desc=用拒绝代替脚本，验证重写引擎是否在跑。命中则小程序会明显报错/卡住。验证完请删除。
+#!author=converted
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/catering\/common\/common-info/ then reject(404)
+
+[MITM]
+hostname = %APPEND% webapi.qmai.cn
