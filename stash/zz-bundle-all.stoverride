@@ -1,0 +1,1764 @@
+name: QX 规则库 全量合集
+category: bundle
+desc: '|-
+
+  - 由 ZenmoFeiShi/Qx 转换，共 57 条规则
+
+  - 子规则: alittle, bili, bilibili-rank, bpzj, calshot, cmcc-sign, cmcc, coolapk, cwkj, didi, guazi, guoquan, gyrfalcon, heiliao, hellobike, hongze, hupu, keep, laichong, laoniangjiu, lbx, meituan, mgtv, midea, migu, mixc, mlnb, mtb, nio, nodeseek, pdddk, pinduoduo, pingme, qqmusic, sf, smzdm, soul, suileyoo, t3, t3cx, teld, tieba, tuhu, txsports, txvideo, weibo, wetalk, wxmini, wxnwhchd, wytc, xclean, xhey, xterm256, xxcd, xzimu, ymxk, youtube'
+http:
+  mitm:
+  - crmapi.alittle-group.cn
+  - '*bili*'
+  - api-pt.chuangyuejoy.com
+  - buy.itunes.apple.com
+  - calshotapi.sdtsdt.net
+  - wx.10086.cn
+  - client.app.coc.10086.cn
+  - res.app.coc.10086.cn
+  - api.coolapk.com
+  - play.wo1wan.com
+  - 117.51.168.*
+  - 113.46.225.*
+  - common.diditaxi.com.cn
+  - freight.xiaojukeji.com
+  - daijia.kuaidadi.com
+  - 162.14.157.*
+  - ct.xiaojukeji.com
+  - res.xiaojukeji.com
+  - conf.diditaxi.com.cn
+  - api.udache.com
+  - 123.207.209.*
+  - 112.53.55.225
+  - 120.241.142.*
+  - 120.241.143.*
+  - 116.85.*
+  - 139.199.240.84
+  - mapi.xiaojukeji.com
+  - manhattan.webapp.xiaojukeji.com
+  - ddpay.xiaojukeji.com
+  - api.mxtxqe.com
+  - api.sef5w7.com
+  - sdapi.u4gdp3.com
+  - sdapi.4zu76s.com
+  - sdapi.re3k7n.com
+  - api.xqe4cxu.com
+  - api.syq8gvw.com
+  - api.zjypp7x.com
+  - apinew.n3yje.icu
+  - apinew.8hpt2duq.com
+  - apinew.fzmfbdmg.com
+  - api.7gmsut2m.com
+  - api.gq89em.com
+  - apigw.zzgqsh.com
+  - www.hillnohouse.com
+  - '*heiliao*'
+  - '*hlwxx*'
+  - '*hlwj*'
+  - '*hlcx*'
+  - '*97baoliao*'
+  - '*.adsdk2.cc'
+  - '*.adsdk3.cc'
+  - '*.adsdk4.cc'
+  - api-dc-prod-001.cyou
+  - api-dc-prod-002.cyou
+  - api-dc2-prod-01.cyou
+  - api-dc2-prod-02.cyou
+  - stats.kwvprfcr.xyz
+  - mc.yandex.ru
+  - api1.cghhqca.cc
+  - api.shuifeng.cc
+  - ads.zyudkkup.com
+  - static.cloudflareinsights.com
+  - '*.googletagmanager.com'
+  - '*.google-analytics.com'
+  - api.hellobike.com
+  - taxiapi.hellobike.com
+  - marketingapi.hellobike.com
+  - entertainment.hellobike.com
+  - api-htp.beizi.biz
+  - adservice.sigmob.cn
+  - tm.sigmob.cn
+  - mi.gdt.qq.com
+  - v2mi.gdt.qq.com
+  - resource.51downapp.cn
+  - app.hongze.net
+  - '*.hupu.com'
+  - kad.gotokeep.com
+  - 42.187.199.248
+  - api.gotokeep.com
+  - saas.laichon.com
+  - webapi.qmai.cn
+  - qmwebapi.qmai.cn
+  - mall.lbxcn.com
+  - apimobile.meituan.com
+  - feedguess.meituan.com
+  - mop.meituan.com
+  - mt-personalcenter.meituan.com
+  - assistify.meituan.com
+  - httpdns.meituan.com
+  - httpdnsmultiapi.meituan.com
+  - mobile-stream.api.mgtv.com
+  - mcsp.midea.com
+  - mcsp-api.midea.com
+  - '*.miguvideo.com'
+  - '*.migu.cn'
+  - app.mixcapp.com
+  - motibang.com
+  - app.nio.com
+  - gateway-front-external.nio.com
+  - www.nodeseek.com
+  - m.pinduoduo.net
+  - api.pinduoduo.com
+  - mobile.yangkeduo.com
+  - api.pingmeapp.net
+  - u6.y.qq.com
+  - ucmp.sf-express.com
+  - ccsp-egmas.sf-express.com
+  - haojia-api.smzdm.com
+  - s-api.smzdm.com
+  - homepage-api.smzdm.com
+  - app-api.smzdm.com
+  - user-api.smzdm.com
+  - article-api.smzdm.com
+  - qianbao.smzdm.com
+  - s3.zdmimg.com
+  - post.m.smzdm.com
+  - haojia.m.smzdm.com
+  - api-account.soulapp.cn
+  - chat-live.soulapp.cn
+  - api-a.soulapp.cn
+  - api-pay.soulapp.cn
+  - gateway-mobile-gray.soulapp.cn
+  - api-chat.soulapp.cn
+  - 120.55.55.115
+  - 120.55.62.124
+  - 121.196.203.183
+  - 47.96.20.45
+  - 47.98.54.106
+  - 118.31.112.221
+  - 8.210.3.170
+  - 47.75.72.47
+  - post.soulapp.cn
+  - api-user.soulapp.cn
+  - ssp.soulapp.cn
+  - 47.110.187.87
+  - m.suileyoo.com
+  - '*.t3go.cn'
+  - 124.71.144.189
+  - 123.60.34.69
+  - 121.36.220.180
+  - 121.37.134.39
+  - passenger.t3go.cn
+  - sgi.teld.cn
+  - sgi.teld.cc
+  - tieba.baidu.com
+  - tiebac.baidu.com
+  - mkt-gateway.tuhu.cn
+  - cl-gateway.tuhu.cn
+  - config.ab.qq.com
+  - k.ssp.qq.com
+  - app.sports.qq.com
+  - sports.ssp.qq.com
+  - i.video.qq.com
+  - iacc.qq.com
+  - rdelivery.qq.com
+  - api.weibo.cn
+  - api.wetalkapp.com
+  - energy.xiaojukeji.com
+  - gw3.ykccn.com
+  - wx.17u.cn
+  - web.meituan.com
+  - npay.meituan.com
+  - mapi.dianping.com
+  - a1d5b283e-wx621112590b635086.sh.wxgateway.com
+  - ahzhyy-xcx.ahcce.com
+  - ahzhyy.ahcce.com
+  - parking.whcsbc.com
+  - x.com
+  - abs.twimg.com
+  - abtest-tx-beijing-01.saas.sensorsdata.cn
+  - api.anythinktech.com
+  - da.anythinktech.com
+  - tk.anythinktech.com
+  - adx.anythinktech.com
+  - api.toponadss.com
+  - mobads.baidu.com
+  - mobads-logs.baidu.com
+  - mobads-pre-config.bj.bcebos.com
+  - mobads-pre-config.cdn.bcebos.com
+  - open.e.kuaishou.com
+  - open.e.kuaishou.cn
+  - stage2.chelaile.net.cn
+  - ad.xhey.top
+  - 39.108.85.131
+  - sdk.1rtb.net
+  - adx-strategy-api-cn.statisticslinks.com
+  - adx-micro.statisticslinks.com
+  - da.statisticslinks.com
+  - tk.statisticslinks.com
+  - sdkquic.e.qq.com
+  - als.baidu.com
+  - jt-sdk-ios.oss-cn-beijing.aliyuncs.com
+  - gateway.starcharge.com
+  - gateway.sccncdn.com
+  - apps.tltgame.com
+  - 47.251.39.178
+  - appapi.changan-mazda.com.cn
+  - '*.googlevideo.com'
+  - www.youtube.com
+  - m.youtube.com
+  - s.youtube.com
+  - youtubei.googleapis.com
+  force-http-engine:
+  - crmapi.alittle-group.cn
+  - '*bili*'
+  - api-pt.chuangyuejoy.com
+  - buy.itunes.apple.com
+  - calshotapi.sdtsdt.net
+  - wx.10086.cn
+  - client.app.coc.10086.cn
+  - res.app.coc.10086.cn
+  - api.coolapk.com
+  - play.wo1wan.com
+  - 117.51.168.*
+  - 113.46.225.*
+  - common.diditaxi.com.cn
+  - freight.xiaojukeji.com
+  - daijia.kuaidadi.com
+  - 162.14.157.*
+  - ct.xiaojukeji.com
+  - res.xiaojukeji.com
+  - conf.diditaxi.com.cn
+  - api.udache.com
+  - 123.207.209.*
+  - 112.53.55.225
+  - 120.241.142.*
+  - 120.241.143.*
+  - 116.85.*
+  - 139.199.240.84
+  - mapi.xiaojukeji.com
+  - manhattan.webapp.xiaojukeji.com
+  - ddpay.xiaojukeji.com
+  - api.mxtxqe.com
+  - api.sef5w7.com
+  - sdapi.u4gdp3.com
+  - sdapi.4zu76s.com
+  - sdapi.re3k7n.com
+  - api.xqe4cxu.com
+  - api.syq8gvw.com
+  - api.zjypp7x.com
+  - apinew.n3yje.icu
+  - apinew.8hpt2duq.com
+  - apinew.fzmfbdmg.com
+  - api.7gmsut2m.com
+  - api.gq89em.com
+  - apigw.zzgqsh.com
+  - www.hillnohouse.com
+  - '*heiliao*'
+  - '*hlwxx*'
+  - '*hlwj*'
+  - '*hlcx*'
+  - '*97baoliao*'
+  - '*.adsdk2.cc'
+  - '*.adsdk3.cc'
+  - '*.adsdk4.cc'
+  - api-dc-prod-001.cyou
+  - api-dc-prod-002.cyou
+  - api-dc2-prod-01.cyou
+  - api-dc2-prod-02.cyou
+  - stats.kwvprfcr.xyz
+  - mc.yandex.ru
+  - api1.cghhqca.cc
+  - api.shuifeng.cc
+  - ads.zyudkkup.com
+  - static.cloudflareinsights.com
+  - '*.googletagmanager.com'
+  - '*.google-analytics.com'
+  - api.hellobike.com
+  - taxiapi.hellobike.com
+  - marketingapi.hellobike.com
+  - entertainment.hellobike.com
+  - api-htp.beizi.biz
+  - adservice.sigmob.cn
+  - tm.sigmob.cn
+  - mi.gdt.qq.com
+  - v2mi.gdt.qq.com
+  - resource.51downapp.cn
+  - app.hongze.net
+  - '*.hupu.com'
+  - kad.gotokeep.com
+  - 42.187.199.248
+  - api.gotokeep.com
+  - saas.laichon.com
+  - webapi.qmai.cn
+  - qmwebapi.qmai.cn
+  - mall.lbxcn.com
+  - apimobile.meituan.com
+  - feedguess.meituan.com
+  - mop.meituan.com
+  - mt-personalcenter.meituan.com
+  - assistify.meituan.com
+  - httpdns.meituan.com
+  - httpdnsmultiapi.meituan.com
+  - mobile-stream.api.mgtv.com
+  - mcsp.midea.com
+  - mcsp-api.midea.com
+  - '*.miguvideo.com'
+  - '*.migu.cn'
+  - app.mixcapp.com
+  - motibang.com
+  - app.nio.com
+  - gateway-front-external.nio.com
+  - www.nodeseek.com
+  - m.pinduoduo.net
+  - api.pinduoduo.com
+  - mobile.yangkeduo.com
+  - api.pingmeapp.net
+  - u6.y.qq.com
+  - ucmp.sf-express.com
+  - ccsp-egmas.sf-express.com
+  - haojia-api.smzdm.com
+  - s-api.smzdm.com
+  - homepage-api.smzdm.com
+  - app-api.smzdm.com
+  - user-api.smzdm.com
+  - article-api.smzdm.com
+  - qianbao.smzdm.com
+  - s3.zdmimg.com
+  - post.m.smzdm.com
+  - haojia.m.smzdm.com
+  - api-account.soulapp.cn
+  - chat-live.soulapp.cn
+  - api-a.soulapp.cn
+  - api-pay.soulapp.cn
+  - gateway-mobile-gray.soulapp.cn
+  - api-chat.soulapp.cn
+  - 120.55.55.115
+  - 120.55.62.124
+  - 121.196.203.183
+  - 47.96.20.45
+  - 47.98.54.106
+  - 118.31.112.221
+  - 8.210.3.170
+  - 47.75.72.47
+  - post.soulapp.cn
+  - api-user.soulapp.cn
+  - ssp.soulapp.cn
+  - 47.110.187.87
+  - m.suileyoo.com
+  - '*.t3go.cn'
+  - 124.71.144.189
+  - 123.60.34.69
+  - 121.36.220.180
+  - 121.37.134.39
+  - passenger.t3go.cn
+  - sgi.teld.cn
+  - sgi.teld.cc
+  - tieba.baidu.com
+  - tiebac.baidu.com
+  - mkt-gateway.tuhu.cn
+  - cl-gateway.tuhu.cn
+  - config.ab.qq.com
+  - k.ssp.qq.com
+  - app.sports.qq.com
+  - sports.ssp.qq.com
+  - i.video.qq.com
+  - iacc.qq.com
+  - rdelivery.qq.com
+  - api.weibo.cn
+  - api.wetalkapp.com
+  - energy.xiaojukeji.com
+  - gw3.ykccn.com
+  - wx.17u.cn
+  - web.meituan.com
+  - npay.meituan.com
+  - mapi.dianping.com
+  - a1d5b283e-wx621112590b635086.sh.wxgateway.com
+  - ahzhyy-xcx.ahcce.com
+  - ahzhyy.ahcce.com
+  - parking.whcsbc.com
+  - x.com
+  - abs.twimg.com
+  - abtest-tx-beijing-01.saas.sensorsdata.cn
+  - api.anythinktech.com
+  - da.anythinktech.com
+  - tk.anythinktech.com
+  - adx.anythinktech.com
+  - api.toponadss.com
+  - mobads.baidu.com
+  - mobads-logs.baidu.com
+  - mobads-pre-config.bj.bcebos.com
+  - mobads-pre-config.cdn.bcebos.com
+  - open.e.kuaishou.com
+  - open.e.kuaishou.cn
+  - stage2.chelaile.net.cn
+  - ad.xhey.top
+  - 39.108.85.131
+  - sdk.1rtb.net
+  - adx-strategy-api-cn.statisticslinks.com
+  - adx-micro.statisticslinks.com
+  - da.statisticslinks.com
+  - tk.statisticslinks.com
+  - sdkquic.e.qq.com
+  - als.baidu.com
+  - jt-sdk-ios.oss-cn-beijing.aliyuncs.com
+  - gateway.starcharge.com
+  - gateway.sccncdn.com
+  - apps.tltgame.com
+  - 47.251.39.178
+  - appapi.changan-mazda.com.cn
+  - '*.googlevideo.com'
+  - www.youtube.com
+  - m.youtube.com
+  - s.youtube.com
+  - youtubei.googleapis.com
+  url-rewrite:
+  - ^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/ - reject-dict
+  - ^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\/ - reject-200
+  - ^https:\/\/api-pt\.chuangyuejoy\.com\/ad\/ - reject-dict
+  - ^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.png - reject-img
+  - ^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.html - reject-200
+  - ^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit - reject
+  - https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch - reject-dict
+  - ^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getMulti\? - reject-dict
+  - ^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget - reject-dict
+  - ^https:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds - reject-dict
+  - ^https:\/\/freight\.xiaojukeji\.com\/gateway - reject-dict
+  - ^https:\/\/daijia\.kuaidadi\.com:443\/gateway - reject-dict
+  - ^https:\/\/api\.udache\.com\/gulfstream\/watson\/v1\/bubble\/getBubble - reject-dict
+  - ^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getInsActivityV2 - reject-dict
+  - ^https:\/\/conf\.diditaxi\.com\.cn\/ota\/na\/yuantu\/infoList - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/splashInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/noticeInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/IndexList\/homeFloatAd - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/activityInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/skitAdInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/countPopTotal - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/barsUserAdInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/ad\/config - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/vajraInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/bannerInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/bardCacheAdInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/barsIndexAdInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/comicAdInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/liveEventAdInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/novelAdInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Ad\/sportAdInfo - reject-dict
+  - ^https?:\/\/[\w.-]+\/App\/Resource\/CommentAd\/show - reject-dict
+  - ^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$ - reject-dict
+  - ^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?$ - reject
+  - ^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?$ - reject
+  - ^https?:\/\/api-ad\d+\.adsdk\d+\.cc - reject-dict
+  - ^https?:\/\/api-dc2?-prod-\d+\.cyou\/api\/eventTracking - reject-dict
+  - ^https?:\/\/stats\.kwvprfcr\.xyz - reject
+  - ^https?:\/\/mc\.yandex\.ru - reject
+  - ^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking - reject-dict
+  - ^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking - reject-dict
+  - ^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking - reject-dict
+  - ^https?:\/\/static\.cloudflareinsights\.com\/beacon - reject
+  - ^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|gtm\.js)(?:\?.*)?$ - reject
+  - ^https?:\/\/(?:www\.)?google-analytics\.com\/ - reject
+  - ^https?:\/\/api-htp\.beizi\.biz\/mb\/sdk0\/json(?:\?|$) - reject-200
+  - ^https?:\/\/adservice\.sigmob\.cn\/(?:hb\/v2\/ad|ad\/v4)(?:\?|$) - reject-200
+  - ^https?:\/\/tm\.sigmob\.cn\/(?:waterfall\/v1|strategy\/v6)(?:\?|$) - reject-200
+  - ^https?:\/\/(?:mi|v2mi)\.gdt\.qq\.com\/(?:gdt_mview\.fcg|server_bidding2)(?:\?|$) - reject-200
+  - ^https:\/\/fairy\.mobileapi\.hupu\.com\/gallery\/getmod2 - reject-200
+  - ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/reddot\/v1\/app\/getReddot - reject-dict
+  - ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/(bbsallapi\/tag\/v1\/heatTag|bbsrankapi\/v1\/rating\/list) - reject-dict
+  - ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/search\/v2\/(hintkeylist|hotkeylist) - reject-dict
+  - ^https:\/\/goblin\.hupu\.com\/\d\/\d\.\d\.\d+\/interfaceAd\/getOther\/(v\d|batch) - reject-dict
+  - ^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.0\.86\/bplcommentapi\/bpl\/score_tab\/groups - reject-dict
+  - ^https:\/\/games\.mobileapi\.hupu\.com\/3\/8\.0\.86\/bplapi\/banner\/getLocationBanners - reject-dict
+  - ^https:\/\/api\.gotokeep\.com\/messenger\/v\d\/conversations\/unread - reject-dict
+  - ^https:\/\/kad\.gotokeep\.com\/op-engine-webapp\/v\d\/ad - reject-dict
+  - ^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v\d\/ad\/preload - reject-dict
+  - ^https:\/\/api\.gotokeep\.com\/search\/v\d\/hotHashtag\/list - reject-dict
+  - ^https:\/\/api\.gotokeep\.com\/search\/v\d\/hotCourse\/list - reject-dict
+  - ^https:\/\/api\.gotokeep\.com\/search\/v\d\/hotword\/list - reject-dict
+  - ^https:\/\/api\.gotokeep\.com\/search\/v\d\/default\/keyword\/list - reject-dict
+  - ^https?:\/\/(httpdns|httpdnsvip|httpdnsmultiapi|httpdnsmultiapivip)\.meituan\.com\/ - reject
+  - ^http:\/\/103\.37\.155\.60\/fetch - reject
+  - ^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList - reject-dict
+  - ^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList - reject-dict
+  - ^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow - reject-dict
+  - ^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend - reject-dict
+  - ^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/(other_modul|wiki_related_modul) - reject-dict
+  - ^https:\/\/s3\.zdmimg\.com\/third\/index - reject-dict
+  - ^https:\/\/app-api\.smzdm\.com\/util\/loading - reject-dict
+  - ^https:\/\/ssp\.soulapp\.cn\/api\/q - reject-dict
+  - ^https:\/\/api-chat\.soulapp\.cn\/chat\/quick\/menu\/v2 - reject-dict
+  - ^https:\/\/api-chat\.soulapp\.cn\/chat\/guide\/defaultWord - reject-dict
+  - ^https:\/\/api-chat\.soulapp\.cn\/chat\/attach\/menu - reject-dict
+  - ^https:\/\/api-chat\.soulapp\.cn\/chat\/entrance\/first - reject-dict
+  - ^https:\/\/chat-live\.soulapp\.cn\/live\/planet\/recListV2 - reject-200
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/popup - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/negativeScreen - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/open-app-api\/api\/intime\/push\/offline\/pull - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/addressUp - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v1\/ad\/getNotices - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v1\/resource\/getPageSceneListData - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v1\/resource\/getTripRemind - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/common-app-api\/api\/passenger\/v1\/getCardInfo - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v3\/resource\/bottom - reject-dict
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-app-api\/notoken\/api\/home\/v\d\/leftmenu - reject-dict
+  - ^http:\/\/.+\/resolve - reject
+  - ^https:\/\/tiebac\.baidu\.com\/c\/u\/chat\/getChatSubscriptionList - reject-dict
+  - ^https:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover - reject-dict
+  - ^https:\/\/tiebac\.baidu\.com\/c\/f\/forum\/forumGuide - reject-dict
+  - ^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme - reject-dict
+  - ^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-push-message-box\/banner\/cms\/getIndexBanner - reject-dict
+  - ^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getAutoSuperConfig - reject-dict
+  - ^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-cms\/circle\/recommend\/v3 - reject-dict
+  - ^https:\/\/mkt-gateway\.tuhu\.cn\/mlp-product-search-api\/search\/helper\/defaultAndHotWord - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/2\/guest\/cardlist - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/2\/checkin\/show - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/2\/cardlist\? - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/!\/sug\/list\/finderchangemode - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/2\/live\/media_homelist - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/2\/!\/was\/finder\/searchbarchange - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/2\/search\/container_discover\? - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/2\/profile\/recommend_popusers - reject-dict
+  - ^https:\/\/api\.weibo\.cn\/2\/client\/version - reject-dict
+  - ^https:\/\/energy\.xiaojukeji\.com\/mission\/api\/page\/activityInfo - reject-dict
+  - ^https:\/\/energy\.xiaojukeji\.com\/mission\/api\/page\/getPageDetail - reject-dict
+  - ^https:\/\/energy\.xiaojukeji\.com\/energy\/hummer\/api\/resource\/display - reject-dict
+  - ^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/member\/facade\/charge\/personal\/center - reject-dict
+  - ^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/enterpriseWeChatConfig\/app\/queryCityConfig - reject-dict
+  - ^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/appAdvertising\/queryAdvertisingByParams - reject-dict
+  - ^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/charge\/activity\/package\/newest - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/wxorderextend\/banner\/get - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/xcxhomeapi\/aggregator\/index - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/mytourapi\/mytrip\/blankflight - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/membermessageuserapi\/message\/list - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/wechatmypubapi\/myInfo\/messageBox - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/membermessageuserapi\/category\/getCategory - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/homemarketapi\/search\/recommend - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/mytourapi\/blankpage\/recommendList - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/homemarketapi\/aggregator\/index - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/wxocbdapi\/adService\/getAd - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/xcxhomeapi\/home\/converge - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/platformpubapi\/customer\/lead\/getInfo - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/mytourapi\/mytrip\/toptips - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/vacation\/webapp\/tailor\/miniHomeConfig - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/wireless\/monitor\/wx\/common\/compressevent - reject-dict
+  - ^https:\/\/wx\.17u\.cn\/wechatmypubapi\/myInfo\/listIcons - reject-dict
+  - ^https:\/\/a1d5b283e-wx621112590b635086\.sh\.wxgateway\.com\/xcxhomeapi\/home\/screen - reject-dict
+  - ^https:\/\/mapi\.dianping\.com\/baymax\/adrec\/getrecads - reject-dict
+  - ^https:\/\/mapi\.dianping\.com\/baymax\/getSlotAds - reject-dict
+  - ^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone - reject-dict
+  - ^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/resources - reject-dict
+  - ^https:\/\/npay\.meituan\.com\/conch\/flow\/mypage-wallet-info - reject-dict
+  - ^https:\/\/web\.meituan\.com\/newUser\/returnMoney\/popWindow - reject-dict
+  - ^https?:\/\/(?:api|da|tk|adx)\.anythinktech\.com\/ - reject
+  - ^https?:\/\/api\.toponadss\.com\/ - reject
+  - ^https?:\/\/mobads(?:-logs)?\.baidu\.com\/ - reject
+  - ^https?:\/\/mobads-pre-config\.(?:bj|cdn)\.bcebos\.com\/ - reject
+  - ^https?:\/\/open\.e\.kuaishou\.(?:com|cn)\/ - reject
+  - ^https?:\/\/stage2\.chelaile\.net\.cn\/sdk - reject
+  - ^https?:\/\/ad\.xhey\.top\/next\/(?:app\/adx\/|promote\/operation\/appstart\/adx\/|ad\/event\/track\/).* - reject
+  - ^https?:\/\/39\.108\.85\.131\/next\/(?:ios\/config\/cache|promote\/operation\/config\/get\/cache)(?:\?.*)?$ - reject
+  - ^https?:\/\/sdk\.1rtb\.net\/sdk\/(?:config\/v2a|req_ad)(?:\?.*)?$ - reject
+  - ^https?:\/\/adx-strategy-api-cn\.statisticslinks\.com\/sdk\/pl_strategy(?:\?.*)?$ - reject
+  - ^https?:\/\/adx-micro\.statisticslinks\.com\/http_bid(?:\?.*)?$ - reject
+  - ^https?:\/\/da\.statisticslinks\.com\/v1\/open\/da(?:\?.*)?$ - reject
+  - ^https?:\/\/tk\.statisticslinks\.com\/v2\/open\/a_tk(?:\?.*)?$ - reject
+  - ^https?:\/\/sdkquic\.e\.qq\.com\/launch(?:\?.*)?$ - reject
+  - ^https?:\/\/als\.baidu\.com\/clog\/glog(?:\?.*)?$ - reject
+  - ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) https://$1$2$3 302
+  - ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$) - reject-200
+  - ^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads - reject-200
+  - ^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) - reject-200
+  - ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-200
+  - ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$ - reject-200
+  header-rewrite:
+  - ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$ request-replace Accept-Encoding identity
+  - ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed) request-replace Accept-Encoding identity
+  - ^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico) request-replace Accept-Encoding identity
+  body-rewrite:
+  - ^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? response-jq .data.list = []
+  - ^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) response-jq .data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null
+  - ^https:\/\/api\.coolapk\.com\/v6\/user\/profile response-jq .data.level = 20 | .data.fans = 99999 | .data.experience = 94575543 | .data.next_level_experience = 200000000
+  - ^https:\/\/api\.coolapk\.com\/v6\/main\/init response-jq del(.data[]? | select(.entityId == 944 or .entityId == 945 or .entityId == 24455 or .entityId == 36839 or .entityId == 1635 or .title == "关注")) | .data |= map(if .entities then .entities |= map(select(.entityId != 1635 and .entityId != 2261 and .entityId != 1633 and .entityId != 413 and .entityId != 417 and .entityId != 1754 and .entityId != 1966 and .entityId != 2274 and .entityId != 1170 and .entityId != 1175 and .entityId != 1190 and .entityId != 2258 and .title != "关注")) else . end)
+  - ^https:\/\/api\.coolapk\.com\/v6\/main\/indexV8 response-jq .data |= map(select((.entityId != 32557 and .entityId != 29349 and .entityId != 28621) and (.title | test("值得买|红包") | not)))
+  - ^https:\/\/api\.coolapk\.com\/v6\/page\/dataList response-jq .data |= map(select(.title != "话题热议" and (.entityId != 36104 and .entityId != 24309 and .entityId != 12889 and .entityId != 21063 and .entityId != 35730 and .entityId != 35846 and .entityId != 28374 and .entityId != 28375 and .entityId != 27332 and .entityId != 20090 and .entityId != 28773 and .entityId != 29343 and .entityId != 21106)) | if .entities then (.entities |= map(select(.title != "睡个好觉需要什么？"))) else . end)
+  - ^https:\/\/api\.coolapk\.com\/v6\/account\/loadConfig\?key=my_page_card_config response-jq .data |= map(select(.entityType != "textLink" and (.entityId != 1001 and .entityId != 1003 and .entityId != 1004 and .entityId != 1005)) | if .entities then .entities |= map(select(.entityType != "textLink")) else . end)
+  - ^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/userinfo response-jq .info.LevelInfo.Level = 999 | .info.LevelInfo.VipLevel = 8 | .info.LevelInfo.Svip = 8 | .info.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .info.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"
+  - ^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/useropeninfo response-jq .data.LevelInfo.Level = 999 | .data.LevelInfo.VipLevel = 8 | .data.LevelInfo.Svip = 8 | .data.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .data.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"
+  - ^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget response-jq if (type) == "object" then (if (.data | type) == "object" then .data = {} else . end) else . end
+  - ^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast response-jq if (type) == "object" then (if (.data | type) == "object" then (if (.data.order_cards | type) == "object" then .data.order_cards |= del(.marketing_card, .super_banner_card, .car_owner_widget_card, .widget_card) else . end) | (if (.data.disorder_cards | type) == "object" then .data.disorder_cards |= del(.communicate_card, .not_login_bottom_bar, .riding_code_card) else . end) | (if (.data.disorder_cards.car_icon.data | type) == "object" then .data.disorder_cards.car_icon.data |= del(.icon_info_new_agreement) else . end) else . end) else . end
+  - ^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow response-jq if (type) == "object" then (if (.data | type) == "object" then (if (.data.order_cards | type) == "object" then .data.order_cards |= del(.new_loss_banner_card) else . end) else . end) else . end
+  - ^https:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf response-jq if (type) == "object" then (if (.data | type) == "object" then (.data |= del(.bottom_bar)) | (if (.data.dache_card_info | type) == "object" then .data.dache_card_info = {} else . end) else . end) else . end
+  - ^https:\/\/common\.diditaxi\.com\.cn\/common\/v[5-9]\/usercenter\/layout response-jq .data.layout.order |= map(select(. == "center_base_info_card" or . == "center_order_related_card" or . == "center_wallet_finance_card")) | (.data.instances.center_wallet_finance_card.data.view_info |= map(select(.title == "优惠卡券"))) | del(.data.instances.center_marketing_card, .data.instances.center_member_card, .data.instances.center_tool_card, .data.instances.center_widget_list)
+  - ^https:\/\/common\.diditaxi\.com\.cn\/common\/v\d\/usercenter\/me response-jq .data.cards |= (map(select(.title != "天天领福利" and .title != "金融服务" and .title != "更多服务" and .title != "企业服务" and .title != "安全中心")) | map(if .tag == "wallet" then (.items |= map(select(.title == "优惠券"))) | (if .card_type == 4 then .bottom_items |= map(select(.title == "省钱套餐" or .title == "出行里程")) else . end) else . end))
+  - ^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core response-jq .data.order_cards.nav_list_card.data |= map(select(.nav_id == "dache_anycar" or .nav_id == "driverservice" or .nav_id == "bike" or .nav_id == "carmate" or .nav_id == "nav_more_v3")) | .data.disorder_cards.bottom_nav_list.data |= map(select(.id == "v6x_home" or .id == "home_page" or .id == "user_center")) | .data.disorder_cards.top_nav_list.data.top_nav_info |= map(select(.name != "旅行" and .name != "车主"))
+  - ^https:\/\/api\.udache\.com\/gulfstream\/pre-sale\/v1\/other\/pGetSceneList response-jq .data.scene_list |= map(select(.text != "优惠商城")) | .data.show_data |= map(.scene_ids |= map(select(. != "scene_coupon_mall")))
+  - ^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/oversea\/layout response-jq del(.data.instances.oversea_main_banner)
+  - ^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v1\/dache_homepage_layout response-jq del(.data.instances["xp-card-01"])
+  - ^https:\/\/api\.udache\.com\/gulfstream\/passenger-center\/v2\/other\/pInTripLayout response-jq del(.data.order_components[8].data) | .data.order_components |= map(select(.name != "passenger_common_casper"))
+  - ^https:\/\/mapi\.xiaojukeji\.com\/passenger-wallet\/api\/v[\d.]+\/wallet\/homepage response-jq .data.cardList |= (map(if .mcode == "index_assets_v6" then .detailData |= (del(.myCreditLimit) | .discountList |= .[:3] | del(.noticeList)) else . end) | map(select(.mcode == "index_assets_v6")))
+  - ^https:\/\/manhattan\.webapp\.xiaojukeji\.com\/zootopia\/api\/my-assets\/get-assets-data response-jq del(.data.myQuotaModularRes, .data.assetsData.myQuotaModularRes, .data.banner, .data.assetsData.banner, .data.myGuaranteeModularRes, .data.assetsData.myGuaranteeModularRes)
+  - ^https:\/\/manhattan\.webapp\.xiaojukeji\.com\/zootopia\/api\/my-assets\/module-is-show response-jq .data = []
+  - ^https:\/\/ddpay\.xiaojukeji\.com\/ddpay\/api\/manhattan-small-change\/get-all-config response-jq .data.result = []
+  - ^https:\/\/ddpay\.xiaojukeji\.com\/ddpay\/api\/manhattan-small-change\/get-apollo-config response-jq .data.result.hideList = []
+  - ^https:\/\/fairy\.mobileapi\.hupu\.com\/mang\/preview\/banners response-jq .data = null
+  - ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/buffer\/hotList response-jq del(.result.topBanner)
+  - ^https:\/\/bbs\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bbsallapi\/lego\/data response-jq .data.cards |= map(if .code == "multiIcon" then .components |= map(select(.data.title != "个性换肤" and .data.title != "专家预测" and .data.title != "邀请好友" and .data.title != "版主中心" and .data.title != "JRs战术板" and .data.title != "草稿箱" and .data.title != "58同城")) else . end) | .data.cards |= map(select(.components | if type == "array" then all(.data.title != "我的应用") else true end))
+  - ^https:\/\/games\.mobileapi\.hupu\.com\/\d\/\d\.\d\.\d+\/bplapi\/user\/v1\/more response-jq del(.result.vipInfo)
+  - ^https:\/\/api\.gotokeep\.com\/athena\/v\d\/people\/my response-jq del(.data.memberInfo) | .data.groupTags |= map(select(.tags | all(.name != "订单与钱包" and .name != "我的团队" and .name != "帮助中心")))
+  - ^https:\/\/api\.gotokeep\.com\/config\/v\d\/basic response-jq .data.coursePageConfigs.courseTabs |= map(select(.name != "直播" and .name != "会员")) | .data.bottomBarControl.tabs |= map(select(.name != "商城" and .name != "课程" and .name != "今日"))
+  - ^https:\/\/haojia-api\.smzdm\.com\/home\/list response-jq del(.data.banner_v2, .data.widget) | if .data.rows then .data.rows |= map(select(has("ad_banner_id") | not) | select(.ad != "ad_campaign_id_" and .ad != "ad_campaign_name" and .ad != "abs_position")) else . end
+  - ^https:\/\/app-api\.smzdm\.com\/util\/update response-jq del(.data.ad_black_list, .data.operation_float, .data.haojia_widget)
+  - '^https:\/\/homepage-api\.smzdm\.com\/v3\/home response-jq def clean: if type == "array" then map(clean) | map(select(. != null)) elif type == "object" then if .cell_type == "23008" or .cell_type == "23005" or .cell_type == "23024" then null else with_entries(.value |= clean) end else . end; .data |= clean | .data.functions |= map(select(.type == "message")) | .data.component |= map(select(.zz_type == "circular_banner" or .zz_type == "fixed_banner" or .zz_type == "filter" or .zz_type == "list")) | del(.data.widget, .data.operation_float_screen)'
+  - ^https:\/\/s-api\.smzdm\.com\/sou\/list_v10 response-jq if .data.rows then .data.rows |= map(select(.model_type != "ads" and .article_tag != "广告" and .tag != "广告" and .left_tag != "广告" and .expose_sct != "广告" and .promotion_type != 3)) else . end
+  - ^https:\/\/user-api\.smzdm\.com\/vip response-jq del(.data.big_banner, .data.top_banner, .data.yaoqingshaiwu)
+  - ^https:\/\/user-api\.smzdm\.com\/vip\/bottom_card_list response-jq del(.data.rows)
+  - ^https:\/\/article-api\.smzdm\.com\/publish\/get_bubble response-jq .data = null
+  - ^https:\/\/qianbao\.smzdm\.com\/v\d\/app\/home response-jq .data |= map(select(.id == "40" or .id == "20"))
+  - ^https:\/\/haojia\.m\.smzdm\.com\/detail_modul\/user_related_modul response-jq del(.data.super_coupon)
+  - ^https:\/\/post\.m\.smzdm\.com\/ajax_app\/ajax_get_footer_list response-jq if .data.activity_banner.hot_widget then .data.activity_banner.hot_widget |= map(del(.pic_url)) else . end
+  - ^https:\/\/api-a\.soulapp\.cn\/v2\/post\/gift\/list response-jq .data = null
+  - ^https:\/\/post\.soulapp\.cn\/hot\/soul\/rank response-jq .data = null
+  - ^https:\/\/gateway-mobile-gray\.soulapp\.cn\/mobile\/app\/version\/queryIos response-jq .data = null
+  - ^https:\/\/api-chat\.soulapp\.cn\/chat\/limitInfo response-jq .data.limit = false
+  - ^https:\/\/post\.soulapp\.cn\/v\d\/post\/homepage\/guide\/card response-jq .data = null
+  - ^https:\/\/api-user\.soulapp\.cn\/furion\/position\/content response-jq .data = null
+  - ^https:\/\/api-account\.soulapp\.cn\/teenager\/config response-jq .data = null
+  - ^https:\/\/47\.110\.187\.87\/winterfell\/(?:v2\/)?getIpByDomain response-jq .data = null
+  - ^https:\/\/api-a\.soulapp\.cn\/official\/scene\/module response-jq .data = null
+  - ^https:\/\/chat-live\.soulapp\.cn\/chatroom\/chatClassifyRoomList response-jq .data.roomList = []
+  - ^https:\/\/api-user\.soulapp\.cn\/v6\/planet\/config response-jq .data.gameInfo.gameCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对")) | .data.coreCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对") | if .secondCards then .secondCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对")) else . end | if .style == 2 then .style = 1 else . end)
+  - ^https:\/\/post\.soulapp\.cn\/v2\/post\/recSquare\/subTabs response-jq .data |= map(select(.tabType == 7 or .tabType == 6 or .tabType == 2))
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/solution-passenger-api\/notoken\/trip\/api\/solution\/passenger\/open\/getHomeMenuList response-jq .data.baseMenuList |= map(select(.menuId == "100001" or .menuId == "100018" or .menuId == "100046")) | .data.subMenuList = []
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getNegativescreen response-jq .data = null
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getActivityPopup response-jq .data = null
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getNotices response-jq .data = null
+  - ^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/resourceLocation\/floating response-jq .data = null
+  - ^https:\/\/tiebac\.baidu\.com\/livefeed\/feed response-jq del(.data.banner.items)
+  - ^https:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home response-jq del(.vip_banner, .tools)
+  - ^https:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile response-jq del(.banner, .duxiaoman_entry, .recom_naws_list, .vip_banner, .namoaixud_entry, .user.user_growth, .zone_info[1].commerce, .zone_info[2].banner, .zone_info[0].common_func, .zone_info[3].game, .zone_info[4].auxiliary_func) | .custom_grid |= map(select(.type != 60 and .type != 53 and .type != 58 and .type != 50 and .type != 10 and .type != 64 and .type != 51 and .type != 52 and .type != 55 and .type != 57 and .type != 62))
+  - ^https:\/\/tieba\.baidu\.com\/c\/f\/frs\/frsBottom response-jq del(.card_activity.small_card, .card_activity.big_card, .ai_chatroom_guide)
+  - ^https:\/\/cl-gateway\.tuhu\.cn\/cl-shop-api\/shopTab\/getModuleForC response-jq del(.data.bannersList) | .data.cmsList |= map(select(.bottomMargin != 12))
+  - ^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getCmsModuleList response-jq .data.cmsList |= map(select(.moduleTypeId != 90 and .moduleTypeId != 17 and .moduleTypeId != 13 and .moduleTypeId != 35 and .moduleTypeId != 10 and .moduleTypeId != 7 and .mainTitle != "保养超值卡" and .mainTitle != "特价团购" and .mainTitle != "合作加盟" and .mainTitle != "抖音团购券兑换" and .mainTitle != "集团客户" and .mainTitle != "美团兑换" and .mainTitle != "评价途虎"))
+  - '^https:\/\/api\.weibo\.cn\/2\/statuses\/container_detail_comment response-jq def str: (. // "") | tostring;  def is_jd:   (type == "object") and (     ((.content_auth_info?.content_auth_title? | str) == "荐读") or     ((.content_auth_info_dark?.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_info?.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_info_dark?.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_title? | str) == "荐读") or     ((.data?.blog?.content_auth_info?.content_auth_title? | str) == "荐读") or     ((.data?.blog?.content_auth_info_dark?.content_auth_title? | str) == "荐读") or     ((.data?.blog?.content_auth_title? | str) == "荐读")   );  def has_ad_source:   (type == "object") and (     ((.actionlog?.source? | str) == "ad") or     ((.data?.actionlog?.source? | str) == "ad") or     ((.data?.blog?.actionlog?.source? | str) == "ad") or     (if (.data?.blog?.buttons | type) == "array" then       ((.data.blog.buttons | map(.actionlog?.source? | str) | index("ad")) != null)     else       false     end)   );  def is_comment_header_filter:   (type == "object") and (     ((.type? | str) == "comment_header_filter") or     ((.data?.type? | str) == "comment_header_filter")   );  def is_ad:   (type == "object") and (     ((.mblogtypename? | str) == "广告") or     ((.data?.mblogtypename? | str) == "广告") or     ((.data?.blog?.mblogtypename? | str) == "广告") or     (.ad_object? != null) or     (.data?.ad_object? != null) or     (.adid? != null) or     (.data?.adid? != null) or     (.is_ad_card? == 1 or .is_ad_card? == true or .data?.is_ad_card? == 1 or .data?.is_ad_card? == true) or     (.ad_marked? == true or .data?.ad_marked? == true) or     has_ad_source or     is_jd   );  if (.items | type) == "array" then   .items |= map(select((is_ad | not) and (is_comment_header_filter | not))) else   . end'
+  - '^https:\/\/api\.weibo\.cn\/2\/statuses\/container_detail response-jq def str:(.//"")|tostring;  def is_jd:   (type=="object") and (     ((.content_auth_info?.content_auth_title? | str)=="荐读") or     ((.content_auth_info_dark?.content_auth_title? | str)=="荐读") or     ((.content_auth_title? | str)=="荐读") or     ((.data?.content_auth_info?.content_auth_title? | str)=="荐读") or     ((.data?.content_auth_info_dark?.content_auth_title? | str)=="荐读") or     ((.data?.content_auth_title? | str)=="荐读") or     ((.data?.blog?.content_auth_info?.content_auth_title? | str)=="荐读") or     ((.data?.blog?.content_auth_title? | str)=="荐读")   );  def is_ad:   (type=="object") and (     (.is_ad_card?==1 or .is_ad_card?==true or .data?.is_ad_card?==1 or .data?.is_ad_card?==true) or     (.ad_marked?==true or .data?.ad_marked?==true) or     (.promotion?!=null or .data?.promotion?!=null) or     ((.actionlog?.source? | str)=="ad") or     ((.data?.actionlog?.source? | str)=="ad") or     ((.source? | str)=="ad") or     ((.data?.source? | str)=="ad") or     ((.mblogtypename? | str)=="广告") or     ((.data?.mblogtypename? | str)=="广告")   );  def is_follow_reco_title:   (type=="object") and ((.data|type)=="object") and ((.data.card_type//0)==4) and ((.data.desc|str)=="关注推荐");  def is_follow_reco_list:   (type=="object") and ((.data|type)=="object") and ((.data.card_type//0)==86) and   ((.data.sub_cards|type)=="array") and ((.data.sub_cards[0]|type)=="object") and   ((.data.sub_cards[0].buttons|type)=="array") and ((.data.sub_cards[0].buttons[0]|type)=="object") and   ((.data.sub_cards[0].buttons[0].type|str)=="follow");  def is_follow_reco_card:   (is_follow_reco_title or is_follow_reco_list);  def is_top_searching:   (type=="object") and (     (((.itemid|type)=="string") and ((.itemid|str)=="top_searching")) or     (((.hint|type)=="string") and ((.hint|str)=="大家都在搜")) or     (((.data|type)=="object") and (       (((.data.itemid|type)=="string") and ((.data.itemid|str)=="top_searching")) or       (((.data.hint|type)=="string") and ((.data.hint|str)=="大家都在搜")) or       (((.data.card_type//0)==248) and (((.data.itemid|type)=="string") and ((.data.itemid|str)=="top_searching")))     ))   );  def is_remove_card:   (is_follow_reco_card or is_top_searching or is_ad or is_jd);  def drop_remove:   if (type=="array") then     map(select((type!="object") or ((is_remove_card|not))))   else     .   end;  (if (.pageHeader|type)=="object" and (.pageHeader.data|type)=="object" and (.pageHeader.data.items|type)=="array" then   (.pageHeader.data.items |= map(     if (.items|type)=="array" then       .items |= drop_remove     else       .     end   ))   | (.pageHeader.data.items |= drop_remove) else   . end) | (if (.data|type)=="array" then     .data |= drop_remove   else     .   end) | (if (.data|type)=="object" and (.data.items|type)=="array" then     .data.items |= drop_remove   else     .   end) | (if (.data|type)=="object" and (.data.data|type)=="array" then     .data.data |= drop_remove   else     .   end)'
+  - '^https:\/\/api\.weibo\.cn\/2\/search\/container_timeline response-jq def str: (. // "") | tostring;  def is_jd:   (type == "object") and (     ((.content_auth_info?.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_info?.content_auth_title? | str) == "荐读") or     ((.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_title? | str) == "荐读")   );  def is_ad_core:   (type == "object") and (     ((.mblogtypename? | str) == "广告") or     ((.data?.mblogtypename? | str) == "广告") or     ((.source? | str) == "ad") or     ((.data?.source? | str) == "ad") or     ((.data?.dynamic_info?.type? | str) == "ad") or     (.is_ad_card? == 1 or .is_ad_card? == true or .data?.is_ad_card? == 1 or .data?.is_ad_card? == true) or     (.ad_marked? == true or .data?.ad_marked? == true) or     (.promotion? != null or .data?.promotion? != null) or     ((.data?.content_auth_info?.actionlog?.source? | str) == "ad") or     ((.content_auth_info?.actionlog?.source? | str) == "ad") or     ((.data?.url_struct?[0]?.long_url? | str | contains("weiboad")) or (.data?.url_struct?[0]?.ori_url? | str | contains("reallog_mark_ad")))   );  def is_bad: is_jd or is_ad_core;  def filter_list:   if (type == "array") then     map(select((. | is_bad) | not))   elif (type == "object") then     reduce (keys[]) as $k ({}; if (.[$k] | is_bad) then . else . + {($k): .[$k]} end)   else     .   end;  if (.items? | type) == "array" or (.items? | type) == "object" then   .items |= filter_list else   . end | if (.data?.items? | type) == "array" or (.data?.items? | type) == "object" then   .data.items |= filter_list else   . end | if (.data?.cards? | type) == "array" or (.data?.cards? | type) == "object" then   .data.cards |= filter_list else   . end'
+  - '^https:\/\/api\.weibo\.cn\/2\/profile\/me response-jq def str: (. // "") | tostring;  def is_keep_root:   (type == "object") and (     ((.itemId? | str) == "profileme_mine") or     ((.itemId? | str) == "100505_-_top8") or     ((.itemId? | str) == "100505_-_profilevisitor")   );  def clean_profileme:   if (type == "object") and ((.itemId? | str) == "profileme_mine") then     del(.header.vipView, .header.vipIcon)   else     .   end;  def clean_top8:   if (type == "object") and ((.itemId? | str) == "100505_-_top8") then     if (.items | type) == "array" then       .items |= map(select(         ((.itemId? | str) == "100505_-_album") or         ((.itemId? | str) == "100505_-_like") or         ((.itemId? | str) == "100505_-_watchhistory") or         ((.itemId? | str) == "100505_-_draft")       ))     elif (.items | type) == "object" then       .items |= reduce (keys[]) as $k ({}; . + (         (.[$k] as $v |           if ($v | type) == "object" and (             (($v.itemId? | str) == "100505_-_album") or             (($v.itemId? | str) == "100505_-_like") or             (($v.itemId? | str) == "100505_-_watchhistory") or             (($v.itemId? | str) == "100505_-_draft")           ) then {($k): $v} else {} end         )       ))     else       .     end   else     .   end;  def clean_profilevisitor:   if (type == "object") and ((.itemId? | str) == "100505_-_profilevisitor") then     del(.footer)   else     .   end;  if (.items | type) == "array" then   .items |= map(select(is_keep_root) | clean_profileme | clean_top8 | clean_profilevisitor) elif (.items | type) == "object" then   .items |= reduce (keys[]) as $k ({}; . + (     (.items[$k] as $v |       if ($v | type) == "object" and ($v | is_keep_root) then         {($k): ($v | clean_profileme | clean_top8 | clean_profilevisitor)}       else         {}       end     )   )) else   . end'
+  - '^https:\/\/api\.weibo\.cn\/2\/push\/active response-jq def rdel($k):   if type == "object" then     (to_entries | map(select(.key != $k) | .value |= rdel($k)) | from_entries)   elif type == "array" then     map(rdel($k))   else     .   end;  rdel("ug_red_paper")'
+  - '^https:\/\/api\.weibo\.cn\/2\/statuses\/container_timeline_unread response-jq def str: (. // "") | tostring;  def title_str:   (     .header?.title?.content? //     .header?.title?.text? //     .header?.title? //     .title?.content? //     .title?.text? //     .title? //     .data?.title?.text? //     .data?.title? //     ""   ) | str;  def main_title_str:   (     .data?.main_title?.text? //     .data?.main_title?.content? //     .data?.main_title? //     .main_title?.text? //     .main_title?.content? //     .main_title? //     ""   ) | str;  def is_interest:   (type == "object") and ((.data?.title?.text? | str) == "你可能感兴趣的内容");  def is_ad:   (type == "object") and (     ((.mblogtypename? | str) == "广告") or     ((.data?.mblogtypename? | str) == "广告") or     ((.data?.content_auth_info?.content_auth_title? | str) == "广告") or     ((.data?.content_auth_title? | str) == "广告") or     ((.dynamic_info?.type? | str) == "ad") or     ((.data?.dynamic_info?.type? | str) == "ad") or     (.is_ad_card? == 1 or .is_ad_card? == true or .data?.is_ad_card? == 1 or .data?.is_ad_card? == true) or     (.ad_marked? == true or .data?.ad_marked? == true)   );  def is_creator_card:   (type == "object") and (     (((.data?.card_type? // 0) == 186) and (       (main_title_str == "点击标签，发现优质博主") or       (main_title_str | contains("优质博主"))     )) or     (title_str == "点击标签，发现优质博主") or     ((.trend_name? | str) == "user_recommend_card") or     (((.itemId? | str) | test("relationcard_new"))) or     (((.data?.itemid? | str) | test("relationcard_new")))   );  def has_creator_card:   ((.items? | type) == "array") and ((.items | map(select(is_creator_card)) | length) > 0);  def is_hot_user_group:   (type == "object") and ((title_str | str) == "近期热门人物推荐") and ((.items? | type) == "array");  def is_social_circle_group:   (type == "object") and ((title_str | str) == "丰富你的社交圈") and ((.items? | type) == "array");  def is_creator_group:   (type == "object") and has_creator_card;  def is_interest_supertopic:   (type == "object") and (     (((.data?.card_type? // -1) == 1008 and ((.data?.title? | str) == "关注你感兴趣的超话")) or      ((.card_type? // -1) == 1008 and ((.title? | str) == "关注你感兴趣的超话")))   );  def drop_it:   (is_interest or is_ad or is_creator_card or is_creator_group or is_hot_user_group or is_social_circle_group or is_interest_supertopic);  def walk_drop:   if type == "array" then     map(walk_drop) | map(select((drop_it | not)))   elif type == "object" then     with_entries(.value |= walk_drop)   else     .   end;  walk_drop'
+  - '^https:\/\/api\.weibo\.cn\/2\/statuses\/container_detail(_comment)? response-jq def str: (. // "") | tostring;  def is_ad_card:   (type=="object") and (     ((.["hint"] | str) == "大家都在搜")     or (((.["data"] | type)=="object") and ((.["data"]["hint"] | str) == "大家都在搜"))     or ((.["itemid"] | str) == "top_searching")     or (((.["data"] | type)=="object") and ((.["data"]["itemid"] | str) == "top_searching"))     or ((.["is_ad_card"]==1) or (.["is_ad_card"]==true))     or (((.["data"] | type)=="object") and ((.["data"]["is_ad_card"]==1) or (.["data"]["is_ad_card"]==true)))     or (.["ad_marked"]==true)     or (((.["data"] | type)=="object") and (.["data"]["ad_marked"]==true))     or (.["promotion"]!=null)     or (((.["data"] | type)=="object") and (.["data"]["promotion"]!=null))     or ((.["source"] | str) == "ad")     or (((.["data"] | type)=="object") and ((.["data"]["source"] | str) == "ad"))     or (((.["actionlog"] | type)=="object") and ((.["actionlog"]["source"] | str) == "ad"))     or (((.["data"] | type)=="object") and ((.["data"]["actionlog"] | type)=="object") and ((.["data"]["actionlog"]["source"] | str) == "ad"))     or ((.["is_ad"]==1) or (.["is_ad"]==true))     or (((.["data"] | type)=="object") and ((.["data"]["is_ad"]==1) or (.["data"]["is_ad"]==true)))     or ((.["url_title"] | str) == "点击跳转淘水果")     or (((.["data"] | type)=="object") and ((.["data"]["url_title"] | str) == "点击跳转淘水果"))   );  def is_seed_card:   (type=="object")   and ((.["header"] | type)=="object")   and ((.["header"]["title"] | type)=="object")   and (     ((.["header"]["title"]["content"] | str)=="博主好物种草")     or ((.["header"]["title"]["text"] | str)=="博主好物种草")   );  def is_trend_ad:   (type=="object")   and ((.["type"] | str)=="trend")   and ((.["data"] | type)=="object")   and ((.["data"]["blog"] | type)=="object")   and (     ((.["data"]["blog"]["mblogtypename"] | str)=="广告")     or ((.["data"]["blog"]["mblogtypename"] | str)=="ad")   );  def should_drop:   (is_ad_card) or (is_seed_card) or (is_trend_ad);  if ((.["items"] | type)=="array") then   .["items"] |= map(select((should_drop) | not)) else   . end | if ((.["data"] | type)=="object") and ((.["data"]["items"] | type)=="array") then   .["data"]["items"] |= map(select((should_drop) | not)) else   . end | if ((.["pageHeader"] | type)=="object")    and ((.["pageHeader"]["data"] | type)=="object")    and ((.["pageHeader"]["data"]["items"] | type)=="array") then   .["pageHeader"]["data"]["items"] |= map(select((should_drop) | not)) else   . end | if ((.["pageHeader"] | type)=="object")    and ((.["pageHeader"]["data"] | type)=="object")    and ((.["pageHeader"]["data"]["pageData"] | type)=="object")    and ((.["pageHeader"]["data"]["pageData"]["items"] | type)=="array") then   .["pageHeader"]["data"]["pageData"]["items"] |= map(select((should_drop) | not)) else   . end | if ((.["data"] | type)=="object")    and ((.["data"]["pageHeader"] | type)=="object")    and ((.["data"]["pageHeader"]["data"] | type)=="object")    and ((.["data"]["pageHeader"]["data"]["items"] | type)=="array") then   .["data"]["pageHeader"]["data"]["items"] |= map(select((should_drop) | not)) else   . end | if ((.["data"] | type)=="object")    and ((.["data"]["pageHeader"] | type)=="object")    and ((.["data"]["pageHeader"]["data"] | type)=="object")    and ((.["data"]["pageHeader"]["data"]["pageData"] | type)=="object")    and ((.["data"]["pageHeader"]["data"]["pageData"]["items"] | type)=="array") then   .["data"]["pageHeader"]["data"]["pageData"]["items"] |= map(select((should_drop) | not)) else   . end'
+  - '^https:\/\/api\.weibo\.cn\/2\/profile\/container_timeline response-jq def str: (. // "") | tostring;  def auth_title:   (     .content_auth_info?.content_auth_title? //     .content_auth_info_dark?.content_auth_title? //     .content_auth_title? //     .data?.content_auth_info?.content_auth_title? //     .data?.content_auth_info_dark?.content_auth_title? //     .data?.content_auth_title?   ) | str;  def is_bad:   (type=="object") and   (     (auth_title=="荐读") or     (auth_title=="广告") or     ((.mblogtypename? | str)=="广告") or     ((.data?.mblogtypename? | str)=="广告") or     ((.data?.dynamic_info?.type? | str)=="ad") or     (.extend_info?.ad? != null) or     (.promotion? != null)   );  def rm:   if type=="array" then     [ .[] | rm | select((.|is_bad)|not) ]   elif type=="object" then     with_entries(.value |= rm)   else     .   end;  rm'
+  - '^https:\/\/api\.weibo\.cn\/2\/searchall response-jq def str: (. // "") | tostring;  def is_ad_feed:   (type == "object") and ((.category? | str) == "feed") and (     (.data?.extend_info?.ad? != null) or     (.data?.ad_object? != null) or     ((.itemExt?.anchorId? | str) | test("res_from:ads")) or     ((.data?.analysis_extra? | str) | test("res_from:ads")) or     ((.data?.actionlog?.source? | str) == "ad") or     ((.data?.page_info?.actionlog?.source? | str) == "ad") or     ((.data?.mblogtypename? | str) == "广告") or     ((.data?.content_auth_info?.content_auth_title? | str) == "广告") or     ((.data?.content_auth_info_dark?.content_auth_title? | str) == "广告") or     ((.data?.content_auth_title? | str) == "广告") or     ((.data?.content_auth_info?.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_info_dark?.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_title? | str) == "荐读")   );  def has_chaohua_entry:   ([.. | objects | select((.type? == 7) and ((.foot?.foot_name? | str) | test("超话$")))] | length) > 0;  def has_card_type_182:   ([.. | objects | select((.card_type? // 0) == 182)] | length) > 0;  def is_chaohua_group:   (type == "object") and ((.category? | str) == "group") and (has_chaohua_entry or has_card_type_182);  def is_related_search:   (type == "object") and (((.category? | str) == "group") or ((.category? | str) == "card")) and (     ((.data?.desc? | str) == "相关搜索") or     ((.data?.title? | str) == "相关搜索") or     ((([ .. | objects | (.content? // empty) | select(type == "string") ] | join(" ")) | str) | test("相关搜索"))   );  def drop:   is_ad_feed or is_chaohua_group or is_related_search;  def prune:   if type == "array" then     map(prune)   elif type == "object" then     if drop then empty     else       (if (.items? | type) == "array" then .items = (.items | map(prune)) else . end)       | (if (.data?.items? | type) == "array" then .data.items = (.data.items | map(prune)) else . end)     end   else     .   end;  prune'
+  - '^https:\/\/api\.weibo\.cn\/2\/statuses\/container_timeline_hot response-jq def str: (. // "") | tostring;  def is_ad:   (type == "object") and (     ((.category? | str) == "feed") and (       ((.data?.dynamic_info?.type? | str) == "ad") or       ((.data?.promotion?.type? | str) == "ad") or       ((.data?.promotion?.recommend? | str) == "广告") or       (((.data?.promotion?.mark? | str) | test("mark_ad"))) or       ((.data?.content_auth_info?.content_auth_title? | str) == "广告") or       ((.data?.content_auth_title? | str) == "广告") or       ((.data?.mblogtypename? | str) == "广告")     )   );  if (.items | type) == "array" then   .items |= map(select(is_ad | not)) elif (.data?.items | type) == "array" then   .data.items |= map(select(is_ad | not)) else   . end'
+  - '^https:\/\/api\.weibo\.cn\/2\/search\/finder response-jq def str: (. // "") | tostring;  def is_jd:   (type == "object") and (     ((.content_auth_info?.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_info?.content_auth_title? | str) == "荐读") or     ((.content_auth_title? | str) == "荐读") or     ((.data?.content_auth_title? | str) == "荐读")   );  def is_finder_window:   (type == "object") and (     ((.itemid? | str) == "finder_window" and ((.card_type? // 0) == 118)) or     ((.data?.itemid? | str) == "finder_window" and ((.data?.card_type? // 0) == 118))   );  def is_ad:   (type == "object") and (     is_finder_window or     is_jd or     ((.mblogtypename? | str) == "广告") or     ((.data?.mblogtypename? | str) == "广告") or     ((.source? | str) == "ad") or     ((.data?.source? | str) == "ad") or     ((.actionlog?.source? | str) == "ad") or     ((.data?.actionlog?.source? | str) == "ad") or     (.ad_marked? == true) or     (.data?.ad_marked? == true) or     (.promotion? != null) or     (.data?.promotion? != null) or     ((.scheme? | str | contains("openadscheme"))) or     ((.data?.scheme? | str | contains("openadscheme"))) or     ((.mark? | str | contains("reallog_mark_ad"))) or     ((.data?.mark? | str | contains("reallog_mark_ad"))) or     ((.content_auth_info?.actionlog?.mark? | str | contains("reallog_mark_ad"))) or     ((.data?.content_auth_info?.actionlog?.mark? | str | contains("reallog_mark_ad")))   );  def clean:   if type == "array" then     map(clean) | map(select(is_ad | not))   elif type == "object" then     with_entries(.value |= clean) | with_entries(select(.value | is_ad | not))   else     .   end;  clean | (if (.channelInfo?.channels | type) == "array" then      .channelInfo.channels |= map(        select(          ((.key | str) == "discover_channel") or          ((.title | str) == "热点") or          ((.name | str) == "热点")        )      )    else      .    end) | (if (.channelInfo?.channels? | type) == "array" then      del(.channelInfo.channels[0].payload.loadedInfo.searchBarContent)    elif (.channelInfo?.channels? | type) == "object" then      del(.channelInfo.channels["0"].payload.loadedInfo.searchBarContent)    else      .    end)'
+  - ^https:\/\/api\.weibo\.cn\/2\/statuses\/extend response-jq del(.top_cards)
+  - '^https:\/\/api\.weibo\.cn\/2\/statuses\/container_timeline response-jq def str: (. // "") | tostring; def any_url_has_ad_mark($arr): ($arr // []) | any((.ori_url? | str | (contains("reallog_mark_ad") or contains("mark_ad")))); def is_ad_item: (type == "object") and ((((.status?.mblogtypename? | str) == "广告") or ((.status?.data?.mblogtypename? | str) == "广告") or ((.status?.content_auth_info_dark?.actionlog?.source? | str) == "ad") or ((.status?.data?.content_auth_info_dark?.actionlog?.source? | str) == "ad") or ((.status?.content_auth_info?.actionlog?.source? | str) == "ad") or ((.status?.data?.content_auth_info?.actionlog?.source? | str) == "ad") or any_url_has_ad_mark(.status?.url_struct?) or any_url_has_ad_mark(.status?.data?.url_struct?))); if (.items | type) == "array" then .items |= map(select(is_ad_item | not)) elif (.items | type) == "object" then .items |= with_entries(select(.value | is_ad_item | not)) else . end'
+  - '^https:\/\/api\.weibo\.cn\/2\/guest\/container_timeline_hot response-jq def is_ad_item: ((.data.is_ad? == 1) or (.data.ad_state? == 1) or ((.data.mblogtypename? // "") == "广告") or ((.data.content_auth_info?.content_auth_title? // "") == "广告") or ((.data.readtimetype? // "") | tostring | ascii_downcase | contains("ad")) or (.data.ad_object? != null) or ((.data.timestamp_text? // "") == "推荐内容")); if (.items | type) == "array" then .items |= map(select(is_ad_item | not)) else . end'
+  - '^https:\/\/api\.weibo\.cn\/2\/statuses\/container_positive response-jq def str: (. // "") | tostring; def is_interest: (type == "object") and ((((.header?.title?.content? | str) == "你可能感兴趣") or ((.data?.header?.title?.content? | str) == "你可能感兴趣") or ((.title?.content? | str) == "你可能感兴趣") or ((.data?.title?.content? | str) == "你可能感兴趣"))); def clean: if type == "array" then map(clean) | map(select(is_interest | not)) elif type == "object" then with_entries(.value |= clean) | with_entries(select((.value | is_interest) | not)) else . end; clean'
+  - ^https:\/\/api\.weibo\.cn\/2\/comments\/build_comments response-jq if (.datas? | type) == "array" then .datas |= map(if (.adType? | type) == "string" and (.adType | contains("荐读")) then del(.adType) else . end) else . end
+  - ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt response-jq .receipt.in_app[].expires_date_ms = "4092599349000" | .latest_receipt_info[].expires_date_ms = "4092599349000" | .pending_renewal_info[].auto_renew_status = "1"
+  script:
+  - name: alittle
+    match: ^https:\/\/crmapi\.alittle-group\.cn\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: bili
+    match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: bili
+    match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: bili
+    match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: bili
+    match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: bili
+    match: ^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: bpzj
+    match: ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: calshot
+    match: ^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/
+    type: response
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc
+    match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: guazi
+    match: ^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: guazi
+    match: ^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: guazi
+    match: ^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: guazi
+    match: ^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: guazi
+    match: ^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: guazi
+    match: ^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: guoquan
+    match: ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: gyrfalcon
+    match: ^https://www\.hillnohouse\.com/freev/free_city
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: heiliao
+    match: ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?:api\/ssp\/config|api\/shuangdan\/config|html\/pgx-feed\.json|html\/popup-feed\.json|index\/popup_gate)(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: heiliao
+    match: ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlwj\d*|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/|uploads\/|html\/pgx-feed|html\/popup-feed)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: heiliao
+    match: ^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: hellobike
+    match: ^https:\/\/api\.hellobike\.com(?::443)?\/secretkey(?:\?|$)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: hellobike
+    match: ^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: hellobike
+    match: ^https?:\/\/(?:api|marketingapi|entertainment)\.hellobike\.com(?::\d+)?\/api(?:\?|$)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: hellobike
+    match: ^https:\/\/taxiapi\.hellobike\.com(?::443)?\/api(?:\?|$)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: hongze
+    match: ^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: laichong
+    match: ^https:\/\/saas\.laichon\.com\/api\/app\/.*
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: laoniangjiu
+    match: ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: laoniangjiu
+    match: ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: lbx
+    match: ^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: meituan
+    match: ^https?:\/\/apimobile\.meituan\.com\/aggroup\/indexTab
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: meituan
+    match: ^https?:\/\/feedguess\.meituan\.com\/lycoris\/scene\/(gwc_feed1_2265|personalcenter_2154)(\?|$)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: meituan
+    match: ^https?:\/\/mt-personalcenter\.meituan\.com\/usercenter\/display
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: meituan
+    match: ^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/defaultword
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: meituan
+    match: ^https?:\/\/apimobile\.meituan\.com\/group\/v1\/deal\/searchpage\/hotword\/city\/divide\/hotrecommend\/
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: meituan
+    match: ^https?:\/\/assistify\.meituan\.com\/assistant\/getAppClientHornConfig
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: meituan
+    match: ^https?:\/\/mop\.meituan\.com\/mop\/entry\/shoppingCartEntry
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: meituan
+    match: ^https?:\/\/mop\.meituan\.com\/api\/entryModule\/startupPicture
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mgtv
+    match: ^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: midea
+    match: ^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: midea
+    match: ^https:\/\/mcsp\.midea\.com\/api\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: midea
+    match: ^https:\/\/mcsp-api\.midea\.com\/api\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: migu
+    match: ^https?:\/\/(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com\/.+
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: migu
+    match: ^https?:\/\/(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn\/.+
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mixc
+    match: ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mlnb
+    match: ^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mlnb
+    match: ^https?:\/\/webapi\.qmai\.cn\/web\/.*
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mtb
+    match: ^https:\/\/motibang\.com:8001\/api\/1\/user\/info
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: nio
+    match: ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: nio
+    match: ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: nodeseek
+    match: ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pdddk
+    match: ^https:\/\/m\.pinduoduo\.net\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pdddk
+    match: ^https:\/\/api\.pinduoduo\.com\/api\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pdddk
+    match: ^https:\/\/mobile\.yangkeduo\.com\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pinduoduo
+    match: ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\?
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pinduoduo
+    match: ^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pinduoduo
+    match: ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pingme
+    match: ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pingme
+    match: ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: qqmusic
+    match: ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: suileyoo
+    match: ^https:\/\/m\.suileyoo\.com\/api\/user\/profile
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: t3cx
+    match: ^https:\/\/passenger\.t3go\.cn\/
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: t3cx
+    match: ^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: teld
+    match: ^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: tieba
+    match: ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)$|tiebaads\/commonbatch|c\/s\/sync$)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: tieba-2
+    match: ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txsports
+    match: ^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txsports
+    match: ^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txsports
+    match: ^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txsports
+    match: ^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txsports
+    match: ^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txsports
+    match: ^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txsports
+    match: ^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txsports
+    match: ^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txvideo
+    match: ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txvideo
+    match: ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txvideo
+    match: ^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txvideo
+    match: ^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: txvideo
+    match: ^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wetalk
+    match: ^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wetalk
+    match: ^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wxmini
+    match: ^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wxmini
+    match: ^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wxnwhchd
+    match: ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wxnwhchd
+    match: ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wytc
+    match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wytc
+    match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xclean
+    match: ^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xclean
+    match: ^https:\/\/x\.com\/(?!i\/api\/|sw\.js|manifest\.json)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xclean
+    match: ^https:\/\/abs\.twimg\.com\/x-web\/xchat\/embed\/(?:[a-f0-9]{40}\/)?assets\/isStringUnion-[A-Za-z0-9_-]+\.js(?:\?[^#]*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xhey
+    match: ^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xhey
+    match: ^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xxcd
+    match: ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/47\.251\.39\.178:18080\/task\/runSegment
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ymxk
+    match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ymxk
+    match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ymxk
+    match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ymxk
+    match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube
+    match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-2
+    match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-2
+    match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-2
+    match: ^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-3
+    match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-3
+    match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-3
+    match: ^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+cron:
+  script:
+  - name: alittle
+    cron: 38 8 * * *
+    timeout: 60
+  - name: bilibili-rank
+    cron: 0 18 * * *
+    timeout: 60
+  - name: calshot
+    cron: 1 8 * * *
+    timeout: 60
+  - name: cmcc-sign
+    cron: 5 8 * * *
+    timeout: 60
+  - name: guoquan
+    cron: 20 8 * * *
+    timeout: 60
+  - name: hongze
+    cron: 8 1 * * *
+    timeout: 60
+  - name: laichong
+    cron: 45 8 * * *
+    timeout: 60
+  - name: laoniangjiu
+    cron: 10 0,2,4,6,8,10,12,14,16,18,20,22 * * *
+    timeout: 60
+  - name: lbx
+    cron: 1 0 * * *
+    timeout: 60
+  - name: midea
+    cron: 10 9 * * *
+    timeout: 60
+  - name: mixc
+    cron: 1 0 * * *
+    timeout: 60
+  - name: mlnb
+    cron: 25 8,12,20 * * *
+    timeout: 60
+  - name: nio
+    cron: 40 8 * * *
+    timeout: 60
+  - name: nodeseek
+    cron: 1 0 * * *
+    timeout: 60
+  - name: pdddk
+    cron: 18 8 * * *
+    timeout: 60
+  - name: pingme
+    cron: 25 8 * * *
+    timeout: 60
+  - name: qqmusic
+    cron: 0,5,10,15,20,25,30,35,40,45,50,55 * * * *
+    timeout: 60
+  - name: suileyoo
+    cron: 1 0 * * *
+    timeout: 60
+  - name: t3cx
+    cron: 18 9 * * *
+    timeout: 60
+  - name: teld
+    cron: 25 8 * * *
+    timeout: 60
+  - name: wetalk
+    cron: 55 8 * * *
+    timeout: 60
+  - name: wxnwhchd
+    cron: 35 8 * * *
+    timeout: 60
+  - name: wytc
+    cron: 5 9 * * *
+    timeout: 60
+  - name: xxcd
+    cron: 50 8 * * *
+    timeout: 60
+  - name: ymxk
+    cron: 30 8 * * *
+    timeout: 60
+rules:
+- DOMAIN,gwp.xiaojukeji.com,REJECT
+- IP-CIDR,139.199.244.6/32,REJECT,no-resolve
+- IP-CIDR,113.46.225.9/32,REJECT,no-resolve
+- IP-CIDR,139.199.244.7/32,REJECT,no-resolve
+- IP-CIDR,113.46.225.8/32,REJECT,no-resolve
+- IP-CIDR,123.207.209.39/32,REJECT,no-resolve
+- IP-CIDR,123.207.209.60/32,REJECT,no-resolve
+- IP-CIDR,139.199.240.15/32,REJECT,no-resolve
+- IP-CIDR,139.199.240.12/32,REJECT,no-resolve
+- IP-CIDR,116.85.3.37/32,REJECT,no-resolve
+- IP-CIDR,162.14.157.2/32,REJECT,no-resolve
+- IP-CIDR,162.14.157.24/32,REJECT,no-resolve
+- IP-CIDR,116.85.1.0/32,REJECT,no-resolve
+- IP-CIDR,116.85.1.17/32,REJECT,no-resolve
+- IP-CIDR,116.85.1.22/32,REJECT,no-resolve
+- IP-CIDR,116.85.3.25/32,REJECT,no-resolve
+- DOMAIN,hc-ssp.sm.cn,REJECT
+- DOMAIN,httpdns.calorietech.com,REJECT
+- DOMAIN,shark-mt.meituan.com,REJECT
+- DOMAIN,shark-default.meituan.com,REJECT
+- DOMAIN,shark-dp.meituan.com,REJECT
+- DOMAIN,shark-ps.meituan.com,REJECT
+- DOMAIN,shark-wm.sankuai.com,REJECT
+- DOMAIN,shark.dianping.com,REJECT
+- DOMAIN-WILDCARD,mquic-*.meituan.com,REJECT
+- DOMAIN,httpdnsmultiapi.meituan.com,REJECT
+- DOMAIN,httpdnsmultiapivip.meituan.com,REJECT
+- DOMAIN,httpdns.meituan.com,REJECT
+- DOMAIN,httpdnsvip.meituan.com,REJECT
+- DOMAIN,dnspod.meituan.httpdns.qcloud.com,REJECT
+- DOMAIN,dnspod.meituan.httpdns.start.qcloud.com,REJECT
+- IP-CIDR,202.90.108.13/32,REJECT,no-resolve
+- IP-CIDR,202.90.110.46/32,REJECT,no-resolve
+- IP-CIDR,202.90.108.69/32,REJECT,no-resolve
+- IP-CIDR,202.90.110.45/32,REJECT,no-resolve
+- IP-CIDR,202.90.108.68/32,REJECT,no-resolve
+- IP-CIDR,202.90.110.48/32,REJECT,no-resolve
+- IP-CIDR,202.90.108.67/32,REJECT,no-resolve
+- IP-CIDR,202.90.110.36/32,REJECT,no-resolve
+- IP-CIDR,202.90.108.54/32,REJECT,no-resolve
+- IP-CIDR,202.90.108.55/32,REJECT,no-resolve
+- IP-CIDR,203.76.217.51/32,REJECT,no-resolve
+- IP-CIDR,203.76.217.53/32,REJECT,no-resolve
+- IP-CIDR,203.76.217.241/32,REJECT,no-resolve
+- IP-CIDR,203.76.217.243/32,REJECT,no-resolve
+- IP-CIDR,103.202.146.30/32,REJECT,no-resolve
+- IP-CIDR,103.202.146.49/32,REJECT,no-resolve
+- IP-CIDR,101.50.8.64/32,REJECT,no-resolve
+- IP-CIDR,103.63.160.64/32,REJECT,no-resolve
+- IP-CIDR,103.63.160.69/32,REJECT,no-resolve
+- IP-CIDR,103.37.155.77/32,REJECT,no-resolve
+- IP-CIDR,103.37.155.60/32,REJECT,no-resolve
+- IP-CIDR,111.230.0.200/32,REJECT,no-resolve
+- IP-CIDR,139.9.47.231/32,REJECT,no-resolve
+- IP-CIDR,121.37.4.167/32,REJECT,no-resolve
+- IP-CIDR,119.29.126.219/32,REJECT,no-resolve
+- IP-CIDR,106.55.217.56/32,REJECT,no-resolve
+- IP-CIDR,103.37.152.224/32,REJECT,no-resolve
+- IP-CIDR,119.29.48.215/32,REJECT,no-resolve
+- IP-CIDR,42.193.128.160/32,REJECT,no-resolve
+- IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
+- IP-CIDR6,2405:1480:1000:4::15/128,REJECT,no-resolve
+- IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
+- DOMAIN,titan.pinduoduo.com,REJECT
+- DOMAIN,titan-mt.pinduoduo.com,REJECT
+- IP-CIDR,81.69.105.47/32,REJECT,no-resolve
+- IP-CIDR,81.69.104.17/32,REJECT,no-resolve
+- IP-CIDR,81.69.104.33/32,REJECT,no-resolve
+- IP-CIDR,81.69.204.21/32,REJECT,no-resolve
+- IP-CIDR,81.69.105.56/32,REJECT,no-resolve
+- IP-CIDR,81.69.116.33/32,REJECT,no-resolve
+- IP-CIDR,49.235.102.145/32,REJECT,no-resolve
+- IP-CIDR,49.235.102.190/32,REJECT,no-resolve
+- IP-CIDR,49.235.102.235/32,REJECT,no-resolve
+- IP-CIDR,111.231.130.223/32,REJECT,no-resolve
+- IP-CIDR,212.129.232.162/32,REJECT,no-resolve
+- IP-CIDR,111.231.95.17/32,REJECT,no-resolve
+- IP-CIDR,183.194.214.14/32,REJECT,no-resolve
+- IP-CIDR,183.194.214.20/32,REJECT,no-resolve
+- IP-CIDR,183.194.214.21/32,REJECT,no-resolve
+- IP-CIDR,117.185.244.145/32,REJECT,no-resolve
+- DOMAIN,afd.baidu.com,REJECT
+- DOMAIN,mobads.baidu.com,REJECT
+- DOMAIN,iacc.stgw.qq.com,REJECT
+- DOMAIN,tacc.video.qq.com,REJECT
+- DOMAIN,bootpreload.uve.weibo.com,REJECT
+- DOMAIN,wbapp.uve.weibo.com,REJECT
+- DOMAIN,sdkapp.uve.weibo.com,REJECT
+- DOMAIN,bootrealtime.uve.weibo.com,REJECT
+- DOMAIN-SUFFIX,biz.weibo.com,REJECT
+script-providers:
+  alittle:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js
+    interval: 86400
+  bili:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js
+    interval: 86400
+  bilibili-rank:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TaskHotBiliVideo.js
+    interval: 86400
+  bpzj:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/BPZJ.js
+    interval: 86400
+  calshot:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js
+    interval: 86400
+  cmcc-sign:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js
+    interval: 86400
+  cmcc:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-ad-clean.js
+    interval: 86400
+  guazi:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js
+    interval: 86400
+  guoquan:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js
+    interval: 86400
+  gyrfalcon:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/gyrfalcon_unlock.js
+    interval: 86400
+  heiliao:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlwxx_remove_ads.js
+    interval: 86400
+  hellobike:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/easybike-ad.js
+    interval: 86400
+  hongze:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hongze.js
+    interval: 86400
+  laichong:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js
+    interval: 86400
+  laoniangjiu:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js
+    interval: 86400
+  lbx:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LKXDYF.js
+    interval: 86400
+  meituan:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js
+    interval: 86400
+  mgtv:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mgtv_vip.js
+    interval: 86400
+  midea:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js
+    interval: 86400
+  migu:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/migu_vip.js
+    interval: 86400
+  mixc:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js
+    interval: 86400
+  mlnb:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js
+    interval: 86400
+  mtb:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MTB.js
+    interval: 86400
+  nio:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js
+    interval: 86400
+  nodeseek:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js
+    interval: 86400
+  pdddk:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js
+    interval: 86400
+  pinduoduo:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Pinduoduo.js
+    interval: 86400
+  pingme:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js
+    interval: 86400
+  qqmusic:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/qqmusic.js
+    interval: 86400
+  suileyoo:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js
+    interval: 86400
+  t3cx:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js
+    interval: 86400
+  teld:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js
+    interval: 86400
+  tieba:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/tieba-json.js
+    interval: 86400
+  tieba-2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/tieba-proto.js
+    interval: 86400
+  txsports:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js
+    interval: 86400
+  txvideo:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Txvideoad.js
+    interval: 86400
+  wetalk:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js
+    interval: 86400
+  wxmini:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js
+    interval: 86400
+  wxnwhchd:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js
+    interval: 86400
+  wytc:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js
+    interval: 86400
+  xclean:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XClean.js
+    interval: 86400
+  xhey:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js
+    interval: 86400
+  xxcd:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js
+    interval: 86400
+  xzimu:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js
+    interval: 86400
+  ymxk:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js
+    interval: 86400
+  youtube:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/yt-auto-header.js
+    interval: 86400
+  youtube-2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/yt-auto-request.js
+    interval: 86400
+  youtube-3:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/yt-auto-response.js
+    interval: 86400

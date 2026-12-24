@@ -1,0 +1,125 @@
+#!name=QX 签到合集
+#!desc=24 条规则 · 由 ZenmoFeiShi/Qx 转换
+
+[Rewrite]
+# ==== mlnb ====
+response if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js") with requires_body=true, tag="mlnb"
+request if ${url} ~= /^https?:\/\/webapi\.qmai\.cn\/web\/.*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js") with tag="mlnb"
+# ==== teld ====
+request if ${url} ~= /^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js") with tag="teld"
+# ==== alittle ====
+request if ${url} ~= /^https:\/\/crmapi\.alittle-group\.cn\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js") with tag="alittle"
+# ==== cmcc-sign ====
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js") with tag="cmcc-sign"
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js") with tag="cmcc-sign"
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js") with requires_body=true, tag="cmcc-sign"
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js") with requires_body=true, tag="cmcc-sign"
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js") with requires_body=true, tag="cmcc-sign"
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js") with requires_body=true, tag="cmcc-sign"
+# ==== wetalk ====
+request if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js") with tag="wetalk"
+response if ${url} ~= /^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js") with requires_body=true, tag="wetalk"
+# ==== t3cx ====
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js") with requires_body=true, tag="t3cx"
+response if ${url} ~= /^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js") with requires_body=true, tag="t3cx"
+# ==== pingme ====
+request if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js") with tag="pingme"
+response if ${url} ~= /^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js") with requires_body=true, tag="pingme"
+# ==== midea ====
+response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js") with requires_body=true, tag="midea"
+request if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js") with tag="midea"
+request if ${url} ~= /^https:\/\/mcsp-api\.midea\.com\/api\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js") with tag="midea"
+# ==== ymxk ====
+request if ${url} ~= /^https:\/\/appapi\.changan-mazda\.com\.cn\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js") with tag="ymxk"
+response if ${url} ~= /^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js") with requires_body=true, tag="ymxk"
+response if ${url} ~= /^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js") with requires_body=true, tag="ymxk"
+response if ${url} ~= /^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js") with requires_body=true, tag="ymxk"
+# ==== pdddk ====
+request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js") with tag="pdddk"
+request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js") with tag="pdddk"
+request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js") with tag="pdddk"
+# ==== qqmusic ====
+request if ${url} ~= /^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/qqmusic.js") with requires_body=true, tag="qqmusic"
+# ==== wxnwhchd ====
+response if ${url} ~= /^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js") with requires_body=true, tag="wxnwhchd"
+request if ${url} ~= /^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js") with tag="wxnwhchd"
+# ==== wytc ====
+request if ${url} ~= /^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js") with tag="wytc"
+response if ${url} ~= /^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js") with requires_body=true, tag="wytc"
+# ==== laoniangjiu ====
+request if ${url} ~= /^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js") with tag="laoniangjiu"
+response if ${url} ~= /^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js") with requires_body=true, tag="laoniangjiu"
+# ==== guoquan ====
+request if ${url} ~= /^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js") with tag="guoquan"
+# ==== xxcd ====
+request if ${url} ~= /^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js") with tag="xxcd"
+# ==== laichong ====
+request if ${url} ~= /^https:\/\/saas\.laichon\.com\/api\/app\/.*/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js") with tag="laichong"
+# ==== nio ====
+request if ${url} ~= /^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js") with tag="nio"
+request if ${url} ~= /^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js") with tag="nio"
+# ==== hongze ====
+request if ${url} ~= /^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hongze.js") with tag="hongze"
+# ==== calshot ====
+request if ${url} ~= /^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js") with tag="calshot"
+# ==== mixc ====
+request if ${url} ~= /^https?:\/\/app\.mixcapp\.com\/mixc\/gateway/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js") with requires_body=true, tag="mixc"
+# ==== nodeseek ====
+request if ${url} ~= /^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js") with tag="nodeseek"
+# ==== lbx ====
+request if ${url} ~= /^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LKXDYF.js") with requires_body=true, tag="lbx"
+# ==== suileyoo ====
+request if ${url} ~= /^https:\/\/m\.suileyoo\.com\/api\/user\/profile/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js") with tag="suileyoo"
+
+[Script]
+# ==== mlnb ====
+cron "25 8,12,20 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js") with tag="mlnb"
+# ==== teld ====
+cron "25 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js") with tag="teld"
+# ==== alittle ====
+cron "38 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js") with tag="alittle"
+# ==== cmcc-sign ====
+cron "5 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js") with tag="cmcc-sign"
+# ==== wetalk ====
+cron "55 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js") with tag="wetalk"
+# ==== t3cx ====
+cron "18 9 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js") with tag="t3cx"
+# ==== pingme ====
+cron "25 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js") with tag="pingme"
+# ==== midea ====
+cron "10 9 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js") with tag="midea"
+# ==== ymxk ====
+cron "30 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js") with tag="ymxk"
+# ==== pdddk ====
+cron "18 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js") with tag="pdddk"
+# ==== qqmusic ====
+cron "0,5,10,15,20,25,30,35,40,45,50,55 * * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/qqmusic.js") with tag="qqmusic"
+# ==== wxnwhchd ====
+cron "35 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js") with tag="wxnwhchd"
+# ==== wytc ====
+cron "5 9 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js") with tag="wytc"
+# ==== laoniangjiu ====
+cron "10 0,2,4,6,8,10,12,14,16,18,20,22 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js") with tag="laoniangjiu"
+# ==== guoquan ====
+cron "20 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js") with tag="guoquan"
+# ==== xxcd ====
+cron "50 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js") with tag="xxcd"
+# ==== laichong ====
+cron "45 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js") with tag="laichong"
+# ==== nio ====
+cron "40 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js") with tag="nio"
+# ==== hongze ====
+cron "8 1 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hongze.js") with tag="hongze"
+# ==== calshot ====
+cron "1 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js") with tag="calshot"
+# ==== mixc ====
+cron "1 0 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js") with tag="mixc"
+# ==== nodeseek ====
+cron "1 0 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js") with tag="nodeseek"
+# ==== lbx ====
+cron "1 0 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LKXDYF.js") with tag="lbx"
+# ==== suileyoo ====
+cron "1 0 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js") with tag="suileyoo"
+
+[Mitm]
+hostname = webapi.qmai.cn, sgi.teld.cn, sgi.teld.cc, crmapi.alittle-group.cn, wx.10086.cn, client.app.coc.10086.cn, api.wetalkapp.com, passenger.t3go.cn, api.pingmeapp.net, mcsp.midea.com, mcsp-api.midea.com, appapi.changan-mazda.com.cn, m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com, u6.y.qq.com, ahzhyy-xcx.ahcce.com, ahzhyy.ahcce.com, parking.whcsbc.com, qmwebapi.qmai.cn, apigw.zzgqsh.com, gateway.starcharge.com, gateway.sccncdn.com, saas.laichon.com, app.nio.com, gateway-front-external.nio.com, app.hongze.net, calshotapi.sdtsdt.net, app.mixcapp.com, www.nodeseek.com, mall.lbxcn.com, m.suileyoo.com

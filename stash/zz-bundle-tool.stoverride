@@ -1,0 +1,95 @@
+name: QX 工具合集
+category: bundle
+desc: '|-
+
+  - 由 ZenmoFeiShi/Qx 转换，共 2 条规则
+
+  - 子规则: bilibili-rank, youtube'
+http:
+  mitm:
+  - '*.googlevideo.com'
+  - www.youtube.com
+  - m.youtube.com
+  - s.youtube.com
+  - youtubei.googleapis.com
+  force-http-engine:
+  - '*.googlevideo.com'
+  - www.youtube.com
+  - m.youtube.com
+  - s.youtube.com
+  - youtubei.googleapis.com
+  url-rewrite:
+  - ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) https://$1$2$3 302
+  - ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$) - reject-200
+  - ^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads - reject-200
+  - ^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) - reject-200
+  - ^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-200
+  - ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$ - reject-200
+  script:
+  - name: youtube
+    match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-2
+    match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-2
+    match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-2
+    match: ^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-3
+    match: ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-3
+    match: ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: youtube-3
+    match: ^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+cron:
+  script:
+  - name: bilibili-rank
+    cron: 0 18 * * *
+    timeout: 60
+script-providers:
+  bilibili-rank:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TaskHotBiliVideo.js
+    interval: 86400
+  youtube:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/yt-auto-header.js
+    interval: 86400
+  youtube-2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/yt-auto-request.js
+    interval: 86400
+  youtube-3:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/yt-auto-response.js
+    interval: 86400

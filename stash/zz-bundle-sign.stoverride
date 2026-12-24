@@ -1,0 +1,530 @@
+name: QX 签到合集
+category: bundle
+desc: '|-
+
+  - 由 ZenmoFeiShi/Qx 转换，共 24 条规则
+
+  - 子规则: alittle, calshot, cmcc-sign, guoquan, hongze, laichong, laoniangjiu, lbx, midea, mixc, mlnb, nio, nodeseek, pdddk, pingme, qqmusic, suileyoo, t3cx, teld, wetalk, wxnwhchd, wytc, xxcd, ymxk'
+http:
+  mitm:
+  - crmapi.alittle-group.cn
+  - calshotapi.sdtsdt.net
+  - wx.10086.cn
+  - client.app.coc.10086.cn
+  - apigw.zzgqsh.com
+  - app.hongze.net
+  - saas.laichon.com
+  - webapi.qmai.cn
+  - qmwebapi.qmai.cn
+  - mall.lbxcn.com
+  - mcsp.midea.com
+  - mcsp-api.midea.com
+  - app.mixcapp.com
+  - app.nio.com
+  - gateway-front-external.nio.com
+  - www.nodeseek.com
+  - m.pinduoduo.net
+  - api.pinduoduo.com
+  - mobile.yangkeduo.com
+  - api.pingmeapp.net
+  - u6.y.qq.com
+  - m.suileyoo.com
+  - passenger.t3go.cn
+  - sgi.teld.cn
+  - sgi.teld.cc
+  - api.wetalkapp.com
+  - ahzhyy-xcx.ahcce.com
+  - ahzhyy.ahcce.com
+  - parking.whcsbc.com
+  - gateway.starcharge.com
+  - gateway.sccncdn.com
+  - appapi.changan-mazda.com.cn
+  force-http-engine:
+  - crmapi.alittle-group.cn
+  - calshotapi.sdtsdt.net
+  - wx.10086.cn
+  - client.app.coc.10086.cn
+  - apigw.zzgqsh.com
+  - app.hongze.net
+  - saas.laichon.com
+  - webapi.qmai.cn
+  - qmwebapi.qmai.cn
+  - mall.lbxcn.com
+  - mcsp.midea.com
+  - mcsp-api.midea.com
+  - app.mixcapp.com
+  - app.nio.com
+  - gateway-front-external.nio.com
+  - www.nodeseek.com
+  - m.pinduoduo.net
+  - api.pinduoduo.com
+  - mobile.yangkeduo.com
+  - api.pingmeapp.net
+  - u6.y.qq.com
+  - m.suileyoo.com
+  - passenger.t3go.cn
+  - sgi.teld.cn
+  - sgi.teld.cc
+  - api.wetalkapp.com
+  - ahzhyy-xcx.ahcce.com
+  - ahzhyy.ahcce.com
+  - parking.whcsbc.com
+  - gateway.starcharge.com
+  - gateway.sccncdn.com
+  - appapi.changan-mazda.com.cn
+  script:
+  - name: alittle
+    match: ^https:\/\/crmapi\.alittle-group\.cn\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: calshot
+    match: ^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/
+    type: response
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-sign
+    match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: guoquan
+    match: ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: hongze
+    match: ^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: laichong
+    match: ^https:\/\/saas\.laichon\.com\/api\/app\/.*
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: laoniangjiu
+    match: ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: laoniangjiu
+    match: ^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: lbx
+    match: ^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: midea
+    match: ^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: midea
+    match: ^https:\/\/mcsp\.midea\.com\/api\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: midea
+    match: ^https:\/\/mcsp-api\.midea\.com\/api\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mixc
+    match: ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mlnb
+    match: ^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mlnb
+    match: ^https?:\/\/webapi\.qmai\.cn\/web\/.*
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: nio
+    match: ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: nio
+    match: ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: nodeseek
+    match: ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pdddk
+    match: ^https:\/\/m\.pinduoduo\.net\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pdddk
+    match: ^https:\/\/api\.pinduoduo\.com\/api\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pdddk
+    match: ^https:\/\/mobile\.yangkeduo\.com\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pingme
+    match: ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pingme
+    match: ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: qqmusic
+    match: ^https:\/\/u6\.y\.qq\.com\/cgi-bin\/musics\.fcg\?(?:[^&]*&)*_webcgikey=GetSignInSummary(?:_[A-Za-z0-9_]+)?(?:&|$)
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: suileyoo
+    match: ^https:\/\/m\.suileyoo\.com\/api\/user\/profile
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: t3cx
+    match: ^https:\/\/passenger\.t3go\.cn\/
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: t3cx
+    match: ^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: teld
+    match: ^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wetalk
+    match: ^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wetalk
+    match: ^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wxnwhchd
+    match: ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wxnwhchd
+    match: ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wytc
+    match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wytc
+    match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xxcd
+    match: ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ymxk
+    match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ymxk
+    match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ymxk
+    match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ymxk
+    match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+cron:
+  script:
+  - name: alittle
+    cron: 38 8 * * *
+    timeout: 60
+  - name: calshot
+    cron: 1 8 * * *
+    timeout: 60
+  - name: cmcc-sign
+    cron: 5 8 * * *
+    timeout: 60
+  - name: guoquan
+    cron: 20 8 * * *
+    timeout: 60
+  - name: hongze
+    cron: 8 1 * * *
+    timeout: 60
+  - name: laichong
+    cron: 45 8 * * *
+    timeout: 60
+  - name: laoniangjiu
+    cron: 10 0,2,4,6,8,10,12,14,16,18,20,22 * * *
+    timeout: 60
+  - name: lbx
+    cron: 1 0 * * *
+    timeout: 60
+  - name: midea
+    cron: 10 9 * * *
+    timeout: 60
+  - name: mixc
+    cron: 1 0 * * *
+    timeout: 60
+  - name: mlnb
+    cron: 25 8,12,20 * * *
+    timeout: 60
+  - name: nio
+    cron: 40 8 * * *
+    timeout: 60
+  - name: nodeseek
+    cron: 1 0 * * *
+    timeout: 60
+  - name: pdddk
+    cron: 18 8 * * *
+    timeout: 60
+  - name: pingme
+    cron: 25 8 * * *
+    timeout: 60
+  - name: qqmusic
+    cron: 0,5,10,15,20,25,30,35,40,45,50,55 * * * *
+    timeout: 60
+  - name: suileyoo
+    cron: 1 0 * * *
+    timeout: 60
+  - name: t3cx
+    cron: 18 9 * * *
+    timeout: 60
+  - name: teld
+    cron: 25 8 * * *
+    timeout: 60
+  - name: wetalk
+    cron: 55 8 * * *
+    timeout: 60
+  - name: wxnwhchd
+    cron: 35 8 * * *
+    timeout: 60
+  - name: wytc
+    cron: 5 9 * * *
+    timeout: 60
+  - name: xxcd
+    cron: 50 8 * * *
+    timeout: 60
+  - name: ymxk
+    cron: 30 8 * * *
+    timeout: 60
+script-providers:
+  alittle:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js
+    interval: 86400
+  calshot:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js
+    interval: 86400
+  cmcc-sign:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js
+    interval: 86400
+  guoquan:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js
+    interval: 86400
+  hongze:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hongze.js
+    interval: 86400
+  laichong:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js
+    interval: 86400
+  laoniangjiu:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js
+    interval: 86400
+  lbx:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LKXDYF.js
+    interval: 86400
+  midea:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js
+    interval: 86400
+  mixc:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js
+    interval: 86400
+  mlnb:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js
+    interval: 86400
+  nio:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js
+    interval: 86400
+  nodeseek:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js
+    interval: 86400
+  pdddk:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js
+    interval: 86400
+  pingme:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js
+    interval: 86400
+  qqmusic:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/qqmusic.js
+    interval: 86400
+  suileyoo:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js
+    interval: 86400
+  t3cx:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js
+    interval: 86400
+  teld:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js
+    interval: 86400
+  wetalk:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js
+    interval: 86400
+  wxnwhchd:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js
+    interval: 86400
+  wytc:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js
+    interval: 86400
+  xxcd:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js
+    interval: 86400
+  ymxk:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js
+    interval: 86400

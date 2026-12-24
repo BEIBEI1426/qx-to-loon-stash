@@ -1,0 +1,122 @@
+name: QX 会员解锁合集
+category: bundle
+desc: '|-
+
+  - 由 ZenmoFeiShi/Qx 转换，共 8 条规则
+
+  - 子规则: bpzj, cwkj, gyrfalcon, mgtv, migu, mtb, xterm256, xzimu'
+http:
+  mitm:
+  - buy.itunes.apple.com
+  - play.wo1wan.com
+  - www.hillnohouse.com
+  - mobile-stream.api.mgtv.com
+  - '*.miguvideo.com'
+  - '*.migu.cn'
+  - motibang.com
+  - apps.tltgame.com
+  - 47.251.39.178
+  force-http-engine:
+  - buy.itunes.apple.com
+  - play.wo1wan.com
+  - www.hillnohouse.com
+  - mobile-stream.api.mgtv.com
+  - '*.miguvideo.com'
+  - '*.migu.cn'
+  - motibang.com
+  - apps.tltgame.com
+  - 47.251.39.178
+  body-rewrite:
+  - ^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/userinfo response-jq .info.LevelInfo.Level = 999 | .info.LevelInfo.VipLevel = 8 | .info.LevelInfo.Svip = 8 | .info.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .info.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"
+  - ^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/useropeninfo response-jq .data.LevelInfo.Level = 999 | .data.LevelInfo.VipLevel = 8 | .data.LevelInfo.Svip = 8 | .data.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .data.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"
+  - ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt response-jq .receipt.in_app[].expires_date_ms = "4092599349000" | .latest_receipt_info[].expires_date_ms = "4092599349000" | .pending_renewal_info[].auto_renew_status = "1"
+  script:
+  - name: bpzj
+    match: ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: gyrfalcon
+    match: ^https://www\.hillnohouse\.com/freev/free_city
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mgtv
+    match: ^https?:\/\/mobile-stream\.api\.mgtv\.com\/v1\/video\/source
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: migu
+    match: ^https?:\/\/(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com\/.+
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: migu
+    match: ^https?:\/\/(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn\/.+
+    type: request
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: mtb
+    match: ^https:\/\/motibang\.com:8001\/api\/1\/user\/info
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
+    type: response
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/47\.251\.39\.178:18080\/task\/runSegment
+    type: request
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+script-providers:
+  bpzj:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/BPZJ.js
+    interval: 86400
+  gyrfalcon:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/gyrfalcon_unlock.js
+    interval: 86400
+  mgtv:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mgtv_vip.js
+    interval: 86400
+  migu:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/migu_vip.js
+    interval: 86400
+  mtb:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MTB.js
+    interval: 86400
+  xzimu:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js
+    interval: 86400
