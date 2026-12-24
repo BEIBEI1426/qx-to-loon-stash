@@ -1,0 +1,36 @@
+name: '老娘舅中式快餐 签到与积分商城'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每 2 小时 10 分
+http:
+    mitm:
+        - 'webapi.qmai.cn'
+        - 'qmwebapi.qmai.cn'
+    force-http-engine:
+        - 'webapi.qmai.cn'
+        - 'qmwebapi.qmai.cn'
+    script:
+        -   name: laoniangjiu
+            match: '^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/.*'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: laoniangjiu
+            match: '^https?:\/\/(?:webapi|qmwebapi)\.qmai\.cn\/web\/account-center\/oauth\/mini-app-login'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: laoniangjiu
+            cron: '10 0,2,4,6,8,10,12,14,16,18,20,22 * * *'
+            timeout: 60
+script-providers:
+    laoniangjiu:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js
+        interval: 86400

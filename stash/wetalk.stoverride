@@ -1,0 +1,34 @@
+name: 'WeTalk 签到与视频奖励'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 08:55
+http:
+    mitm:
+        - 'api.wetalkapp.com'
+    force-http-engine:
+        - 'api.wetalkapp.com'
+    script:
+        -   name: wetalk
+            match: '^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: wetalk
+            match: '^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: wetalk
+            cron: '55 8 * * *'
+            timeout: 60
+script-providers:
+    wetalk:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js
+        interval: 86400

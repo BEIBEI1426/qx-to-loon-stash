@@ -1,0 +1,27 @@
+name: '一点万象 签到'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 00:01
+http:
+    mitm:
+        - 'app.mixcapp.com'
+    force-http-engine:
+        - 'app.mixcapp.com'
+    script:
+        -   name: mixc
+            match: '^https?:\/\/app\.mixcapp\.com\/mixc\/gateway'
+            type: request
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: mixc
+            cron: '1 0 * * *'
+            timeout: 60
+script-providers:
+    mixc:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js
+        interval: 86400

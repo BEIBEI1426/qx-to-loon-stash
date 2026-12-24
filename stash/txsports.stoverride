@@ -1,0 +1,79 @@
+name: '腾讯体育净化'
+category: ad
+desc: |-
+    - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'config.ab.qq.com'
+        - 'k.ssp.qq.com'
+        - 'app.sports.qq.com'
+        - 'sports.ssp.qq.com'
+    force-http-engine:
+        - 'config.ab.qq.com'
+        - 'k.ssp.qq.com'
+        - 'app.sports.qq.com'
+        - 'sports.ssp.qq.com'
+    script:
+        -   name: txsports
+            match: '^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txsports
+            match: '^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txsports
+            match: '^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txsports
+            match: '^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txsports
+            match: '^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txsports
+            match: '^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txsports
+            match: '^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txsports
+            match: '^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+script-providers:
+    txsports:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js
+        interval: 86400
+
+# --- 转换说明 ---
+# 原规则的 header 附加条件已丢弃(仅按 URL 匹配)

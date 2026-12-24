@@ -1,0 +1,21 @@
+name: 'GyrfalconVPN 解锁 VIP 节点'
+category: vip
+desc: |-
+    - 会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'www.hillnohouse.com'
+    force-http-engine:
+        - 'www.hillnohouse.com'
+    script:
+        -   name: gyrfalcon
+            match: '^https://www\.hillnohouse\.com/freev/free_city'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+script-providers:
+    gyrfalcon:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/gyrfalcon_unlock.js
+        interval: 86400

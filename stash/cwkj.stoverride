@@ -1,0 +1,12 @@
+name: '畅玩空间 会员解锁'
+category: vip
+desc: |-
+    - 会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'play.wo1wan.com'
+    force-http-engine:
+        - 'play.wo1wan.com'
+    body-rewrite:
+        - '^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/userinfo response-jq .info.LevelInfo.Level = 999 | .info.LevelInfo.VipLevel = 8 | .info.LevelInfo.Svip = 8 | .info.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .info.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"'
+        - '^https:\/\/play\.wo1wan\.com\/nextgame\/igwuser\/useropeninfo response-jq .data.LevelInfo.Level = 999 | .data.LevelInfo.VipLevel = 8 | .data.LevelInfo.Svip = 8 | .data.LevelInfo.VipExpires = "2099-01-01T00:00:00Z" | .data.LevelInfo.SVipExpires = "2099-01-01T00:00:00Z"'

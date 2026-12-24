@@ -1,0 +1,16 @@
+name: '顺丰净化'
+category: ad
+desc: |-
+    - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'ucmp.sf-express.com'
+        - 'ccsp-egmas.sf-express.com'
+    force-http-engine:
+        - 'ucmp.sf-express.com'
+        - 'ccsp-egmas.sf-express.com'
+    url-rewrite:
+        - '^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList - reject-dict'
+        - '^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList - reject-dict'
+        - '^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow - reject-dict'
+        - '^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend - reject-dict'

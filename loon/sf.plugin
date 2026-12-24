@@ -1,0 +1,11 @@
+#!name=顺丰净化
+#!desc=去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend/ then reject_dict(200)
+
+[Mitm]
+hostname = ucmp.sf-express.com, ccsp-egmas.sf-express.com

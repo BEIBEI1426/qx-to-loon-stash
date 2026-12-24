@@ -1,0 +1,24 @@
+#!name=今日水印相机广告净化
+#!desc=去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+response if ${url} ~= /^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js") with requires_body=true, tag="xhey"
+request if ${url} ~= /^https?:\/\/(?:api|da|tk|adx)\.anythinktech\.com\// then reject(404)
+request if ${url} ~= /^https?:\/\/api\.toponadss\.com\// then reject(404)
+request if ${url} ~= /^https?:\/\/mobads(?:-logs)?\.baidu\.com\// then reject(404)
+request if ${url} ~= /^https?:\/\/mobads-pre-config\.(?:bj|cdn)\.bcebos\.com\// then reject(404)
+request if ${url} ~= /^https?:\/\/open\.e\.kuaishou\.(?:com|cn)\// then reject(404)
+request if ${url} ~= /^https?:\/\/stage2\.chelaile\.net\.cn\/sdk/ then reject(404)
+request if ${url} ~= /^https?:\/\/ad\.xhey\.top\/next\/(?:app\/adx\/|promote\/operation\/appstart\/adx\/|ad\/event\/track\/).*/ then reject(404)
+request if ${url} ~= /^https?:\/\/39\.108\.85\.131\/next\/(?:ios\/config\/cache|promote\/operation\/config\/get\/cache)(?:\?.*)?$/ then reject(404)
+request if ${url} ~= /^https?:\/\/sdk\.1rtb\.net\/sdk\/(?:config\/v2a|req_ad)(?:\?.*)?$/ then reject(404)
+request if ${url} ~= /^https?:\/\/adx-strategy-api-cn\.statisticslinks\.com\/sdk\/pl_strategy(?:\?.*)?$/ then reject(404)
+request if ${url} ~= /^https?:\/\/adx-micro\.statisticslinks\.com\/http_bid(?:\?.*)?$/ then reject(404)
+request if ${url} ~= /^https?:\/\/da\.statisticslinks\.com\/v1\/open\/da(?:\?.*)?$/ then reject(404)
+request if ${url} ~= /^https?:\/\/tk\.statisticslinks\.com\/v2\/open\/a_tk(?:\?.*)?$/ then reject(404)
+request if ${url} ~= /^https?:\/\/sdkquic\.e\.qq\.com\/launch(?:\?.*)?$/ then reject(404)
+request if ${url} ~= /^https?:\/\/als\.baidu\.com\/clog\/glog(?:\?.*)?$/ then reject(404)
+response if ${url} ~= /^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js") with requires_body=true, tag="xhey"
+
+[Mitm]
+hostname = abtest-tx-beijing-01.saas.sensorsdata.cn, api.anythinktech.com, da.anythinktech.com, tk.anythinktech.com, adx.anythinktech.com, api.toponadss.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.bj.bcebos.com, mobads-pre-config.cdn.bcebos.com, open.e.kuaishou.com, open.e.kuaishou.cn, stage2.chelaile.net.cn, ad.xhey.top, 39.108.85.131, sdk.1rtb.net, adx-strategy-api-cn.statisticslinks.com, adx-micro.statisticslinks.com, da.statisticslinks.com, tk.statisticslinks.com, sdkquic.e.qq.com, als.baidu.com, jt-sdk-ios.oss-cn-beijing.aliyuncs.com

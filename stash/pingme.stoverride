@@ -1,0 +1,34 @@
+name: 'PingMe 签到+视频奖励'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 08:25
+http:
+    mitm:
+        - 'api.pingmeapp.net'
+    force-http-engine:
+        - 'api.pingmeapp.net'
+    script:
+        -   name: pingme
+            match: '^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: pingme
+            match: '^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: pingme
+            cron: '25 8 * * *'
+            timeout: 60
+script-providers:
+    pingme:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js
+        interval: 86400

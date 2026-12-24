@@ -1,0 +1,21 @@
+name: '表盘专辑 解锁会员'
+category: vip
+desc: |-
+    - 会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'buy.itunes.apple.com'
+    force-http-engine:
+        - 'buy.itunes.apple.com'
+    script:
+        -   name: bpzj
+            match: '^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+script-providers:
+    bpzj:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/BPZJ.js
+        interval: 86400

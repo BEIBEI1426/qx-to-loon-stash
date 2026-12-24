@@ -1,0 +1,27 @@
+name: '中国移动 App 净化'
+category: ad
+desc: |-
+    - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'client.app.coc.10086.cn'
+        - 'res.app.coc.10086.cn'
+    force-http-engine:
+        - 'client.app.coc.10086.cn'
+        - 'res.app.coc.10086.cn'
+    url-rewrite:
+        - '^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.png - reject-img'
+        - '^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.html - reject-200'
+        - '^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit - reject'
+    script:
+        -   name: cmcc
+            match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$)'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+script-providers:
+    cmcc:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-ad-clean.js
+        interval: 86400

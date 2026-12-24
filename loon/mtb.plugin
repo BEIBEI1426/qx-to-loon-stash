@@ -1,0 +1,8 @@
+#!name=磨题帮 解锁会员
+#!desc=会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/motibang\.com:8001\/api\/1\/user\/info/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MTB.js") with requires_body=true, tag="mtb"
+
+[Mitm]
+hostname = motibang.com

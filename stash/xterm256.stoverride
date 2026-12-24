@@ -1,0 +1,11 @@
+name: 'xTerm256 解锁会员'
+category: vip
+desc: |-
+    - 会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'buy.itunes.apple.com'
+    force-http-engine:
+        - 'buy.itunes.apple.com'
+    body-rewrite:
+        - '^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt response-jq .receipt.in_app[].expires_date_ms = "4092599349000" | .latest_receipt_info[].expires_date_ms = "4092599349000" | .pending_renewal_info[].auto_renew_status = "1"'

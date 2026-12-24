@@ -1,0 +1,27 @@
+name: '莱充 签到与视频任务'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 08:45
+http:
+    mitm:
+        - 'saas.laichon.com'
+    force-http-engine:
+        - 'saas.laichon.com'
+    script:
+        -   name: laichong
+            match: '^https:\/\/saas\.laichon\.com\/api\/app\/.*'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: laichong
+            cron: '45 8 * * *'
+            timeout: 60
+script-providers:
+    laichong:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js
+        interval: 86400

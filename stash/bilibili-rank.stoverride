@@ -1,0 +1,15 @@
+name: 'B站星榜热播通知'
+category: tool
+desc: |-
+    - 工具 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 18:00
+http:
+cron:
+    script:
+        -   name: bilibili-rank
+            cron: '0 18 * * *'
+            timeout: 60
+script-providers:
+    bilibili-rank:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TaskHotBiliVideo.js
+        interval: 86400

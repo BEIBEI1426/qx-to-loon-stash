@@ -1,0 +1,30 @@
+#!name=瓜子影视净化
+#!desc=去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/splashInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/noticeInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/IndexList\/homeFloatAd/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/activityInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/skitAdInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/countPopTotal/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/barsUserAdInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/ad\/config/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/vajraInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/bannerInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/bardCacheAdInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/barsIndexAdInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/comicAdInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/liveEventAdInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/novelAdInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/sportAdInfo/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/CommentAd\/show/ then reject_dict(200)
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Config\/getNav/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/barsPlayAdInfo/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Ad\/playAdInfo/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/IndexPlay\/vodAdvertisement/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/showOne/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+response if ${url} ~= /^https?:\/\/[\w.-]+\/App\/Resource\/Vod\/vurlDetail/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js") with requires_body=true, tag="guazi"
+
+[Mitm]
+hostname = api.mxtxqe.com, api.sef5w7.com, sdapi.u4gdp3.com, sdapi.4zu76s.com, sdapi.re3k7n.com, api.xqe4cxu.com, api.syq8gvw.com, api.zjypp7x.com, apinew.n3yje.icu, apinew.8hpt2duq.com, apinew.fzmfbdmg.com, api.7gmsut2m.com, api.gq89em.com

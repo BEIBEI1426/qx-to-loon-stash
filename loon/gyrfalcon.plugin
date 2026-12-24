@@ -1,0 +1,8 @@
+#!name=GyrfalconVPN 解锁 VIP 节点
+#!desc=会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+response if ${url} ~= /^https://www\.hillnohouse\.com/freev/free_city/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/gyrfalcon_unlock.js") with requires_body=true, tag="gyrfalcon"
+
+[Mitm]
+hostname = www.hillnohouse.com

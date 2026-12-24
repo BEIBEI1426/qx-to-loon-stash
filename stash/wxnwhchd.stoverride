@@ -1,0 +1,36 @@
+name: '皖小能/芜湖充换电 签到'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 08:35
+http:
+    mitm:
+        - 'ahzhyy-xcx.ahcce.com'
+        - 'ahzhyy.ahcce.com'
+    force-http-engine:
+        - 'ahzhyy-xcx.ahcce.com'
+        - 'ahzhyy.ahcce.com'
+    script:
+        -   name: wxnwhchd
+            match: '^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: wxnwhchd
+            match: '^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: wxnwhchd
+            cron: '35 8 * * *'
+            timeout: 60
+script-providers:
+    wxnwhchd:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js
+        interval: 86400

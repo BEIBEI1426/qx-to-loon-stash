@@ -1,0 +1,44 @@
+name: 'X字幕 无限翻译次数'
+category: vip
+desc: |-
+    - 会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'apps.tltgame.com'
+        - '47.251.39.178'
+    force-http-engine:
+        - 'apps.tltgame.com'
+        - '47.251.39.178'
+    script:
+        -   name: xzimu
+            match: '^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: xzimu
+            match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
+            type: request
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: xzimu
+            match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: xzimu
+            match: '^http:\/\/47\.251\.39\.178:18080\/task\/runSegment'
+            type: request
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+script-providers:
+    xzimu:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js
+        interval: 86400

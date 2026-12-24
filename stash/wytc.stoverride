@@ -1,0 +1,34 @@
+name: '芜优停车 签到与积分任务'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 09:05
+http:
+    mitm:
+        - 'parking.whcsbc.com'
+    force-http-engine:
+        - 'parking.whcsbc.com'
+    script:
+        -   name: wytc
+            match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: wytc
+            match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: wytc
+            cron: '5 9 * * *'
+            timeout: 60
+script-providers:
+    wytc:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js
+        interval: 86400

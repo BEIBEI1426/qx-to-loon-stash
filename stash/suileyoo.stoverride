@@ -1,0 +1,27 @@
+name: '随乐游 签到'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 00:01
+http:
+    mitm:
+        - 'm.suileyoo.com'
+    force-http-engine:
+        - 'm.suileyoo.com'
+    script:
+        -   name: suileyoo
+            match: '^https:\/\/m\.suileyoo\.com\/api\/user\/profile'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: suileyoo
+            cron: '1 0 * * *'
+            timeout: 60
+script-providers:
+    suileyoo:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js
+        interval: 86400

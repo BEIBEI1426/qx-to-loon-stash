@@ -1,0 +1,43 @@
+name: '美的服务签到'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 09:10
+http:
+    mitm:
+        - 'mcsp.midea.com'
+        - 'mcsp-api.midea.com'
+    force-http-engine:
+        - 'mcsp.midea.com'
+        - 'mcsp-api.midea.com'
+    script:
+        -   name: midea
+            match: '^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: midea
+            match: '^https:\/\/mcsp\.midea\.com\/api\/'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: midea
+            match: '^https:\/\/mcsp-api\.midea\.com\/api\/'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: midea
+            cron: '10 9 * * *'
+            timeout: 60
+script-providers:
+    midea:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js
+        interval: 86400

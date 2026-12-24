@@ -1,0 +1,88 @@
+name: '今日水印相机广告净化'
+category: ad
+desc: |-
+    - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'abtest-tx-beijing-01.saas.sensorsdata.cn'
+        - 'api.anythinktech.com'
+        - 'da.anythinktech.com'
+        - 'tk.anythinktech.com'
+        - 'adx.anythinktech.com'
+        - 'api.toponadss.com'
+        - 'mobads.baidu.com'
+        - 'mobads-logs.baidu.com'
+        - 'mobads-pre-config.bj.bcebos.com'
+        - 'mobads-pre-config.cdn.bcebos.com'
+        - 'open.e.kuaishou.com'
+        - 'open.e.kuaishou.cn'
+        - 'stage2.chelaile.net.cn'
+        - 'ad.xhey.top'
+        - '39.108.85.131'
+        - 'sdk.1rtb.net'
+        - 'adx-strategy-api-cn.statisticslinks.com'
+        - 'adx-micro.statisticslinks.com'
+        - 'da.statisticslinks.com'
+        - 'tk.statisticslinks.com'
+        - 'sdkquic.e.qq.com'
+        - 'als.baidu.com'
+        - 'jt-sdk-ios.oss-cn-beijing.aliyuncs.com'
+    force-http-engine:
+        - 'abtest-tx-beijing-01.saas.sensorsdata.cn'
+        - 'api.anythinktech.com'
+        - 'da.anythinktech.com'
+        - 'tk.anythinktech.com'
+        - 'adx.anythinktech.com'
+        - 'api.toponadss.com'
+        - 'mobads.baidu.com'
+        - 'mobads-logs.baidu.com'
+        - 'mobads-pre-config.bj.bcebos.com'
+        - 'mobads-pre-config.cdn.bcebos.com'
+        - 'open.e.kuaishou.com'
+        - 'open.e.kuaishou.cn'
+        - 'stage2.chelaile.net.cn'
+        - 'ad.xhey.top'
+        - '39.108.85.131'
+        - 'sdk.1rtb.net'
+        - 'adx-strategy-api-cn.statisticslinks.com'
+        - 'adx-micro.statisticslinks.com'
+        - 'da.statisticslinks.com'
+        - 'tk.statisticslinks.com'
+        - 'sdkquic.e.qq.com'
+        - 'als.baidu.com'
+        - 'jt-sdk-ios.oss-cn-beijing.aliyuncs.com'
+    url-rewrite:
+        - '^https?:\/\/(?:api|da|tk|adx)\.anythinktech\.com\/ - reject'
+        - '^https?:\/\/api\.toponadss\.com\/ - reject'
+        - '^https?:\/\/mobads(?:-logs)?\.baidu\.com\/ - reject'
+        - '^https?:\/\/mobads-pre-config\.(?:bj|cdn)\.bcebos\.com\/ - reject'
+        - '^https?:\/\/open\.e\.kuaishou\.(?:com|cn)\/ - reject'
+        - '^https?:\/\/stage2\.chelaile\.net\.cn\/sdk - reject'
+        - '^https?:\/\/ad\.xhey\.top\/next\/(?:app\/adx\/|promote\/operation\/appstart\/adx\/|ad\/event\/track\/).* - reject'
+        - '^https?:\/\/39\.108\.85\.131\/next\/(?:ios\/config\/cache|promote\/operation\/config\/get\/cache)(?:\?.*)?$ - reject'
+        - '^https?:\/\/sdk\.1rtb\.net\/sdk\/(?:config\/v2a|req_ad)(?:\?.*)?$ - reject'
+        - '^https?:\/\/adx-strategy-api-cn\.statisticslinks\.com\/sdk\/pl_strategy(?:\?.*)?$ - reject'
+        - '^https?:\/\/adx-micro\.statisticslinks\.com\/http_bid(?:\?.*)?$ - reject'
+        - '^https?:\/\/da\.statisticslinks\.com\/v1\/open\/da(?:\?.*)?$ - reject'
+        - '^https?:\/\/tk\.statisticslinks\.com\/v2\/open\/a_tk(?:\?.*)?$ - reject'
+        - '^https?:\/\/sdkquic\.e\.qq\.com\/launch(?:\?.*)?$ - reject'
+        - '^https?:\/\/als\.baidu\.com\/clog\/glog(?:\?.*)?$ - reject'
+    script:
+        -   name: xhey
+            match: '^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: xhey
+            match: '^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+script-providers:
+    xhey:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js
+        interval: 86400

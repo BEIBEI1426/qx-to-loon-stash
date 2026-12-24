@@ -1,0 +1,125 @@
+/* --- QX API compatibility shim (added by converter) --- */
+(function () {
+  var g = (typeof globalThis !== 'undefined') ? globalThis : this;
+  try {
+    if (typeof g.$httpClient === 'undefined') return;
+    if (typeof g.$task === 'undefined') {
+      g.$task = {
+        fetch: function (o) {
+          return new Promise(function (resolve, reject) {
+            var method = (o && o.method ? o.method : 'GET').toUpperCase();
+            var url = o.url, headers = o.headers || {}, body = o.body;
+            var cb = function (err, resp, data) {
+              if (err) { reject({ error: err }); return; }
+              resp = resp || {};
+              resolve({ statusCode: resp.status || resp.statusCode, headers: resp.headers || {}, body: data });
+            };
+            try {
+              if (method === 'POST') g.$httpClient.post(url, headers, body, cb);
+              else if (method === 'PUT') g.$httpClient.put(url, headers, body, cb);
+              else if (method === 'DELETE') g.$httpClient.delete(url, headers, body, cb);
+              else g.$httpClient.get(url, headers, cb);
+            } catch (e) { reject({ error: String(e) }); }
+          });
+        }
+      };
+    }
+    if (typeof g.$prefs === 'undefined' && typeof g.$persistentStore !== 'undefined') {
+      g.$prefs = {
+        valueForKey: function (k) { return g.$persistentStore.read(k); },
+        setValueForKey: function (v, k) { return g.$persistentStore.write(v, k); },
+        removeValueForKey: function (k) { return g.$persistentStore.write(null, k); }
+      };
+    }
+    if (typeof g.$notify === 'undefined' && typeof g.$notification !== 'undefined') {
+      g.$notify = function (t, s, b, o) { return g.$notification.post(t, s, b, o); };
+    }
+    if (typeof g.$response !== 'undefined' && g.$response && g.$response.statusCode == null && g.$response.status != null) {
+      try { g.$response.statusCode = g.$response.status; } catch (e) {}
+    }
+  } catch (e) {}
+})();
+//2026/07/04
+/*
+@Name：CalShot 每日打卡
+@Author：怎么肥事
+[rewrite_local]
+^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/CalShot.js
+
+[task_local]
+1 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/CalShot.js, tag=CalShot每日打卡, enabled=true
+
+[MITM]
+hostname = calshotapi.sdtsdt.net
+
+*/
+
+const ckKey = "calshot_checkin_headers";
+
+if ($request) {
+  const headers = $request.headers;
+
+  const auth = headers["Authorization"] || headers["authorization"] || "";
+
+  if (!auth) {
+    $done({});
+  } else {
+    const ckObj = {
+      "User-Agent": headers["User-Agent"] || headers["user-agent"] || "Dart/3.11 (dart:io)",
+      "Authorization": auth
+    };
+
+    $prefs.setValueForKey(JSON.stringify(ckObj), ckKey);
+
+    console.log(`【CalShot】请求头获取成功：\n${JSON.stringify(ckObj, null, 2)}`);
+
+    $notify("CalShot 打卡", "请求头获取成功", "已保存，详情见日志");
+    $done({});
+  }
+} else {
+  const headersRaw = $prefs.valueForKey(ckKey);
+
+  if (!headersRaw) {
+    $notify("CalShot 打卡", "⚠️ 未获取到请求头", "请先手动打开App触发获取");
+    console.log("【CalShot】未获取到请求头，无法执行打卡");
+    $done();
+    return;
+  }
+
+  const ckObj = JSON.parse(headersRaw);
+
+  const request = {
+    url: "https://calshotapi.sdtsdt.net/api/v1/check-ins",
+    method: "POST",
+    headers: {
+      "User-Agent": ckObj["User-Agent"],
+      "Authorization": ckObj["Authorization"],
+      "Content-Type": "application/json",
+      "Accept-Encoding": "gzip"
+    },
+    body: JSON.stringify({ "checkInType": "daily" })
+  };
+
+  $task.fetch(request).then(res => {
+    console.log(`【CalShot】打卡响应：\n状态码：${res.statusCode}\n返回内容：\n${res.body}`);
+
+    try {
+      const data = JSON.parse(res.body);
+
+      if (data.code === 0) {
+        const date = data.data?.checkInDate || "";
+        $notify("CalShot 打卡成功", "", `已完成 ${date} 每日打卡 +5 共建积分`);
+      } else {
+        $notify("CalShot 打卡提示", "", data.message || res.body);
+      }
+    } catch (e) {
+      console.log(`【CalShot】解析失败，异常信息：${e}\n原始响应：${res.body}`);
+      $notify("CalShot 打卡", "⚠️ 解析失败", "详情见日志");
+    }
+    $done();
+  }, err => {
+    console.log(`【CalShot】请求失败，错误信息：${err.error}`);
+    $notify("CalShot 打卡", "⚠️ 请求失败", err.error || "");
+    $done();
+  });
+}

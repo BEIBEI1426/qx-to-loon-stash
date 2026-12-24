@@ -1,0 +1,45 @@
+name: '拼多多打卡（自动获取 CK）'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 08:18
+http:
+    mitm:
+        - 'm.pinduoduo.net'
+        - 'api.pinduoduo.com'
+        - 'mobile.yangkeduo.com'
+    force-http-engine:
+        - 'm.pinduoduo.net'
+        - 'api.pinduoduo.com'
+        - 'mobile.yangkeduo.com'
+    script:
+        -   name: pdddk
+            match: '^https:\/\/m\.pinduoduo\.net\/'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: pdddk
+            match: '^https:\/\/api\.pinduoduo\.com\/api\/'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: pdddk
+            match: '^https:\/\/mobile\.yangkeduo\.com\/'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: pdddk
+            cron: '18 8 * * *'
+            timeout: 60
+script-providers:
+    pdddk:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js
+        interval: 86400

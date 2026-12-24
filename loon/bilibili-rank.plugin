@@ -1,0 +1,5 @@
+#!name=B站星榜热播通知
+#!desc=工具 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Script]
+cron "0 18 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TaskHotBiliVideo.js") with tag="bilibili-rank"

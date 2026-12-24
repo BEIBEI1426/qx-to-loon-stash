@@ -1,0 +1,41 @@
+#!name=小程序净化合集
+#!desc=去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/energy\.xiaojukeji\.com\/mission\/api\/page\/activityInfo/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/energy\.xiaojukeji\.com\/mission\/api\/page\/getPageDetail/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/energy\.xiaojukeji\.com\/energy\/hummer\/api\/resource\/display/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/energy\.xiaojukeji\.com\/am\/marketing\/api\/member\/facade\/charge\/personal\/center/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/enterpriseWeChatConfig\/app\/queryCityConfig/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/appAdvertising\/queryAdvertisingByParams/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/charge\/activity\/package\/newest/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wxorderextend\/banner\/get/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wxorderextend\/banner\/get/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/xcxhomeapi\/aggregator\/index/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/mytourapi\/mytrip\/blankflight/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/membermessageuserapi\/message\/list/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wechatmypubapi\/myInfo\/messageBox/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/membermessageuserapi\/category\/getCategory/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/homemarketapi\/search\/recommend/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/mytourapi\/blankpage\/recommendList/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/homemarketapi\/aggregator\/index/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wxocbdapi\/adService\/getAd/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/homemarketapi\/aggregator\/index/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/xcxhomeapi\/home\/converge/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/platformpubapi\/customer\/lead\/getInfo/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/mytourapi\/mytrip\/toptips/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/vacation\/webapp\/tailor\/miniHomeConfig/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wireless\/monitor\/wx\/common\/compressevent/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wechatmypubapi\/myInfo\/listIcons/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/a1d5b283e-wx621112590b635086\.sh\.wxgateway\.com\/xcxhomeapi\/home\/screen/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/mapi\.dianping\.com\/baymax\/adrec\/getrecads/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/mapi\.dianping\.com\/baymax\/getSlotAds/ then reject_dict(200)
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js") with requires_body=true, tag="wxmini"
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/index\/aggregate/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js") with requires_body=true, tag="wxmini"
+request if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/novelZone/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/my\/resources/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/npay\.meituan\.com\/conch\/flow\/mypage-wallet-info/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/web\.meituan\.com\/newUser\/returnMoney\/popWindow/ then reject_dict(200)
+
+[Mitm]
+hostname = energy.xiaojukeji.com, gw3.ykccn.com, wx.17u.cn, web.meituan.com, npay.meituan.com, mapi.dianping.com, a1d5b283e-wx621112590b635086.sh.wxgateway.com, apimobile.meituan.com

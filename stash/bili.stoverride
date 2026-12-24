@@ -1,0 +1,58 @@
+name: 'B站 gRPC 数据包净化'
+category: ad
+desc: |-
+    - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - '*bili*'
+        - 'api-pt.chuangyuejoy.com'
+    force-http-engine:
+        - '*bili*'
+        - 'api-pt.chuangyuejoy.com'
+    url-rewrite:
+        - '^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/ - reject-dict'
+        - '^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\/ - reject-200'
+        - '^https:\/\/api-pt\.chuangyuejoy\.com\/ad\/ - reject-dict'
+    body-rewrite:
+        - '^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? response-jq .data.list = []'
+        - '^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) response-jq .data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null'
+    script:
+        -   name: bili
+            match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: bili
+            match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: bili
+            match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: bili
+            match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: bili
+            match: '^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+script-providers:
+    bili:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js
+        interval: 86400

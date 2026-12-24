@@ -1,0 +1,58 @@
+name: '腾讯视频净化'
+category: ad
+desc: |-
+    - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+http:
+    mitm:
+        - 'i.video.qq.com'
+        - 'iacc.qq.com'
+        - 'config.ab.qq.com'
+        - 'rdelivery.qq.com'
+    force-http-engine:
+        - 'i.video.qq.com'
+        - 'iacc.qq.com'
+        - 'config.ab.qq.com'
+        - 'rdelivery.qq.com'
+    script:
+        -   name: txvideo
+            match: '^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$'
+            type: request
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txvideo
+            match: '^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txvideo
+            match: '^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txvideo
+            match: '^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: txvideo
+            match: '^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+rules:
+    - DOMAIN,iacc.stgw.qq.com,REJECT
+    - DOMAIN,tacc.video.qq.com,REJECT
+script-providers:
+    txvideo:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Txvideoad.js
+        interval: 86400

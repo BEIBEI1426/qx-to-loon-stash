@@ -1,0 +1,8 @@
+#!name=xTerm256 解锁会员
+#!desc=会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/ then response.json.jq(".receipt.in_app[].expires_date_ms = \"4092599349000\" | .latest_receipt_info[].expires_date_ms = \"4092599349000\" | .pending_renewal_info[].auto_renew_status = \"1\"")
+
+[Mitm]
+hostname = buy.itunes.apple.com

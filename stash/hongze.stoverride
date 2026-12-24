@@ -1,0 +1,27 @@
+name: '洪泽论坛 签到（多账号）'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 01:08
+http:
+    mitm:
+        - 'app.hongze.net'
+    force-http-engine:
+        - 'app.hongze.net'
+    script:
+        -   name: hongze
+            match: '^https:\/\/app\.hongze\.net\/mag\/user\/v1\/User\/getUserInfo'
+            type: request
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: hongze
+            cron: '8 1 * * *'
+            timeout: 60
+script-providers:
+    hongze:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hongze.js
+        interval: 86400

@@ -1,0 +1,18 @@
+#!name=腾讯体育净化
+#!desc=去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/k\.ssp\.qq\.com\/getsdkconfig(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/init\/config(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/user\/homePageV2(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/m\/match\/liveSum(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/match\/multiUpdate(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/app\.sports\.qq\.com\/feeds\/(?:home|list)(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+response if ${url} ~= /^https:\/\/sports\.ssp\.qq\.com\/app(?:\?.*)?$/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/txsports-ad-clean.js") with requires_body=true, tag="txsports"
+
+[Mitm]
+hostname = config.ab.qq.com, k.ssp.qq.com, app.sports.qq.com, sports.ssp.qq.com
+
+# --- 转换说明 ---
+# 原规则的 header 附加条件已丢弃(仅按 URL 匹配)

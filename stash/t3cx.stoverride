@@ -1,0 +1,34 @@
+name: 'T3打车 签到与福气任务'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 09:18
+http:
+    mitm:
+        - 'passenger.t3go.cn'
+    force-http-engine:
+        - 'passenger.t3go.cn'
+    script:
+        -   name: t3cx
+            match: '^https:\/\/passenger\.t3go\.cn\/'
+            type: request
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: t3cx
+            match: '^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin'
+            type: response
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: t3cx
+            cron: '18 9 * * *'
+            timeout: 60
+script-providers:
+    t3cx:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js
+        interval: 86400
