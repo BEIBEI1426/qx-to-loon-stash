@@ -40,8 +40,8 @@ rules:
     - DOMAIN,mobads.baidu.com,REJECT
 script-providers:
     tieba:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/tieba-json.js
+        url: https://raw.githubusercontent.com/qx-placeholder/tieba-json.js
         interval: 86400
     tieba-2:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/tieba-proto.js
+        url: https://raw.githubusercontent.com/qx-placeholder/tieba-proto.js
         interval: 86400

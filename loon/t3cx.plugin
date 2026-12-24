@@ -2,11 +2,11 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-request if ${url} ~= /^https:\/\/passenger\.t3go\.cn\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js") with requires_body=true, tag="t3cx"
-response if ${url} ~= /^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js") with requires_body=true, tag="t3cx"
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn\// then script("https://raw.githubusercontent.com/qx-placeholder/t3.js") with requires_body=true, tag="t3cx"
+response if ${url} ~= /^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin/ then script("https://raw.githubusercontent.com/qx-placeholder/t3.js") with requires_body=true, tag="t3cx"
 
 [Script]
-cron "18 9 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js") with tag="t3cx"
+cron "18 9 * * *" then script("https://raw.githubusercontent.com/qx-placeholder/t3.js") with tag="t3cx"
 
 [Mitm]
 hostname = passenger.t3go.cn

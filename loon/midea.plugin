@@ -2,12 +2,12 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js") with requires_body=true, tag="midea"
-request if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js") with tag="midea"
-request if ${url} ~= /^https:\/\/mcsp-api\.midea\.com\/api\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js") with tag="midea"
+response if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do/ then script("https://raw.githubusercontent.com/qx-placeholder/midea.js") with requires_body=true, tag="midea"
+request if ${url} ~= /^https:\/\/mcsp\.midea\.com\/api\// then script("https://raw.githubusercontent.com/qx-placeholder/midea.js") with tag="midea"
+request if ${url} ~= /^https:\/\/mcsp-api\.midea\.com\/api\// then script("https://raw.githubusercontent.com/qx-placeholder/midea.js") with tag="midea"
 
 [Script]
-cron "10 9 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js") with tag="midea"
+cron "10 9 * * *" then script("https://raw.githubusercontent.com/qx-placeholder/midea.js") with tag="midea"
 
 [Mitm]
 hostname = mcsp.midea.com, mcsp-api.midea.com

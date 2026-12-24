@@ -2,8 +2,17 @@
 (function () {
   var g = (typeof globalThis !== 'undefined') ? globalThis : this;
   try {
-    if (typeof g.$httpClient === 'undefined') return;
-    if (typeof g.$task === 'undefined') {
+    if (typeof g.$prefs === 'undefined' && typeof g.$persistentStore !== 'undefined') {
+      g.$prefs = {
+        valueForKey: function (k) { return g.$persistentStore.read(k); },
+        setValueForKey: function (v, k) { return g.$persistentStore.write(v, k); },
+        removeValueForKey: function (k) { return g.$persistentStore.write(null, k); }
+      };
+    }
+    if (typeof g.$notify === 'undefined' && typeof g.$notification !== 'undefined') {
+      g.$notify = function (t, s, b, o) { return g.$notification.post(t, s, b, o); };
+    }
+    if (typeof g.$task === 'undefined' && typeof g.$httpClient !== 'undefined') {
       g.$task = {
         fetch: function (o) {
           return new Promise(function (resolve, reject) {
@@ -23,16 +32,6 @@
           });
         }
       };
-    }
-    if (typeof g.$prefs === 'undefined' && typeof g.$persistentStore !== 'undefined') {
-      g.$prefs = {
-        valueForKey: function (k) { return g.$persistentStore.read(k); },
-        setValueForKey: function (v, k) { return g.$persistentStore.write(v, k); },
-        removeValueForKey: function (k) { return g.$persistentStore.write(null, k); }
-      };
-    }
-    if (typeof g.$notify === 'undefined' && typeof g.$notification !== 'undefined') {
-      g.$notify = function (t, s, b, o) { return g.$notification.post(t, s, b, o); };
     }
     if (typeof g.$response !== 'undefined' && g.$response && g.$response.statusCode == null && g.$response.status != null) {
       try { g.$response.statusCode = g.$response.status; } catch (e) {}

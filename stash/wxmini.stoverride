@@ -73,5 +73,5 @@ http:
             binary-mode: false
 script-providers:
     wxmini:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js
+        url: https://raw.githubusercontent.com/qx-placeholder/MeiTuanNoAd.js
         interval: 86400

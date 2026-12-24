@@ -2,11 +2,11 @@
 #!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rewrite]
-response if ${url} ~= /^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js") with requires_body=true, tag="wxnwhchd"
-request if ${url} ~= /^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\// then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js") with tag="wxnwhchd"
+response if ${url} ~= /^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth)/ then script("https://raw.githubusercontent.com/qx-placeholder/wxnwhchd.js") with requires_body=true, tag="wxnwhchd"
+request if ${url} ~= /^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\// then script("https://raw.githubusercontent.com/qx-placeholder/wxnwhchd.js") with tag="wxnwhchd"
 
 [Script]
-cron "35 8 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js") with tag="wxnwhchd"
+cron "35 8 * * *" then script("https://raw.githubusercontent.com/qx-placeholder/wxnwhchd.js") with tag="wxnwhchd"
 
 [Mitm]
 hostname = ahzhyy-xcx.ahcce.com, ahzhyy.ahcce.com

@@ -2,4 +2,4 @@
 #!desc=工具 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Script]
-cron "0 18 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TaskHotBiliVideo.js") with tag="bilibili-rank"
+cron "0 18 * * *" then script("https://raw.githubusercontent.com/qx-placeholder/TaskHotBiliVideo.js") with tag="bilibili-rank"

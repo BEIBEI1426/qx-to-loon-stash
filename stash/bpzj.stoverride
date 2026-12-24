@@ -18,5 +18,5 @@ http:
             binary-mode: false
 script-providers:
     bpzj:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/BPZJ.js
+        url: https://raw.githubusercontent.com/qx-placeholder/BPZJ.js
         interval: 86400
