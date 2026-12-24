@@ -1,0 +1,9 @@
+#!name=探针 legacy qmai
+#!desc=用旧版 [Script] 语法验证脚本注入是否生效，验证完删除
+#!author=converted
+
+[Script]
+http-request ^https?:\/\/webapi\.qmai\.cn\/ script-path=https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/probe.js, requires-body=false, tag=probe-legacy
+
+[MITM]
+hostname = %APPEND% webapi.qmai.cn
