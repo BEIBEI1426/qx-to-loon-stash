@@ -1,105 +1,105 @@
 #!name=QX 去广告合集
 #!desc=23 条规则 · 由 ZenmoFeiShi/Qx 转换
+#!author=ZenmoFeiShi (converted)
 
 [Rule]
 # ==== didi ====
-HOST,gwp.xiaojukeji.com,REJECT
-IP-CIDR,139.199.244.6/32,REJECT,no-resolve
-IP-CIDR,113.46.225.9/32,REJECT,no-resolve
-IP-CIDR,139.199.244.7/32,REJECT,no-resolve
-IP-CIDR,113.46.225.8/32,REJECT,no-resolve
-IP-CIDR,123.207.209.39/32,REJECT,no-resolve
-IP-CIDR,123.207.209.60/32,REJECT,no-resolve
-IP-CIDR,139.199.240.15/32,REJECT,no-resolve
-IP-CIDR,139.199.240.12/32,REJECT,no-resolve
-IP-CIDR,116.85.3.37/32,REJECT,no-resolve
-IP-CIDR,162.14.157.2/32,REJECT,no-resolve
-IP-CIDR,162.14.157.24/32,REJECT,no-resolve
-IP-CIDR,116.85.1.0/32,REJECT,no-resolve
-IP-CIDR,116.85.1.17/32,REJECT,no-resolve
-IP-CIDR,116.85.1.22/32,REJECT,no-resolve
-IP-CIDR,116.85.3.25/32,REJECT,no-resolve
+DOMAIN, gwp.xiaojukeji.com, REJECT
+IP-CIDR, 139.199.244.6/32, REJECT,no-resolve
+IP-CIDR, 113.46.225.9/32, REJECT,no-resolve
+IP-CIDR, 139.199.244.7/32, REJECT,no-resolve
+IP-CIDR, 113.46.225.8/32, REJECT,no-resolve
+IP-CIDR, 123.207.209.39/32, REJECT,no-resolve
+IP-CIDR, 123.207.209.60/32, REJECT,no-resolve
+IP-CIDR, 139.199.240.15/32, REJECT,no-resolve
+IP-CIDR, 139.199.240.12/32, REJECT,no-resolve
+IP-CIDR, 116.85.3.37/32, REJECT,no-resolve
+IP-CIDR, 162.14.157.2/32, REJECT,no-resolve
+IP-CIDR, 162.14.157.24/32, REJECT,no-resolve
+IP-CIDR, 116.85.1.0/32, REJECT,no-resolve
+IP-CIDR, 116.85.1.17/32, REJECT,no-resolve
+IP-CIDR, 116.85.1.22/32, REJECT,no-resolve
+IP-CIDR, 116.85.3.25/32, REJECT,no-resolve
 # ==== pinduoduo ====
-HOST,titan.pinduoduo.com,REJECT
-HOST,titan-mt.pinduoduo.com,REJECT
-IP-CIDR,81.69.105.47/32,REJECT,no-resolve
-IP-CIDR,81.69.104.17/32,REJECT,no-resolve
-IP-CIDR,81.69.104.33/32,REJECT,no-resolve
-IP-CIDR,81.69.204.21/32,REJECT,no-resolve
-IP-CIDR,81.69.105.56/32,REJECT,no-resolve
-IP-CIDR,81.69.116.33/32,REJECT,no-resolve
-IP-CIDR,49.235.102.145/32,REJECT,no-resolve
-IP-CIDR,49.235.102.190/32,REJECT,no-resolve
-IP-CIDR,49.235.102.235/32,REJECT,no-resolve
-IP-CIDR,111.231.130.223/32,REJECT,no-resolve
-IP-CIDR,212.129.232.162/32,REJECT,no-resolve
-IP-CIDR,111.231.95.17/32,REJECT,no-resolve
-IP-CIDR,183.194.214.14/32,REJECT,no-resolve
-IP-CIDR,183.194.214.20/32,REJECT,no-resolve
-IP-CIDR,183.194.214.21/32,REJECT,no-resolve
-IP-CIDR,117.185.244.145/32,REJECT,no-resolve
+DOMAIN, titan.pinduoduo.com, REJECT
+DOMAIN, titan-mt.pinduoduo.com, REJECT
+IP-CIDR, 81.69.105.47/32, REJECT,no-resolve
+IP-CIDR, 81.69.104.17/32, REJECT,no-resolve
+IP-CIDR, 81.69.104.33/32, REJECT,no-resolve
+IP-CIDR, 81.69.204.21/32, REJECT,no-resolve
+IP-CIDR, 81.69.105.56/32, REJECT,no-resolve
+IP-CIDR, 81.69.116.33/32, REJECT,no-resolve
+IP-CIDR, 49.235.102.145/32, REJECT,no-resolve
+IP-CIDR, 49.235.102.190/32, REJECT,no-resolve
+IP-CIDR, 49.235.102.235/32, REJECT,no-resolve
+IP-CIDR, 111.231.130.223/32, REJECT,no-resolve
+IP-CIDR, 212.129.232.162/32, REJECT,no-resolve
+IP-CIDR, 111.231.95.17/32, REJECT,no-resolve
+IP-CIDR, 183.194.214.14/32, REJECT,no-resolve
+IP-CIDR, 183.194.214.20/32, REJECT,no-resolve
+IP-CIDR, 183.194.214.21/32, REJECT,no-resolve
+IP-CIDR, 117.185.244.145/32, REJECT,no-resolve
 # ==== txvideo ====
-HOST,iacc.stgw.qq.com,REJECT
-HOST,tacc.video.qq.com,REJECT
+DOMAIN, iacc.stgw.qq.com, REJECT
+DOMAIN, tacc.video.qq.com, REJECT
 # ==== meituan ====
-HOST,shark-mt.meituan.com,REJECT
-HOST,shark-default.meituan.com,REJECT
-HOST,shark-dp.meituan.com,REJECT
-HOST,shark-ps.meituan.com,REJECT
-HOST,shark-wm.sankuai.com,REJECT
-HOST,shark.dianping.com,REJECT
-HOST-WILDCARD,mquic-*.meituan.com,REJECT
-HOST,httpdnsmultiapi.meituan.com,REJECT
-HOST,httpdnsmultiapivip.meituan.com,REJECT
-HOST,httpdns.meituan.com,REJECT
-HOST,httpdnsvip.meituan.com,REJECT
-HOST,dnspod.meituan.httpdns.qcloud.com,REJECT
-HOST,dnspod.meituan.httpdns.start.qcloud.com,REJECT
-IP-CIDR,202.90.108.13/32,REJECT,no-resolve
-IP-CIDR,202.90.110.46/32,REJECT,no-resolve
-IP-CIDR,202.90.108.69/32,REJECT,no-resolve
-IP-CIDR,202.90.110.45/32,REJECT,no-resolve
-IP-CIDR,202.90.108.68/32,REJECT,no-resolve
-IP-CIDR,202.90.110.48/32,REJECT,no-resolve
-IP-CIDR,202.90.108.67/32,REJECT,no-resolve
-IP-CIDR,202.90.110.36/32,REJECT,no-resolve
-IP-CIDR,202.90.108.54/32,REJECT,no-resolve
-IP-CIDR,202.90.108.55/32,REJECT,no-resolve
-IP-CIDR,203.76.217.51/32,REJECT,no-resolve
-IP-CIDR,203.76.217.53/32,REJECT,no-resolve
-IP-CIDR,203.76.217.241/32,REJECT,no-resolve
-IP-CIDR,203.76.217.243/32,REJECT,no-resolve
-IP-CIDR,103.202.146.30/32,REJECT,no-resolve
-IP-CIDR,103.202.146.49/32,REJECT,no-resolve
-IP-CIDR,101.50.8.64/32,REJECT,no-resolve
-IP-CIDR,103.63.160.64/32,REJECT,no-resolve
-IP-CIDR,103.63.160.69/32,REJECT,no-resolve
-IP-CIDR,103.37.155.77/32,REJECT,no-resolve
-IP-CIDR,103.37.155.60/32,REJECT,no-resolve
-IP-CIDR,111.230.0.200/32,REJECT,no-resolve
-IP-CIDR,139.9.47.231/32,REJECT,no-resolve
-IP-CIDR,121.37.4.167/32,REJECT,no-resolve
-IP-CIDR,119.29.126.219/32,REJECT,no-resolve
-IP-CIDR,106.55.217.56/32,REJECT,no-resolve
-IP-CIDR,103.37.152.224/32,REJECT,no-resolve
-IP-CIDR,119.29.48.215/32,REJECT,no-resolve
-IP-CIDR,42.193.128.160/32,REJECT,no-resolve
-IP-CIDR6,2405:1480:3000:303b::303b/128,REJECT,no-resolve
-IP-CIDR6,2405:1480:1000:3::1e/128,REJECT,no-resolve
-IP-CIDR6,2405:1480:1000:4::15/128,REJECT,no-resolve
-IP-CIDR6,2402:4e00:40:40::2:373/128,REJECT,no-resolve
+DOMAIN, shark-mt.meituan.com, REJECT
+DOMAIN, shark-default.meituan.com, REJECT
+DOMAIN, shark-dp.meituan.com, REJECT
+DOMAIN, shark-ps.meituan.com, REJECT
+DOMAIN, shark-wm.sankuai.com, REJECT
+DOMAIN, shark.dianping.com, REJECT
+DOMAIN, httpdnsmultiapi.meituan.com, REJECT
+DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
+DOMAIN, httpdns.meituan.com, REJECT
+DOMAIN, httpdnsvip.meituan.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
+IP-CIDR, 202.90.108.13/32, REJECT,no-resolve
+IP-CIDR, 202.90.110.46/32, REJECT,no-resolve
+IP-CIDR, 202.90.108.69/32, REJECT,no-resolve
+IP-CIDR, 202.90.110.45/32, REJECT,no-resolve
+IP-CIDR, 202.90.108.68/32, REJECT,no-resolve
+IP-CIDR, 202.90.110.48/32, REJECT,no-resolve
+IP-CIDR, 202.90.108.67/32, REJECT,no-resolve
+IP-CIDR, 202.90.110.36/32, REJECT,no-resolve
+IP-CIDR, 202.90.108.54/32, REJECT,no-resolve
+IP-CIDR, 202.90.108.55/32, REJECT,no-resolve
+IP-CIDR, 203.76.217.51/32, REJECT,no-resolve
+IP-CIDR, 203.76.217.53/32, REJECT,no-resolve
+IP-CIDR, 203.76.217.241/32, REJECT,no-resolve
+IP-CIDR, 203.76.217.243/32, REJECT,no-resolve
+IP-CIDR, 103.202.146.30/32, REJECT,no-resolve
+IP-CIDR, 103.202.146.49/32, REJECT,no-resolve
+IP-CIDR, 101.50.8.64/32, REJECT,no-resolve
+IP-CIDR, 103.63.160.64/32, REJECT,no-resolve
+IP-CIDR, 103.63.160.69/32, REJECT,no-resolve
+IP-CIDR, 103.37.155.77/32, REJECT,no-resolve
+IP-CIDR, 103.37.155.60/32, REJECT,no-resolve
+IP-CIDR, 111.230.0.200/32, REJECT,no-resolve
+IP-CIDR, 139.9.47.231/32, REJECT,no-resolve
+IP-CIDR, 121.37.4.167/32, REJECT,no-resolve
+IP-CIDR, 119.29.126.219/32, REJECT,no-resolve
+IP-CIDR, 106.55.217.56/32, REJECT,no-resolve
+IP-CIDR, 103.37.152.224/32, REJECT,no-resolve
+IP-CIDR, 119.29.48.215/32, REJECT,no-resolve
+IP-CIDR, 42.193.128.160/32, REJECT,no-resolve
+IP-CIDR6, 2405:1480:3000:303b::303b/128, REJECT,no-resolve
+IP-CIDR6, 2405:1480:1000:3::1e/128, REJECT,no-resolve
+IP-CIDR6, 2405:1480:1000:4::15/128, REJECT,no-resolve
+IP-CIDR6, 2402:4e00:40:40::2:373/128, REJECT,no-resolve
 # ==== tieba ====
-HOST,afd.baidu.com,REJECT
-HOST,mobads.baidu.com,REJECT
+DOMAIN, afd.baidu.com, REJECT
+DOMAIN, mobads.baidu.com, REJECT
 # ==== keep ====
-HOST,hc-ssp.sm.cn,REJECT
-HOST,httpdns.calorietech.com,REJECT
+DOMAIN, hc-ssp.sm.cn, REJECT
+DOMAIN, httpdns.calorietech.com, REJECT
 # ==== weibo ====
-HOST,bootpreload.uve.weibo.com,REJECT
-HOST,wbapp.uve.weibo.com,REJECT
-HOST,sdkapp.uve.weibo.com,REJECT
-HOST,bootrealtime.uve.weibo.com,REJECT
-HOST-SUFFIX,biz.weibo.com,REJECT
+DOMAIN, bootpreload.uve.weibo.com, REJECT
+DOMAIN, wbapp.uve.weibo.com, REJECT
+DOMAIN, sdkapp.uve.weibo.com, REJECT
+DOMAIN, bootrealtime.uve.weibo.com, REJECT
+DOMAIN-SUFFIX, biz.weibo.com, REJECT
 
 [Rewrite]
 # ==== heiliao ====
@@ -407,5 +407,5 @@ request if ${url} ~= /^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memb
 request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend/ then reject_dict(200)
 
-[Mitm]
-hostname = *heiliao*, *hlwxx*, *hlwj*, *hlcx*, *97baoliao*, *.adsdk2.cc, *.adsdk3.cc, *.adsdk4.cc, api-dc-prod-001.cyou, api-dc-prod-002.cyou, api-dc2-prod-01.cyou, api-dc2-prod-02.cyou, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com, client.app.coc.10086.cn, res.app.coc.10086.cn, x.com, abs.twimg.com, 117.51.168.*, 113.46.225.*, common.diditaxi.com.cn, freight.xiaojukeji.com, daijia.kuaidadi.com, 162.14.157.*, ct.xiaojukeji.com, res.xiaojukeji.com, conf.diditaxi.com.cn, api.udache.com, 123.207.209.*, 112.53.55.225, 120.241.142.*, 120.241.143.*, 116.85.*, 139.199.240.84, mapi.xiaojukeji.com, manhattan.webapp.xiaojukeji.com, ddpay.xiaojukeji.com, api.hellobike.com, taxiapi.hellobike.com, marketingapi.hellobike.com, entertainment.hellobike.com, api-htp.beizi.biz, adservice.sigmob.cn, tm.sigmob.cn, mi.gdt.qq.com, v2mi.gdt.qq.com, resource.51downapp.cn, api.pinduoduo.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, k.ssp.qq.com, app.sports.qq.com, sports.ssp.qq.com, abtest-tx-beijing-01.saas.sensorsdata.cn, api.anythinktech.com, da.anythinktech.com, tk.anythinktech.com, adx.anythinktech.com, api.toponadss.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.bj.bcebos.com, mobads-pre-config.cdn.bcebos.com, open.e.kuaishou.com, open.e.kuaishou.cn, stage2.chelaile.net.cn, ad.xhey.top, 39.108.85.131, sdk.1rtb.net, adx-strategy-api-cn.statisticslinks.com, adx-micro.statisticslinks.com, da.statisticslinks.com, tk.statisticslinks.com, sdkquic.e.qq.com, als.baidu.com, jt-sdk-ios.oss-cn-beijing.aliyuncs.com, apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com, api.mxtxqe.com, api.sef5w7.com, sdapi.u4gdp3.com, sdapi.4zu76s.com, sdapi.re3k7n.com, api.xqe4cxu.com, api.syq8gvw.com, api.zjypp7x.com, apinew.n3yje.icu, apinew.8hpt2duq.com, apinew.fzmfbdmg.com, api.7gmsut2m.com, api.gq89em.com, *bili*, api-pt.chuangyuejoy.com, energy.xiaojukeji.com, gw3.ykccn.com, wx.17u.cn, web.meituan.com, npay.meituan.com, mapi.dianping.com, a1d5b283e-wx621112590b635086.sh.wxgateway.com, mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn, tieba.baidu.com, tiebac.baidu.com, *.t3go.cn, 124.71.144.189, 123.60.34.69, 121.36.220.180, 121.37.134.39, api-account.soulapp.cn, chat-live.soulapp.cn, api-a.soulapp.cn, api-pay.soulapp.cn, gateway-mobile-gray.soulapp.cn, api-chat.soulapp.cn, 120.55.55.115, 120.55.62.124, 121.196.203.183, 47.96.20.45, 47.98.54.106, 118.31.112.221, 8.210.3.170, 47.75.72.47, post.soulapp.cn, api-user.soulapp.cn, ssp.soulapp.cn, 47.110.187.87, haojia-api.smzdm.com, s-api.smzdm.com, homepage-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s3.zdmimg.com, post.m.smzdm.com, haojia.m.smzdm.com, kad.gotokeep.com, 42.187.199.248, api.gotokeep.com, *.hupu.com, api.weibo.cn, api.coolapk.com, ucmp.sf-express.com, ccsp-egmas.sf-express.com
+[MITM]
+hostname = %APPEND% *.adsdk2.cc, *.adsdk3.cc, *.adsdk4.cc, api-dc-prod-001.cyou, api-dc-prod-002.cyou, api-dc2-prod-01.cyou, api-dc2-prod-02.cyou, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com, client.app.coc.10086.cn, res.app.coc.10086.cn, x.com, abs.twimg.com, common.diditaxi.com.cn, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, res.xiaojukeji.com, conf.diditaxi.com.cn, api.udache.com, 112.53.55.225, 139.199.240.84, mapi.xiaojukeji.com, manhattan.webapp.xiaojukeji.com, ddpay.xiaojukeji.com, api.hellobike.com, taxiapi.hellobike.com, marketingapi.hellobike.com, entertainment.hellobike.com, api-htp.beizi.biz, adservice.sigmob.cn, tm.sigmob.cn, mi.gdt.qq.com, v2mi.gdt.qq.com, resource.51downapp.cn, api.pinduoduo.com, i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com, k.ssp.qq.com, app.sports.qq.com, sports.ssp.qq.com, abtest-tx-beijing-01.saas.sensorsdata.cn, api.anythinktech.com, da.anythinktech.com, tk.anythinktech.com, adx.anythinktech.com, api.toponadss.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.bj.bcebos.com, mobads-pre-config.cdn.bcebos.com, open.e.kuaishou.com, open.e.kuaishou.cn, stage2.chelaile.net.cn, ad.xhey.top, 39.108.85.131, sdk.1rtb.net, adx-strategy-api-cn.statisticslinks.com, adx-micro.statisticslinks.com, da.statisticslinks.com, tk.statisticslinks.com, sdkquic.e.qq.com, als.baidu.com, jt-sdk-ios.oss-cn-beijing.aliyuncs.com, apimobile.meituan.com, feedguess.meituan.com, mop.meituan.com, mt-personalcenter.meituan.com, assistify.meituan.com, httpdns.meituan.com, httpdnsmultiapi.meituan.com, api.mxtxqe.com, api.sef5w7.com, sdapi.u4gdp3.com, sdapi.4zu76s.com, sdapi.re3k7n.com, api.xqe4cxu.com, api.syq8gvw.com, api.zjypp7x.com, apinew.n3yje.icu, apinew.8hpt2duq.com, apinew.fzmfbdmg.com, api.7gmsut2m.com, api.gq89em.com, api-pt.chuangyuejoy.com, energy.xiaojukeji.com, gw3.ykccn.com, wx.17u.cn, web.meituan.com, npay.meituan.com, mapi.dianping.com, a1d5b283e-wx621112590b635086.sh.wxgateway.com, mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn, tieba.baidu.com, tiebac.baidu.com, *.t3go.cn, 124.71.144.189, 123.60.34.69, 121.36.220.180, 121.37.134.39, api-account.soulapp.cn, chat-live.soulapp.cn, api-a.soulapp.cn, api-pay.soulapp.cn, gateway-mobile-gray.soulapp.cn, api-chat.soulapp.cn, 120.55.55.115, 120.55.62.124, 121.196.203.183, 47.96.20.45, 47.98.54.106, 118.31.112.221, 8.210.3.170, 47.75.72.47, post.soulapp.cn, api-user.soulapp.cn, ssp.soulapp.cn, 47.110.187.87, haojia-api.smzdm.com, s-api.smzdm.com, homepage-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s3.zdmimg.com, post.m.smzdm.com, haojia.m.smzdm.com, kad.gotokeep.com, 42.187.199.248, api.gotokeep.com, *.hupu.com, api.weibo.cn, api.coolapk.com, ucmp.sf-express.com, ccsp-egmas.sf-express.com

@@ -2,7 +2,7 @@ name: QX 会员解锁合集
 category: bundle
 desc: '|-
 
-  - 由 ZenmoFeiShi/Qx 转换，共 8 条规则
+  - 由 ZenmoFeiShi/Qx 转换，共 8 条
 
   - 子规则: bpzj, cwkj, gyrfalcon, mgtv, migu, mtb, xterm256, xzimu'
 http:

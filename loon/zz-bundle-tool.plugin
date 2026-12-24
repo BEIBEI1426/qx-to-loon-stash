@@ -1,5 +1,6 @@
 #!name=QX 工具合集
 #!desc=2 条规则 · 由 ZenmoFeiShi/Qx 转换
+#!author=ZenmoFeiShi (converted)
 
 [Rewrite]
 # ==== youtube ====
@@ -20,5 +21,5 @@ response if ${url} ~= /^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\
 # ==== bilibili-rank ====
 cron "0 18 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TaskHotBiliVideo.js") with tag="bilibili-rank"
 
-[Mitm]
-hostname = *.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com
+[MITM]
+hostname = %APPEND% *.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com

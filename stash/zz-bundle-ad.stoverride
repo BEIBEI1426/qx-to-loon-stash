@@ -2,31 +2,23 @@ name: QX 去广告合集
 category: bundle
 desc: '|-
 
-  - 由 ZenmoFeiShi/Qx 转换，共 23 条规则
+  - 由 ZenmoFeiShi/Qx 转换，共 23 条
 
   - 子规则: bili, cmcc, coolapk, didi, guazi, heiliao, hellobike, hupu, keep, meituan, pinduoduo, sf, smzdm, soul, t3, tieba, tuhu, txsports, txvideo, weibo, wxmini, xclean, xhey'
 http:
   mitm:
-  - '*bili*'
   - api-pt.chuangyuejoy.com
   - client.app.coc.10086.cn
   - res.app.coc.10086.cn
   - api.coolapk.com
-  - 117.51.168.*
-  - 113.46.225.*
   - common.diditaxi.com.cn
   - freight.xiaojukeji.com
   - daijia.kuaidadi.com
-  - 162.14.157.*
   - ct.xiaojukeji.com
   - res.xiaojukeji.com
   - conf.diditaxi.com.cn
   - api.udache.com
-  - 123.207.209.*
   - 112.53.55.225
-  - 120.241.142.*
-  - 120.241.143.*
-  - 116.85.*
   - 139.199.240.84
   - mapi.xiaojukeji.com
   - manhattan.webapp.xiaojukeji.com
@@ -44,11 +36,6 @@ http:
   - apinew.fzmfbdmg.com
   - api.7gmsut2m.com
   - api.gq89em.com
-  - '*heiliao*'
-  - '*hlwxx*'
-  - '*hlwj*'
-  - '*hlcx*'
-  - '*97baoliao*'
   - '*.adsdk2.cc'
   - '*.adsdk3.cc'
   - '*.adsdk4.cc'
@@ -166,26 +153,18 @@ http:
   - als.baidu.com
   - jt-sdk-ios.oss-cn-beijing.aliyuncs.com
   force-http-engine:
-  - '*bili*'
   - api-pt.chuangyuejoy.com
   - client.app.coc.10086.cn
   - res.app.coc.10086.cn
   - api.coolapk.com
-  - 117.51.168.*
-  - 113.46.225.*
   - common.diditaxi.com.cn
   - freight.xiaojukeji.com
   - daijia.kuaidadi.com
-  - 162.14.157.*
   - ct.xiaojukeji.com
   - res.xiaojukeji.com
   - conf.diditaxi.com.cn
   - api.udache.com
-  - 123.207.209.*
   - 112.53.55.225
-  - 120.241.142.*
-  - 120.241.143.*
-  - 116.85.*
   - 139.199.240.84
   - mapi.xiaojukeji.com
   - manhattan.webapp.xiaojukeji.com
@@ -203,11 +182,6 @@ http:
   - apinew.fzmfbdmg.com
   - api.7gmsut2m.com
   - api.gq89em.com
-  - '*heiliao*'
-  - '*hlwxx*'
-  - '*hlwj*'
-  - '*hlcx*'
-  - '*97baoliao*'
   - '*.adsdk2.cc'
   - '*.adsdk3.cc'
   - '*.adsdk4.cc'

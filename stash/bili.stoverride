@@ -4,10 +4,8 @@ desc: |-
     - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
 http:
     mitm:
-        - '*bili*'
         - 'api-pt.chuangyuejoy.com'
     force-http-engine:
-        - '*bili*'
         - 'api-pt.chuangyuejoy.com'
     url-rewrite:
         - '^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/ - reject-dict'
@@ -56,3 +54,6 @@ script-providers:
     bili:
         url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js
         interval: 86400
+
+# --- 转换说明 ---
+# MITM 列表里的非域名条目已跳过: *bili*

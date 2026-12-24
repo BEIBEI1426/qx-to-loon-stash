@@ -2,13 +2,12 @@ name: QX 规则库 全量合集
 category: bundle
 desc: '|-
 
-  - 由 ZenmoFeiShi/Qx 转换，共 57 条规则
+  - 由 ZenmoFeiShi/Qx 转换，共 57 条
 
   - 子规则: alittle, bili, bilibili-rank, bpzj, calshot, cmcc-sign, cmcc, coolapk, cwkj, didi, guazi, guoquan, gyrfalcon, heiliao, hellobike, hongze, hupu, keep, laichong, laoniangjiu, lbx, meituan, mgtv, midea, migu, mixc, mlnb, mtb, nio, nodeseek, pdddk, pinduoduo, pingme, qqmusic, sf, smzdm, soul, suileyoo, t3, t3cx, teld, tieba, tuhu, txsports, txvideo, weibo, wetalk, wxmini, wxnwhchd, wytc, xclean, xhey, xterm256, xxcd, xzimu, ymxk, youtube'
 http:
   mitm:
   - crmapi.alittle-group.cn
-  - '*bili*'
   - api-pt.chuangyuejoy.com
   - buy.itunes.apple.com
   - calshotapi.sdtsdt.net
@@ -17,21 +16,14 @@ http:
   - res.app.coc.10086.cn
   - api.coolapk.com
   - play.wo1wan.com
-  - 117.51.168.*
-  - 113.46.225.*
   - common.diditaxi.com.cn
   - freight.xiaojukeji.com
   - daijia.kuaidadi.com
-  - 162.14.157.*
   - ct.xiaojukeji.com
   - res.xiaojukeji.com
   - conf.diditaxi.com.cn
   - api.udache.com
-  - 123.207.209.*
   - 112.53.55.225
-  - 120.241.142.*
-  - 120.241.143.*
-  - 116.85.*
   - 139.199.240.84
   - mapi.xiaojukeji.com
   - manhattan.webapp.xiaojukeji.com
@@ -51,11 +43,6 @@ http:
   - api.gq89em.com
   - apigw.zzgqsh.com
   - www.hillnohouse.com
-  - '*heiliao*'
-  - '*hlwxx*'
-  - '*hlwj*'
-  - '*hlcx*'
-  - '*97baoliao*'
   - '*.adsdk2.cc'
   - '*.adsdk3.cc'
   - '*.adsdk4.cc'
@@ -211,7 +198,6 @@ http:
   - youtubei.googleapis.com
   force-http-engine:
   - crmapi.alittle-group.cn
-  - '*bili*'
   - api-pt.chuangyuejoy.com
   - buy.itunes.apple.com
   - calshotapi.sdtsdt.net
@@ -220,21 +206,14 @@ http:
   - res.app.coc.10086.cn
   - api.coolapk.com
   - play.wo1wan.com
-  - 117.51.168.*
-  - 113.46.225.*
   - common.diditaxi.com.cn
   - freight.xiaojukeji.com
   - daijia.kuaidadi.com
-  - 162.14.157.*
   - ct.xiaojukeji.com
   - res.xiaojukeji.com
   - conf.diditaxi.com.cn
   - api.udache.com
-  - 123.207.209.*
   - 112.53.55.225
-  - 120.241.142.*
-  - 120.241.143.*
-  - 116.85.*
   - 139.199.240.84
   - mapi.xiaojukeji.com
   - manhattan.webapp.xiaojukeji.com
@@ -254,11 +233,6 @@ http:
   - api.gq89em.com
   - apigw.zzgqsh.com
   - www.hillnohouse.com
-  - '*heiliao*'
-  - '*hlwxx*'
-  - '*hlwj*'
-  - '*hlcx*'
-  - '*97baoliao*'
   - '*.adsdk2.cc'
   - '*.adsdk3.cc'
   - '*.adsdk4.cc'

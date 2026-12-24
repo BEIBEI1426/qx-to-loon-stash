@@ -2,7 +2,7 @@ name: QX 签到合集
 category: bundle
 desc: '|-
 
-  - 由 ZenmoFeiShi/Qx 转换，共 24 条规则
+  - 由 ZenmoFeiShi/Qx 转换，共 24 条
 
   - 子规则: alittle, calshot, cmcc-sign, guoquan, hongze, laichong, laoniangjiu, lbx, midea, mixc, mlnb, nio, nodeseek, pdddk, pingme, qqmusic, suileyoo, t3cx, teld, wetalk, wxnwhchd, wytc, xxcd, ymxk'
 http:

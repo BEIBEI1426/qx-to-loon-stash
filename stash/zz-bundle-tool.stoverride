@@ -2,7 +2,7 @@ name: QX 工具合集
 category: bundle
 desc: '|-
 
-  - 由 ZenmoFeiShi/Qx 转换，共 2 条规则
+  - 由 ZenmoFeiShi/Qx 转换，共 2 条
 
   - 子规则: bilibili-rank, youtube'
 http:

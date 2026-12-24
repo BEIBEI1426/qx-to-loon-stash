@@ -1,5 +1,6 @@
 #!name=QX 签到合集
 #!desc=24 条规则 · 由 ZenmoFeiShi/Qx 转换
+#!author=ZenmoFeiShi (converted)
 
 [Rewrite]
 # ==== mlnb ====
@@ -121,5 +122,5 @@ cron "1 0 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to
 # ==== suileyoo ====
 cron "1 0 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js") with tag="suileyoo"
 
-[Mitm]
-hostname = webapi.qmai.cn, sgi.teld.cn, sgi.teld.cc, crmapi.alittle-group.cn, wx.10086.cn, client.app.coc.10086.cn, api.wetalkapp.com, passenger.t3go.cn, api.pingmeapp.net, mcsp.midea.com, mcsp-api.midea.com, appapi.changan-mazda.com.cn, m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com, u6.y.qq.com, ahzhyy-xcx.ahcce.com, ahzhyy.ahcce.com, parking.whcsbc.com, qmwebapi.qmai.cn, apigw.zzgqsh.com, gateway.starcharge.com, gateway.sccncdn.com, saas.laichon.com, app.nio.com, gateway-front-external.nio.com, app.hongze.net, calshotapi.sdtsdt.net, app.mixcapp.com, www.nodeseek.com, mall.lbxcn.com, m.suileyoo.com
+[MITM]
+hostname = %APPEND% webapi.qmai.cn, sgi.teld.cn, sgi.teld.cc, crmapi.alittle-group.cn, wx.10086.cn, client.app.coc.10086.cn, api.wetalkapp.com, passenger.t3go.cn, api.pingmeapp.net, mcsp.midea.com, mcsp-api.midea.com, appapi.changan-mazda.com.cn, m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com, u6.y.qq.com, ahzhyy-xcx.ahcce.com, ahzhyy.ahcce.com, parking.whcsbc.com, qmwebapi.qmai.cn, apigw.zzgqsh.com, gateway.starcharge.com, gateway.sccncdn.com, saas.laichon.com, app.nio.com, gateway-front-external.nio.com, app.hongze.net, calshotapi.sdtsdt.net, app.mixcapp.com, www.nodeseek.com, mall.lbxcn.com, m.suileyoo.com

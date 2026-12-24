@@ -1,5 +1,6 @@
 #!name=QX 会员解锁合集
 #!desc=8 条规则 · 由 ZenmoFeiShi/Qx 转换
+#!author=ZenmoFeiShi (converted)
 
 [Rewrite]
 # ==== migu ====
@@ -24,5 +25,5 @@ response if ${url} ~= /^https:\/\/motibang\.com:8001\/api\/1\/user\/info/ then s
 # ==== bpzj ====
 response if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/BPZJ.js") with requires_body=true, tag="bpzj"
 
-[Mitm]
-hostname = *.miguvideo.com, *.migu.cn, mobile-stream.api.mgtv.com, apps.tltgame.com, 47.251.39.178, www.hillnohouse.com, play.wo1wan.com, buy.itunes.apple.com, motibang.com
+[MITM]
+hostname = %APPEND% *.miguvideo.com, *.migu.cn, mobile-stream.api.mgtv.com, apps.tltgame.com, 47.251.39.178, www.hillnohouse.com, play.wo1wan.com, buy.itunes.apple.com, motibang.com

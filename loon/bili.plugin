@@ -14,4 +14,7 @@ response if ${url} ~= /^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\?/ t
 response if ${url} ~= /^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules)/ then response.json.jq(".data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null")
 
 [Mitm]
-hostname = *bili*, api-pt.chuangyuejoy.com
+hostname = api-pt.chuangyuejoy.com
+
+# --- 转换说明 ---
+# MITM 列表里的非域名条目已跳过: *bili*

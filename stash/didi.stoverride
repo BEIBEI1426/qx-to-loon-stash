@@ -4,41 +4,27 @@ desc: |-
     - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
 http:
     mitm:
-        - '117.51.168.*'
-        - '113.46.225.*'
         - 'common.diditaxi.com.cn'
         - 'freight.xiaojukeji.com'
         - 'daijia.kuaidadi.com'
-        - '162.14.157.*'
         - 'ct.xiaojukeji.com'
         - 'res.xiaojukeji.com'
         - 'conf.diditaxi.com.cn'
         - 'api.udache.com'
-        - '123.207.209.*'
         - '112.53.55.225'
-        - '120.241.142.*'
-        - '120.241.143.*'
-        - '116.85.*'
         - '139.199.240.84'
         - 'mapi.xiaojukeji.com'
         - 'manhattan.webapp.xiaojukeji.com'
         - 'ddpay.xiaojukeji.com'
     force-http-engine:
-        - '117.51.168.*'
-        - '113.46.225.*'
         - 'common.diditaxi.com.cn'
         - 'freight.xiaojukeji.com'
         - 'daijia.kuaidadi.com'
-        - '162.14.157.*'
         - 'ct.xiaojukeji.com'
         - 'res.xiaojukeji.com'
         - 'conf.diditaxi.com.cn'
         - 'api.udache.com'
-        - '123.207.209.*'
         - '112.53.55.225'
-        - '120.241.142.*'
-        - '120.241.143.*'
-        - '116.85.*'
         - '139.199.240.84'
         - 'mapi.xiaojukeji.com'
         - 'manhattan.webapp.xiaojukeji.com'
@@ -86,3 +72,12 @@ rules:
     - IP-CIDR,116.85.1.17/32,REJECT,no-resolve
     - IP-CIDR,116.85.1.22/32,REJECT,no-resolve
     - IP-CIDR,116.85.3.25/32,REJECT,no-resolve
+
+# --- 转换说明 ---
+# MITM 列表里的非域名条目已跳过: 117.51.168.*
+# MITM 列表里的非域名条目已跳过: 113.46.225.*
+# MITM 列表里的非域名条目已跳过: 162.14.157.*
+# MITM 列表里的非域名条目已跳过: 123.207.209.*
+# MITM 列表里的非域名条目已跳过: 120.241.142.*
+# MITM 列表里的非域名条目已跳过: 120.241.143.*
+# MITM 列表里的非域名条目已跳过: 116.85.*

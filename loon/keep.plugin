@@ -2,8 +2,8 @@
 #!desc=去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
 
 [Rule]
-HOST,hc-ssp.sm.cn,REJECT
-HOST,httpdns.calorietech.com,REJECT
+DOMAIN, hc-ssp.sm.cn, REJECT
+DOMAIN, httpdns.calorietech.com, REJECT
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/api\.gotokeep\.com\/messenger\/v\d\/conversations\/unread/ then reject_dict(200)

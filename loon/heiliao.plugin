@@ -20,9 +20,14 @@ request if ${url} ~= /^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|g
 request if ${url} ~= /^https?:\/\/(?:www\.)?google-analytics\.com\// then reject(404)
 
 [Mitm]
-hostname = *heiliao*, *hlwxx*, *hlwj*, *hlcx*, *97baoliao*, *.adsdk2.cc, *.adsdk3.cc, *.adsdk4.cc, api-dc-prod-001.cyou, api-dc-prod-002.cyou, api-dc2-prod-01.cyou, api-dc2-prod-02.cyou, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com
+hostname = *.adsdk2.cc, *.adsdk3.cc, *.adsdk4.cc, api-dc-prod-001.cyou, api-dc-prod-002.cyou, api-dc2-prod-01.cyou, api-dc2-prod-02.cyou, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com
 
 # --- 转换说明 ---
 # request-header 改写(Accept-Encoding) 未自动转换
 # request-header 改写(Accept-Encoding) 未自动转换
 # request-header 改写(Accept-Encoding) 未自动转换
+# MITM 列表里的非域名条目已跳过: *heiliao*
+# MITM 列表里的非域名条目已跳过: *hlwxx*
+# MITM 列表里的非域名条目已跳过: *hlwj*
+# MITM 列表里的非域名条目已跳过: *hlcx*
+# MITM 列表里的非域名条目已跳过: *97baoliao*

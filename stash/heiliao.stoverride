@@ -4,11 +4,6 @@ desc: |-
     - 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换
 http:
     mitm:
-        - '*heiliao*'
-        - '*hlwxx*'
-        - '*hlwj*'
-        - '*hlcx*'
-        - '*97baoliao*'
         - '*.adsdk2.cc'
         - '*.adsdk3.cc'
         - '*.adsdk4.cc'
@@ -25,11 +20,6 @@ http:
         - '*.googletagmanager.com'
         - '*.google-analytics.com'
     force-http-engine:
-        - '*heiliao*'
-        - '*hlwxx*'
-        - '*hlwj*'
-        - '*hlcx*'
-        - '*97baoliao*'
         - '*.adsdk2.cc'
         - '*.adsdk3.cc'
         - '*.adsdk4.cc'
@@ -89,3 +79,10 @@ script-providers:
     heiliao:
         url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlwxx_remove_ads.js
         interval: 86400
+
+# --- 转换说明 ---
+# MITM 列表里的非域名条目已跳过: *heiliao*
+# MITM 列表里的非域名条目已跳过: *hlwxx*
+# MITM 列表里的非域名条目已跳过: *hlwj*
+# MITM 列表里的非域名条目已跳过: *hlcx*
+# MITM 列表里的非域名条目已跳过: *97baoliao*
