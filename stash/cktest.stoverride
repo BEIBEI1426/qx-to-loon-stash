@@ -1,0 +1,24 @@
+name: 'CK 链路测试'
+category: sign
+desc: |-
+    - 请求阶段抓 qm-user-token 存本地，cron 每分钟把存储长度发到 ?cklen=
+    - 用于确认抓取是否成功，验证完请删除
+http:
+    mitm:
+        - 'webapi.qmai.cn'
+    force-http-engine:
+        - 'webapi.qmai.cn'
+    script:
+        -   match: 'https?://webapi\.qmai\.cn/'
+            name: cktest
+            type: request
+            require-body: false
+cron:
+    script:
+        -   name: cktest
+            cron: '* * * * *'
+            timeout: 30
+script-providers:
+    cktest:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cktest.js
+        interval: 86400
