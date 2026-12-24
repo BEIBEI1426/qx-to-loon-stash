@@ -1,0 +1,17 @@
+name: '最小测试 探针'
+category: sign
+desc: |-
+    - 用最少字段 + 镜像源验证脚本能否执行，命中会弹通知
+    - 验证完请删除
+http:
+    mitm:
+        - 'webapi.qmai.cn'
+    script:
+        -   match: 'https?://webapi\.qmai\.cn/'
+            name: probe-test
+            type: request
+            require-body: true
+script-providers:
+    probe-test:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/probe.js
+        interval: 86400
