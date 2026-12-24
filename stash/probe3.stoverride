@@ -1,0 +1,19 @@
+name: '环境探测 probe3'
+category: sign
+desc: |-
+    - 把 Stash 脚本环境里可用的全局对象写进请求头 x-env
+    - 验证完请删除
+http:
+    mitm:
+        - 'webapi.qmai.cn'
+    force-http-engine:
+        - 'webapi.qmai.cn'
+    script:
+        -   match: 'https?://webapi\.qmai\.cn/'
+            name: probe3
+            type: request
+            require-body: false
+script-providers:
+    probe3:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/probe3.js
+        interval: 86400
