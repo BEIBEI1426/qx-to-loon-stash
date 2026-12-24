@@ -1,0 +1,19 @@
+name: '最小测试 探针 v2'
+category: sign
+desc: |-
+    - 命中会往请求头写入 x-probe-hit，用它在 Stash 里验证脚本是否真的执行
+    - 验证完请删除
+http:
+    mitm:
+        - 'webapi.qmai.cn'
+    force-http-engine:
+        - 'webapi.qmai.cn'
+    script:
+        -   match: 'https?://webapi\.qmai\.cn/'
+            name: probe2
+            type: request
+            require-body: true
+script-providers:
+    probe2:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/probe2.js
+        interval: 86400
