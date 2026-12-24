@@ -19,6 +19,34 @@ header{padding:18px 16px 12px}h1{margin:0 0 4px;font-size:20px}p.sub{margin:0;co
 .toast.on{display:block}
 </style>
 <header><h1>QX 规则库 · 逐条导入</h1><p class="sub">点 Loon 直接拉起 App 导入；点 Stash 复制覆写地址，粘到「覆写 → 添加 → URL」。每条都是独立条目，可单独开关或删除。</p></header>
+
+<div id="fixblock" style="margin:0 16px 14px;background:#fff;border:1px solid #e2e9f2;border-radius:16px;padding:14px">
+  <b style="font-size:15px">修复版签到（推荐）</b>
+  <p style="margin:6px 0 10px;color:#6b7f95;font-size:13px">脚本已修复 httpClient 调用签名。之前装过旧版请先删掉再重装，否则会一直"签到没反应"。</p>
+  <div id="fixlist"></div>
+</div>
+<script>
+(function(){
+  var RAW="https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main";
+  var items=[
+    ['茉莉奶白','每天 8:25 / 12:25 / 20:25 自动签','stash/mlnb.stoverride'],
+    ['茉莉奶白(打开即签到)','进小程序就签，不依赖定时','stash/mlnb-inline2.stoverride'],
+    ['中国移动','每天 8:05 自动签','stash/cmcc-sign.stoverride'],
+    ['中国移动(打开即签到)','进签到页就签，不依赖定时','stash/cmcc-inline.stoverride']
+  ];
+  var box=document.getElementById('fixlist');
+  box.innerHTML=items.map(function(x){
+    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eef2f7">'+
+      '<div style="flex:1;min-width:0"><b style="font-size:14px;display:block">'+x[0]+'</b>'+
+      '<small style="color:#6b7f95;font-size:12px">'+x[1]+'</small></div>'+
+      '<button class="cp" data-url="'+RAW+'/'+x[2]+'" style="border:0;background:#eaf3ff;color:#0a67d0;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600">复制地址</button></div>';
+  }).join('');
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button.cp'); if(!b) return;
+    navigator.clipboard.writeText(b.dataset.url).then(function(){ b.textContent='已复制'; setTimeout(function(){ b.textContent='复制地址'; },1500); });
+  });
+})();
+</script>
 <div class="chips" id="chips"></div>
 <div id="list"></div>
 <div class="toast" id="toast"></div>
