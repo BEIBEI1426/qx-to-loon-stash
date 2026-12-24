@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QX 规则库 · 逐条导入</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#16283d;--mut:#6b7f95;--line:#e2e9f2;--blue:#0a67d0;--pale:#eaf3ff}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:18px 16px 12px}h1{margin:0 0 4px;font-size:20px}p.sub{margin:0;color:var(--mut);font-size:13px}
+.chips{display:flex;gap:8px;overflow:auto;padding:10px 16px 14px;position:sticky;top:0;background:var(--bg);z-index:2}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:7px 14px;font-size:14px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#list{padding:0 16px 40px;display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;display:flex;align-items:center;gap:12px}
+.name{flex:1;min-width:0}.name b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.name small{color:var(--mut);font-size:12px}
+.acts{display:flex;gap:7px;flex:none}
+.acts a,.acts button{border:0;border-radius:11px;padding:8px 13px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
+.loon{background:var(--pale);color:var(--blue)}
+.stash{background:#f0f2f5;color:#42566b}
+.toast{position:fixed;left:0;right:0;bottom:26px;margin:auto;width:max-content;max-width:88%;background:#132d46f2;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;display:none}
+.toast.on{display:block}
+</style>
+<header><h1>QX 规则库 · 逐条导入</h1><p class="sub">点 Loon 直接拉起 App 导入；点 Stash 复制覆写地址，粘到「覆写 → 添加 → URL」。每条都是独立条目，可单独开关或删除。</p></header>
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<div class="toast" id="toast"></div>
+<script>
+const RAW="https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main";
+const DATA=[{"s":"mlnb","n":"茉莉奶白","c":"sign"},{"s":"teld","n":"特来电签到","c":"sign"},{"s":"heiliao","n":"黑料不打烊净化","c":"ad"},{"s":"alittle","n":"一点点奶茶签到","c":"sign"},{"s":"cmcc-sign","n":"中国移动签到","c":"sign"},{"s":"wetalk","n":"WeTalk 签到与视频奖励","c":"sign"},{"s":"t3cx","n":"T3打车 签到与福气任务","c":"sign"},{"s":"pingme","n":"PingMe 签到+视频奖励","c":"sign"},{"s":"midea","n":"美的服务签到","c":"sign"},{"s":"ymxk","n":"悦马星空 签到","c":"sign"},{"s":"pdddk","n":"拼多多打卡（自动获取 CK）","c":"sign"},{"s":"qqmusic","n":"QQ音乐 签到与金币领奖","c":"sign"},{"s":"cmcc","n":"中国移动 App 净化","c":"ad"},{"s":"xclean","n":"XClean X 网页净化与自动翻译","c":"ad"},{"s":"wxnwhchd","n":"皖小能/芜湖充换电 签到","c":"sign"},{"s":"wytc","n":"芜优停车 签到与积分任务","c":"sign"},{"s":"laoniangjiu","n":"老娘舅中式快餐 签到与积分商城","c":"sign"},{"s":"guoquan","n":"锅圈食汇 签到与积分任务","c":"sign"},{"s":"didi","n":"滴滴出行净化","c":"ad"},{"s":"youtube","n":"YouTube 自动增强","c":"tool"},{"s":"xxcd","n":"星星充电 签到与任务","c":"sign"},{"s":"laichong","n":"莱充 签到与视频任务","c":"sign"},{"s":"nio","n":"蔚来 签到与惊喜商城","c":"sign"},{"s":"hellobike","n":"哈啰净化","c":"ad"},{"s":"pinduoduo","n":"拼多多净化","c":"ad"},{"s":"txvideo","n":"腾讯视频净化","c":"ad"},{"s":"txsports","n":"腾讯体育净化","c":"ad"},{"s":"xhey","n":"今日水印相机广告净化","c":"ad"},{"s":"meituan","n":"美团 App 净化","c":"ad"},{"s":"guazi","n":"瓜子影视净化","c":"ad"},{"s":"hongze","n":"洪泽论坛 签到（多账号）","c":"sign"},{"s":"calshot","n":"CalShot 每日打卡","c":"sign"},{"s":"mixc","n":"一点万象 签到","c":"sign"},{"s":"migu","n":"咪咕视频解锁会员","c":"vip"},{"s":"mgtv","n":"芒果 TV 解锁会员","c":"vip"},{"s":"bili","n":"B站 gRPC 数据包净化","c":"ad"},{"s":"wxmini","n":"小程序净化合集","c":"ad"},{"s":"xzimu","n":"X字幕 无限翻译次数","c":"vip"},{"s":"gyrfalcon","n":"GyrfalconVPN 解锁 VIP 节点","c":"vip"},{"s":"tuhu","n":"途虎养车净化","c":"ad"},{"s":"tieba","n":"百度贴吧净化","c":"ad"},{"s":"t3","n":"T3 出行净化","c":"ad"},{"s":"soul","n":"Soul 净化","c":"ad"},{"s":"smzdm","n":"什么值得买净化","c":"ad"},{"s":"keep","n":"Keep 净化","c":"ad"},{"s":"hupu","n":"虎扑净化","c":"ad"},{"s":"cwkj","n":"畅玩空间 会员解锁","c":"vip"},{"s":"nodeseek","n":"NS论坛 签到","c":"sign"},{"s":"weibo","n":"微博净化","c":"ad"},{"s":"coolapk","n":"酷安全面净化","c":"ad"},{"s":"xterm256","n":"xTerm256 解锁会员","c":"vip"},{"s":"mtb","n":"磨题帮 解锁会员","c":"vip"},{"s":"lbx","n":"老百姓大药房 签到","c":"sign"},{"s":"suileyoo","n":"随乐游 签到","c":"sign"},{"s":"bpzj","n":"表盘专辑 解锁会员","c":"vip"},{"s":"bilibili-rank","n":"B站星榜热播通知","c":"tool"},{"s":"sf","n":"顺丰净化","c":"ad"}];
+const CATS={all:'全部',ad:'去广告',sign:'签到',vip:'会员',tool:'工具'};
+let cat='all';
+const chips=document.getElementById('chips'), list=document.getElementById('list'), toast=document.getElementById('toast');
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),1800)}
+function render(){
+  const rows=DATA.filter(d=>cat==='all'||d.c===cat);
+  list.innerHTML=rows.map(d=>{
+    const plugin=RAW+'/loon/'+d.s+'.plugin';
+    const ov=RAW+'/stash/'+d.s+'.stoverride';
+    return '<div class="card"><div class="name"><b>'+d.n+'</b><small>'+d.s+' · '+CATS[d.c]+'</small></div>'+
+      '<div class="acts"><a class="loon" href="loon://import?plugin='+encodeURIComponent(plugin)+'">Loon</a>'+
+      '<button class="stash" data-url="'+ov+'">Stash</button></div></div>';
+  }).join('');
+}
+chips.innerHTML=Object.entries(CATS).map(([k,v])=>'<button data-c="'+k+'"'+(k==='all'?' class="on"':'')+'>'+v+'</button>').join('');
+chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));render()};
+list.onclick=async e=>{const b=e.target.closest('button.stash');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.url);say('已复制覆写地址')}catch{say('复制失败，长按选择：'+b.dataset.url)}};
+render();
+</script></html>
