@@ -1,8 +1,19 @@
 name: '小度 去广告'
 category: ad
 desc: |-
-    - 第一步：拦截小度的广告与打点域名（hmma / sofire / crab / nsclick / iggrowth）
-    - 开屏广告主体走网关命令，需要用脚本改写，下一步再加
+    - 拦截小度广告/打点域名
+    - 改写网关请求里的开屏广告命令，让 App 拿不到广告数据
+    - 如果 App 出现异常，删掉本覆写即可恢复
+http:
+    mitm:
+        - 'xiaodu.baidu.com'
+    force-http-engine:
+        - 'xiaodu.baidu.com'
+    body-rewrite:
+        - '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1 request-replace-regex splashAd splashAdOff'
+        - '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1 request-replace-regex SpeedSplashShow SpeedSplashOff'
+        - '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1 request-replace-regex flashscreen/show flashscreen/off'
+        - '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1 request-replace-regex internal/getAdvertisement internal/getAdvertisementOff'
 rules:
     - DOMAIN-SUFFIX,hmma.baidu.com,REJECT
     - DOMAIN-SUFFIX,sofire.baidu.com,REJECT
