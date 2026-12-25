@@ -1,7 +1,7 @@
 name: '抓包 小度'
 category: tool
 desc: |-
-    - 抓取小度启动与广告请求（请求体 + 开屏接口响应）
+    - 抓取小度启动与广告请求（网关响应 + 其他域名请求体）
     - 抓完删掉
 http:
     mitm:
@@ -14,8 +14,6 @@ http:
         - 'duerstatic.cdn.bcebos.com'
         - 'entry-su1.ubixioe.com'
         - 'cpc-service-square.iggrowth.cn'
-        - 'duer.baidu.com'
-        - 'dueros.baidu.com'
     force-http-engine:
         - 'xiaodu.baidu.com'
         - 'sofire.baidu.com'
@@ -24,13 +22,6 @@ http:
         - 'crab.baidu.com'
         - 'hmma.baidu.com'
     script:
-        -   name: cap2
-            match: '^https?://(?:xiaodu|sofire|appnavi|nsclick|crab|hmma|duer|dueros)\.baidu\.com/|^https?://(?:duerstatic\.cdn\.bcebos\.com|entry-su1\.ubixioe\.com|cpc-service-square\.iggrowth\.cn)/'
-            type: request
-            engine: auto
-            require-body: true
-            max-size: 1048576
-            timeout: 20
         -   name: xdump
             match: '^https?://xiaodu\.baidu\.com/appserver/gateway/app/v1'
             type: response
@@ -38,10 +29,17 @@ http:
             require-body: true
             max-size: 2097152
             timeout: 20
+        -   name: cap2
+            match: '^https?://xiaodu\.baidu\.com/saiya/|^https?://(?:sofire|appnavi|nsclick|crab|hmma|duer)\.baidu\.com/|^https?://(?:duerstatic\.cdn\.bcebos\.com|entry-su1\.ubixioe\.com|cpc-service-square\.iggrowth\.cn)/'
+            type: request
+            engine: auto
+            require-body: true
+            max-size: 1048576
+            timeout: 20
 script-providers:
     cap2:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v7
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v8
         interval: 86400
     xdump:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xdump.js?v4
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xdump.js?v5
         interval: 86400
