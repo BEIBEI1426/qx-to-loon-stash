@@ -1,0 +1,12 @@
+name: '抓包 壹品仓'
+category: tool
+desc: |-
+    - 临时用：解密壹品仓的域名，抓取签到接口和登录凭据
+    - 抓完就可以删掉
+http:
+    mitm:
+        - '*.shanghaicang.com.cn'
+        - 'shanghaicang.com.cn'
+    force-http-engine:
+        - 'ypc-services.shanghaicang.com.cn'
+        - 'ypch5.shanghaicang.com.cn'
