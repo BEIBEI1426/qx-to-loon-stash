@@ -1,0 +1,13 @@
+name: '小度 去广告'
+category: ad
+desc: |-
+    - 第一步：拦截小度的广告与打点域名（hmma / sofire / crab / nsclick / iggrowth）
+    - 开屏广告主体走网关命令，需要用脚本改写，下一步再加
+rules:
+    - DOMAIN-SUFFIX,hmma.baidu.com,REJECT
+    - DOMAIN-SUFFIX,sofire.baidu.com,REJECT
+    - DOMAIN-SUFFIX,crab.baidu.com,REJECT
+    - DOMAIN-SUFFIX,nsclick.baidu.com,REJECT
+    - DOMAIN-SUFFIX,cpc-service-square.iggrowth.cn,REJECT
+    - DOMAIN-SUFFIX,entry-su1.ubixioe.com,REJECT
+    - DOMAIN-SUFFIX,appnavi.baidu.com,REJECT
