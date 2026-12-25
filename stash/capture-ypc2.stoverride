@@ -1,0 +1,25 @@
+name: '抓包 壹品仓 v2'
+category: tool
+desc: |-
+    - 把签到请求体编码进请求头，用于读取签名参数
+    - 抓完删掉
+http:
+    mitm:
+        - '*.shanghaicang.com.cn'
+        - 'shanghaicang.com.cn'
+    force-http-engine:
+        - 'ypc-services.shanghaicang.com.cn'
+        - 'ypch5.shanghaicang.com.cn'
+        - 'api.shanghaicang.com.cn'
+    script:
+        -   name: cap2
+            match: '^https?://ypc-services\.shanghaicang\.com\.cn/activity-service/sign-in/'
+            type: request
+            engine: auto
+            require-body: true
+            max-size: 1048576
+            timeout: 20
+script-providers:
+    cap2:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v2
+        interval: 86400
