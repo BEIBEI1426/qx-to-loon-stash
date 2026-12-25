@@ -40,8 +40,8 @@ http:
             timeout: 20
 script-providers:
     cap2:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v6
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v7
         interval: 86400
     xdump:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xdump.js?v3
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xdump.js?v4
         interval: 86400
