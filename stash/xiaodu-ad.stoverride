@@ -1,14 +1,21 @@
 name: '小度 去广告'
 category: ad
 desc: |-
-    - 拦截小度的广告联盟与埋点上报域名（hmma / sofire / crab / nsclick / iggrowth / appnavi）
-    - 不去解密 xiaodu.baidu.com，不动 App 核心接口，风险低
-    - 开屏广告走自研网关，这里拦不到，只能减少后台上报
+    - 拦截小度的广告联盟、广告 SDK 与埋点域名
+    - 不去解密 xiaodu.baidu.com，不影响 App 核心功能
+    - 目标：让开屏广告加载不出来，从而没有摇一摇跳转
 rules:
     - DOMAIN-SUFFIX,hmma.baidu.com,REJECT
     - DOMAIN-SUFFIX,sofire.baidu.com,REJECT
+    - DOMAIN-SUFFIX,sofire-h3.baidu.com,REJECT
     - DOMAIN-SUFFIX,crab.baidu.com,REJECT
     - DOMAIN-SUFFIX,nsclick.baidu.com,REJECT
     - DOMAIN-SUFFIX,appnavi.baidu.com,REJECT
     - DOMAIN-SUFFIX,entry-su1.ubixioe.com,REJECT
     - DOMAIN-SUFFIX,cpc-service-square.iggrowth.cn,REJECT
+    - DOMAIN-SUFFIX,cdn.1rtb.com,REJECT
+    - DOMAIN-SUFFIX,sdk.1rtb.net,REJECT
+    - DOMAIN-SUFFIX,trace-api.aiclk.com,REJECT
+    - DOMAIN-SUFFIX,tk.statisticslinks.com,REJECT
+    - DOMAIN-SUFFIX,open.e.kuaishou.com,REJECT
+    - DOMAIN-SUFFIX,hm.baidu.com,REJECT
