@@ -1,0 +1,37 @@
+name: '抓包 小度'
+category: tool
+desc: |-
+    - 抓取小度 App 的启动与广告请求，用于做去广告
+    - 抓完删掉
+http:
+    mitm:
+        - 'xiaodu.baidu.com'
+        - 'sofire.baidu.com'
+        - 'appnavi.baidu.com'
+        - 'nsclick.baidu.com'
+        - 'crab.baidu.com'
+        - 'hmma.baidu.com'
+        - 'duerstatic.cdn.bcebos.com'
+        - 'entry-su1.ubixioe.com'
+        - 'cpc-service-square.iggrowth.cn'
+        - 'duer.baidu.com'
+        - 'dueros.baidu.com'
+    force-http-engine:
+        - 'xiaodu.baidu.com'
+        - 'sofire.baidu.com'
+        - 'appnavi.baidu.com'
+        - 'nsclick.baidu.com'
+        - 'crab.baidu.com'
+        - 'hmma.baidu.com'
+    script:
+        -   name: cap2
+            match: '^https?://(?:xiaodu|sofire|appnavi|nsclick|crab|hmma|duer|dueros)\.baidu\.com/|^https?://(?:duerstatic\.cdn\.bcebos\.com|entry-su1\.ubixioe\.com|cpc-service-square\.iggrowth\.cn)/'
+            type: request
+            engine: auto
+            require-body: true
+            max-size: 1048576
+            timeout: 20
+script-providers:
+    cap2:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v4
+        interval: 86400
