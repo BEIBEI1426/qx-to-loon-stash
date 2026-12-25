@@ -1,0 +1,22 @@
+name: '抓包 小度 网关'
+category: tool
+desc: |-
+    - 只读：把开屏广告接口的响应原文带出来（不含任何修改）
+    - 分析完删掉
+http:
+    mitm:
+        - 'xiaodu.baidu.com'
+    force-http-engine:
+        - 'xiaodu.baidu.com'
+    script:
+        -   name: xdump
+            match: '^https?://xiaodu\.baidu\.com/appserver/gateway/app/v1'
+            type: response
+            engine: auto
+            require-body: true
+            max-size: 2097152
+            timeout: 20
+script-providers:
+    xdump:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xdump.js?v1
+        interval: 86400
