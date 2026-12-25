@@ -1,0 +1,24 @@
+name: '抓包 壹品仓 v3'
+category: tool
+desc: |-
+    - 抓取壹品仓 activity-service 下所有请求体（签到 + 抽奖）
+    - 抓完删掉
+http:
+    mitm:
+        - '*.shanghaicang.com.cn'
+        - 'shanghaicang.com.cn'
+    force-http-engine:
+        - 'ypc-services.shanghaicang.com.cn'
+        - 'ypch5.shanghaicang.com.cn'
+    script:
+        -   name: cap2
+            match: '^https?://ypc-services\.shanghaicang\.com\.cn/(?:activity-service|api)/'
+            type: request
+            engine: auto
+            require-body: true
+            max-size: 1048576
+            timeout: 20
+script-providers:
+    cap2:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v3
+        interval: 86400
