@@ -186,10 +186,12 @@ function ypcSend(token, path, bizDataObj) {
 function ypcCapture() {
   var st = ypcLoad();
   var h = ($request && $request.headers) || {};
+  var oldToken = st.token || '';
+  var newToken = '';
   for (var k in h) {
     if (String(k).toLowerCase() === 'token') {
       var tok = String(h[k]);
-      if (tok) st.token = tok;
+      if (tok) { st.token = tok; newToken = tok; }
     }
   }
   try {
@@ -201,6 +203,11 @@ function ypcCapture() {
     }
   } catch (e) {}
   ypcSave(st);
+  // 登录态变化时提醒一次，避免静默失败
+  if (newToken && newToken !== oldToken) {
+    var tip = '登录态已获取' + (st.deviceNo ? '（含设备号）' : '，设备号待抓取');
+    ypcNotify('壹品仓', tip + '\n之后每天 8:05 自动签到 + 抽奖');
+  }
   return st;
 }
 

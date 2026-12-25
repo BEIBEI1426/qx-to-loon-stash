@@ -1,7 +1,7 @@
 name: '壹品仓每日签到'
 category: sign
 desc: |-
-    - 每天 08:05 自动签到 + 领浏览任务机会 + 抽奖
+    - 每天 08:05 自动签到 + 领浏览任务机会 + 抽奖；抓到登录态会提醒
     - 首次需打开 App 进签到页一次，脚本自动抓取 token 与设备号
 http:
     mitm:
@@ -25,5 +25,5 @@ cron:
             timeout: 60
 script-providers:
     ypc:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v3
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v4
         interval: 86400
