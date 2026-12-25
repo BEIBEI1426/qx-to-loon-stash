@@ -221,20 +221,36 @@ function ypcTask() {
         ypcNotify('登录态失效', (data.message || data.msg || '') + '\n打开 App 进签到页一次即可刷新');
         return;
       } else lines.push('签到：code=' + code + ' ' + (data.message || data.msg || ''));
-      return ypcSend(st.token, '/activity-service/lottery/start', { id: st.lotteryId || YPC.LOTTERY_ID })
-        .then(function (lot) {
-          var lc = lot.code;
-          if (lc === 200) {
-            var d = lot.data || {};
-            var num = d.luckyNumber || d.number || d.code || d.prizeName || d.name || '';
-            lines.push('抽奖：成功' + (num ? ' · ' + num : ''));
-          } else {
-            lines.push('抽奖：' + (lot.message || lot.msg || ('code=' + lc)));
-          }
-        }, function () { lines.push('抽奖：请求失败'); })
+      // 先领「浏览任务」的额外机会（source=3），再依次抽奖
+      return ypcSend(st.token, '/activity-service/lottery/addChances', { source: 3 })
+        .then(function (add) {
+          if (add && add.code === 200) lines.push('额外机会：已领取（浏览任务）');
+          else lines.push('额外机会：' + ((add && (add.message || add.msg)) || '未领取'));
+        }, function () {})
+        .then(function () { return ypcDrawLoop(st.token, st, lines, 0); })
         .then(function () { ypcNotify(lines[0], lines.slice(1).join('\n')); });
     }, function (err) {
       ypcNotify('签到异常', String((err && (err.error || err.message)) || err).slice(0, 120));
+    });
+}
+
+/* 依次抽奖，最多 3 次，遇到没有机会就停 */
+function ypcDrawLoop(token, st, lines, tried) {
+  if (tried >= 3) return Promise.resolve();
+  return ypcSend(token, '/activity-service/lottery/start', { id: st.lotteryId || YPC.LOTTERY_ID })
+    .then(function (lot) {
+      var lc = lot && lot.code;
+      if (lc === 200) {
+        var d = (lot.data || {});
+        var num = d.luckyNumber || d.number || d.prizeName || d.name || d.code || '';
+        lines.push('抽奖 ' + (tried + 1) + '：成功' + (num ? ' · ' + num : ''));
+        return ypcDrawLoop(token, st, lines, tried + 1);
+      }
+      lines.push('抽奖：' + ((lot && (lot.message || lot.msg)) || ('code=' + lc)));
+      return Promise.resolve();
+    }, function () {
+      lines.push('抽奖：请求失败');
+      return Promise.resolve();
     });
 }
 
