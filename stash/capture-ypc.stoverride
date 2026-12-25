@@ -1,8 +1,8 @@
 name: '抓包 壹品仓'
 category: tool
 desc: |-
-    - 临时用：解密壹品仓的域名，抓取签到接口和登录凭据
-    - 抓完就可以删掉
+    - 临时用：解密壹品仓域名并强制记录请求体，用于抓签到接口
+    - 抓完就删掉
 http:
     mitm:
         - '*.shanghaicang.com.cn'
@@ -10,3 +10,23 @@ http:
     force-http-engine:
         - 'ypc-services.shanghaicang.com.cn'
         - 'ypch5.shanghaicang.com.cn'
+        - 'api.shanghaicang.com.cn'
+    script:
+        -   name: capture
+            match: '^https?://(?:ypc-services|api)\.shanghaicang\.com\.cn/'
+            type: request
+            engine: auto
+            require-body: true
+            max-size: 1048576
+            timeout: 20
+        -   name: capture
+            match: '^https?://ypc-services\.shanghaicang\.com\.cn/activity-service/sign-in/'
+            type: response
+            engine: auto
+            require-body: true
+            max-size: 1048576
+            timeout: 20
+script-providers:
+    capture:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/capture.js?v1
+        interval: 86400
