@@ -42,7 +42,9 @@ var YPC = {
   KEY: 'base64:qC93ZPHeTNxh2SwB/DeOSb0zUwhHWHWHiU61ZDAPvdnOjkOYE=',
   VERSION: '5.13.0',
   STORE: 'ypc_store',
-  API: 'https://ypc-services.shanghaicang.com.cn/activity-service/sign-in/confirm'
+  BASE: 'https://ypc-services.shanghaicang.com.cn',
+  API: 'https://ypc-services.shanghaicang.com.cn/activity-service/sign-in/confirm',
+  LOTTERY_ID: '6551606'
 };
 
 function ypcMd5(str) {
@@ -140,7 +142,7 @@ function ypcRandom(n) {
   return s;
 }
 
-function ypcBuildBody(token, deviceNo) {
+function ypcBuildBody(token, bizDataObj) {
   var params = {
     version: YPC.VERSION,
     token: token,
@@ -148,13 +150,36 @@ function ypcBuildBody(token, deviceNo) {
     timestamp: String(Math.floor(Date.now() / 1000)),
     touchid: 'h5',
     nonstr: ypcRandom(16),
-    bizData: JSON.stringify({ signInAt: '', type: 0, deviceNo: deviceNo })
+    bizData: JSON.stringify(bizDataObj || {})
   };
   var parts = [];
   for (var k in params) parts.push(k + '=' + params[k]);
   var sign = ypcMd5(parts.sort().join('&') + YPC.KEY);
   params.sign = sign;
   return params;
+}
+
+function ypcSend(token, path, bizDataObj) {
+  var body = ypcBuildBody(token, bizDataObj);
+  return $task.fetch({
+    url: YPC.BASE + path,
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'accept': '*/*',
+      'timestamp': body.timestamp,
+      'touchid': 'h5',
+      'device': 'h5',
+      'token': token,
+      'origin': 'ypc-hybrid://ypch5.shanghaicang.com.cn',
+      'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 YPCAPPUserAgent YPCAPPUserAgent'
+    },
+    body: JSON.stringify(body)
+  }).then(function (r) {
+    var d = {};
+    try { d = JSON.parse(r.body || '{}'); } catch (e) {}
+    return d;
+  });
 }
 
 /* 抓取 token / deviceNo */
@@ -172,6 +197,7 @@ function ypcCapture() {
     if (b && b.bizData) {
       var bd = JSON.parse(b.bizData);
       if (bd && bd.deviceNo) st.deviceNo = bd.deviceNo;
+      if (bd && bd.id && /lottery/.test(String($request.url || ''))) st.lotteryId = String(bd.id);
     }
   } catch (e) {}
   ypcSave(st);
@@ -185,38 +211,31 @@ function ypcTask() {
     ypcNotify('尚未获取登录态', '打开壹品仓 App 进签到页一次，脚本会自动抓取');
     return Promise.resolve();
   }
-  var body = ypcBuildBody(st.token, st.deviceNo);
-  var payload = JSON.stringify(body);
-  return $task.fetch({
-    url: YPC.API,
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'accept': '*/*',
-      'timestamp': body.timestamp,
-      'touchid': 'h5',
-      'device': 'h5',
-      'token': st.token,
-      'origin': 'ypc-hybrid://ypch5.shanghaicang.com.cn',
-      'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 YPCAPPUserAgent YPCAPPUserAgent'
-    },
-    body: payload
-  }).then(function (r) {
-    var data = {};
-    try { data = JSON.parse(r.body || '{}'); } catch (e) {}
-    var code = data.code;
-    if (code === 200) {
-      ypcNotify('签到成功', (data.message || data.msg || '已完成') + ' · 积分 ' + (data.data && data.data.point != null ? data.data.point : '-'));
-    } else if (code === 300000002) {
-      ypcNotify('今日已签到', data.message || data.msg || '');
-    } else if (code === 10001) {
-      ypcNotify('签名或登录态失效', (data.message || data.msg || '') + '\n打开 App 进签到页一次以刷新');
-    } else {
-      ypcNotify('签到未完成', 'code=' + code + ' ' + (data.message || data.msg || ''));
-    }
-  }, function (err) {
-    ypcNotify('签到异常', String((err && (err.error || err.message)) || err).slice(0, 120));
-  });
+  var lines = [];
+  return ypcSend(st.token, '/activity-service/sign-in/confirm', { signInAt: '', type: 0, deviceNo: st.deviceNo })
+    .then(function (data) {
+      var code = data.code;
+      if (code === 200) lines.push('签到：成功');
+      else if (code === 300000002) lines.push('签到：今日已签到');
+      else if (code === 10001) {
+        ypcNotify('登录态失效', (data.message || data.msg || '') + '\n打开 App 进签到页一次即可刷新');
+        return;
+      } else lines.push('签到：code=' + code + ' ' + (data.message || data.msg || ''));
+      return ypcSend(st.token, '/activity-service/lottery/start', { id: st.lotteryId || YPC.LOTTERY_ID })
+        .then(function (lot) {
+          var lc = lot.code;
+          if (lc === 200) {
+            var d = lot.data || {};
+            var num = d.luckyNumber || d.number || d.code || d.prizeName || d.name || '';
+            lines.push('抽奖：成功' + (num ? ' · ' + num : ''));
+          } else {
+            lines.push('抽奖：' + (lot.message || lot.msg || ('code=' + lc)));
+          }
+        }, function () { lines.push('抽奖：请求失败'); })
+        .then(function () { ypcNotify(lines[0], lines.slice(1).join('\n')); });
+    }, function (err) {
+      ypcNotify('签到异常', String((err && (err.error || err.message)) || err).slice(0, 120));
+    });
 }
 
 if (typeof $request !== 'undefined' && $request) {
