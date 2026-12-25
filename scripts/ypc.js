@@ -44,7 +44,7 @@ var YPC = {
   STORE: 'ypc_store',
   BASE: 'https://ypc-services.shanghaicang.com.cn',
   API: 'https://ypc-services.shanghaicang.com.cn/activity-service/sign-in/confirm',
-  LOTTERY_ID: '6551606'
+  LOTTERY_ID: '6551673'
 };
 
 function ypcMd5(str) {
