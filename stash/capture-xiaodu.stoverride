@@ -1,7 +1,7 @@
 name: '抓包 小度'
 category: tool
 desc: |-
-    - 抓取小度 App 的启动与广告请求，用于做去广告
+    - 抓取小度启动与广告请求（请求体 + 开屏接口响应）
     - 抓完删掉
 http:
     mitm:
@@ -31,7 +31,17 @@ http:
             require-body: true
             max-size: 1048576
             timeout: 20
+        -   name: xdump
+            match: '^https?://xiaodu\.baidu\.com/appserver/gateway/app/v1'
+            type: response
+            engine: auto
+            require-body: true
+            max-size: 2097152
+            timeout: 20
 script-providers:
     cap2:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v4
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v5
+        interval: 86400
+    xdump:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xdump.js?v2
         interval: 86400
