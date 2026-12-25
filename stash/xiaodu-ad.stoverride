@@ -1,24 +1,14 @@
 name: '小度 去广告'
 category: ad
 desc: |-
-    - 拦截小度广告/打点域名
-    - 改写网关请求里的开屏广告命令，让 App 拿不到广告数据
-    - 如果 App 出现异常，删掉本覆写即可恢复
-http:
-    mitm:
-        - 'xiaodu.baidu.com'
-    force-http-engine:
-        - 'xiaodu.baidu.com'
-    body-rewrite:
-        - '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1 request-replace-regex splashAd splashAdOff'
-        - '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1 request-replace-regex SpeedSplashShow SpeedSplashOff'
-        - '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1 request-replace-regex flashscreen/show flashscreen/off'
-        - '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1 request-replace-regex internal/getAdvertisement internal/getAdvertisementOff'
+    - 拦截小度的广告联盟与埋点上报域名（hmma / sofire / crab / nsclick / iggrowth / appnavi）
+    - 不去解密 xiaodu.baidu.com，不动 App 核心接口，风险低
+    - 开屏广告走自研网关，这里拦不到，只能减少后台上报
 rules:
     - DOMAIN-SUFFIX,hmma.baidu.com,REJECT
     - DOMAIN-SUFFIX,sofire.baidu.com,REJECT
     - DOMAIN-SUFFIX,crab.baidu.com,REJECT
     - DOMAIN-SUFFIX,nsclick.baidu.com,REJECT
-    - DOMAIN-SUFFIX,cpc-service-square.iggrowth.cn,REJECT
-    - DOMAIN-SUFFIX,entry-su1.ubixioe.com,REJECT
     - DOMAIN-SUFFIX,appnavi.baidu.com,REJECT
+    - DOMAIN-SUFFIX,entry-su1.ubixioe.com,REJECT
+    - DOMAIN-SUFFIX,cpc-service-square.iggrowth.cn,REJECT
