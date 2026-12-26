@@ -1,0 +1,38 @@
+name: '奶茶先生'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 07:35
+http:
+    mitm:
+        - 'pos.meituan.com'
+        - 'rms.meituan.com'
+    force-http-engine:
+        - 'pos.meituan.com'
+        - 'rms.meituan.com'
+    script:
+        -   name: ncxs
+            match: '^https?:\/\/(?:pos|rms)\.meituan\.com\/(?:api\/v1\/crm\/|api\/v1\/rmsmina\/|diancan\/api\/)'
+            type: request
+            engine: auto
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: ncxs
+            match: '^https?:\/\/pos\.meituan\.com\/api\/v1\/adapters\/crm\/member\/(?:login|register)'
+            type: response
+            engine: auto
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: ncxs
+            cron: '35 7 * * *'
+            timeout: 60
+script-providers:
+    ncxs:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ncxs.js?v3
+        interval: 86400

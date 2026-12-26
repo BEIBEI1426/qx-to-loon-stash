@@ -1,0 +1,12 @@
+#!name=奶茶先生
+#!desc=签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/(?:pos|rms)\.meituan\.com\/(?:api\/v1\/crm\/|api\/v1\/rmsmina\/|diancan\/api\/)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ncxs.js?v3") with tag="ncxs"
+response if ${url} ~= /^https?:\/\/pos\.meituan\.com\/api\/v1\/adapters\/crm\/member\/(?:login|register)/ then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ncxs.js?v3") with requires_body=true, tag="ncxs"
+
+[Script]
+cron "35 7 * * *" then script("https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ncxs.js?v3") with tag="ncxs"
+
+[Mitm]
+hostname = pos.meituan.com, rms.meituan.com

@@ -1,0 +1,46 @@
+name: '卫岗牛奶签到'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 定时：每天 08:12
+http:
+    mitm:
+        - 'uic.youzan.com'
+        - 'h5.youzan.com'
+    force-http-engine:
+        - 'uic.youzan.com'
+        - 'h5.youzan.com'
+    script:
+        -   name: weigang
+            match: '^https:\/\/uic\.youzan\.com\/passport\/'
+            type: request
+            engine: auto
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: weigang
+            match: '^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json'
+            type: response
+            engine: auto
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: weigang
+            match: '^https:\/\/h5\.youzan\.com\/'
+            type: request
+            engine: auto
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: weigang
+            cron: '12 8 * * *'
+            timeout: 60
+script-providers:
+    weigang:
+        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v3
+        interval: 86400

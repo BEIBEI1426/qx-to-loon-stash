@@ -1,6 +1,6 @@
 name: AI 工具箱
 category: tool
-desc: Sub-Store 托管：茉莉奶白 / 中国移动 / 壹品仓 / 汤小嘟 签到 + 支付直连
+desc: Sub-Store / Pages 托管：茉莉奶白 中国移动 壹品仓 汤小嘟 卫岗 签到 + 支付直连
 http:
   mitm:
   - webapi.qmai.cn
@@ -13,6 +13,8 @@ http:
   - '*.weimobwmc.com'
   - weimobcloud.com
   - weimob.com
+  - uic.youzan.com
+  - h5.youzan.com
   force-http-engine:
   - webapi.qmai.cn
   - wx.10086.cn
@@ -22,6 +24,8 @@ http:
   - '*.weimobcloud.com'
   - '*.weimob.com'
   - '*.weimobwmc.com'
+  - uic.youzan.com
+  - h5.youzan.com
   script:
   - name: mlnbinline2
     match: ^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)
@@ -98,6 +102,30 @@ http:
     type: response
     engine: auto
     require-body: true
+  - name: weigang
+    match: ^https:\/\/uic\.youzan\.com\/passport\/
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: weigang
+    match: ^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: weigang
+    match: ^https:\/\/h5\.youzan\.com\/
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
 cron:
   script:
   - name: cmcc-inline
@@ -109,6 +137,9 @@ cron:
   - name: tangdaren
     cron: 0 7 * * *
     timeout: 120
+  - name: weigang
+    cron: 12 8 * * *
+    timeout: 60
 rules:
 - DOMAIN-KEYWORD,alipay,DIRECT
 - DOMAIN-SUFFIX,alipay.com,DIRECT
@@ -151,4 +182,7 @@ script-providers:
     interval: 86400
   tangdaren:
     url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Tangdaren.js?v1
+    interval: 86400
+  weigang:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v3
     interval: 86400
