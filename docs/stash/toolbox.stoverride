@@ -1,0 +1,154 @@
+name: AI 工具箱
+category: tool
+desc: Sub-Store 托管：茉莉奶白 / 中国移动 / 壹品仓 / 汤小嘟 签到 + 支付直连
+http:
+  mitm:
+  - webapi.qmai.cn
+  - wx.10086.cn
+  - client.app.coc.10086.cn
+  - '*.shanghaicang.com.cn'
+  - shanghaicang.com.cn
+  - '*.weimobcloud.com'
+  - '*.weimob.com'
+  - '*.weimobwmc.com'
+  - weimobcloud.com
+  - weimob.com
+  force-http-engine:
+  - webapi.qmai.cn
+  - wx.10086.cn
+  - client.app.coc.10086.cn
+  - ypc-services.shanghaicang.com.cn
+  - ypch5.shanghaicang.com.cn
+  - '*.weimobcloud.com'
+  - '*.weimob.com'
+  - '*.weimobwmc.com'
+  script:
+  - name: mlnbinline2
+    match: ^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile)
+    type: response
+    engine: auto
+    require-body: true
+  - name: mlnbinline2
+    match: ^https?:\/\/webapi\.qmai\.cn\/web\/.*
+    type: request
+    engine: auto
+    require-body: false
+  - name: cmcc-inline
+    match: ^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-inline
+    match: ^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/
+    type: response
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-inline
+    match: ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-inline
+    match: ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-inline
+    match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: cmcc-inline
+    match: ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: ypc
+    match: ^https?://ypc-services\.shanghaicang\.com\.cn/
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 1048576
+    timeout: 20
+  - name: tangdaren
+    match: ^https?://.*/h5/
+    type: request
+    engine: auto
+    require-body: false
+  - name: tangdaren
+    match: ^https?://.*/h5/
+    type: response
+    engine: auto
+    require-body: true
+cron:
+  script:
+  - name: cmcc-inline
+    cron: 5 8 * * *
+    timeout: 60
+  - name: ypc
+    cron: 5 8 * * *
+    timeout: 60
+  - name: tangdaren
+    cron: 0 7 * * *
+    timeout: 120
+rules:
+- DOMAIN-KEYWORD,alipay,DIRECT
+- DOMAIN-SUFFIX,alipay.com,DIRECT
+- DOMAIN-SUFFIX,alipay.com.cn,DIRECT
+- DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+- DOMAIN-SUFFIX,tenpay.com,DIRECT
+- DOMAIN-SUFFIX,unionpay.com,DIRECT
+- DOMAIN-SUFFIX,unionpayintl.com,DIRECT
+- DOMAIN-SUFFIX,95516.com,DIRECT
+- DOMAIN-SUFFIX,chinapay.com,DIRECT
+- DOMAIN-SUFFIX,jdpay.com,DIRECT
+- DOMAIN-SUFFIX,cmbchina.com,DIRECT
+- DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+- DOMAIN-SUFFIX,ccb.com,DIRECT
+- DOMAIN-SUFFIX,boc.cn,DIRECT
+- DOMAIN-SUFFIX,abchina.com,DIRECT
+- DOMAIN-SUFFIX,bankcomm.com,DIRECT
+- DOMAIN-SUFFIX,psbc.com,DIRECT
+- DOMAIN-SUFFIX,cebbank.com,DIRECT
+- DOMAIN-SUFFIX,citicbank.com,DIRECT
+- DOMAIN-SUFFIX,spdb.com.cn,DIRECT
+- DOMAIN-SUFFIX,cmbc.com.cn,DIRECT
+- DOMAIN-SUFFIX,cib.com.cn,DIRECT
+- DOMAIN-SUFFIX,hxb.com.cn,DIRECT
+- DOMAIN-SUFFIX,pab.com,DIRECT
+- DOMAIN-SUFFIX,bankofbeijing.com.cn,DIRECT
+- DOMAIN-SUFFIX,pingan.com,DIRECT
+- DOMAIN-SUFFIX,pingan.com.cn,DIRECT
+- DOMAIN-SUFFIX,sdb.com.cn,DIRECT
+- DOMAIN-SUFFIX,cgbchina.com.cn,DIRECT
+script-providers:
+  mlnbinline2:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb-inline2.js
+    interval: 86400
+  cmcc-inline:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-inline.js
+    interval: 86400
+  ypc:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v5
+    interval: 86400
+  tangdaren:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Tangdaren.js?v1
+    interval: 86400

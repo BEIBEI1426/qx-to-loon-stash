@@ -1,0 +1,35 @@
+name: '支付与网银直连'
+category: tool
+desc: |-
+    - 让支付宝、微信支付、银联、各大银行网银强制直连，不经代理
+    - 优先级高于兜底规则
+rules:
+    - DOMAIN-KEYWORD,alipay,DIRECT
+    - DOMAIN-SUFFIX,alipay.com,DIRECT
+    - DOMAIN-SUFFIX,alipay.com.cn,DIRECT
+    - DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+    - DOMAIN-SUFFIX,tenpay.com,DIRECT
+    - DOMAIN-SUFFIX,unionpay.com,DIRECT
+    - DOMAIN-SUFFIX,unionpayintl.com,DIRECT
+    - DOMAIN-SUFFIX,95516.com,DIRECT
+    - DOMAIN-SUFFIX,chinapay.com,DIRECT
+    - DOMAIN-SUFFIX,jdpay.com,DIRECT
+    - DOMAIN-SUFFIX,cmbchina.com,DIRECT
+    - DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+    - DOMAIN-SUFFIX,ccb.com,DIRECT
+    - DOMAIN-SUFFIX,boc.cn,DIRECT
+    - DOMAIN-SUFFIX,abchina.com,DIRECT
+    - DOMAIN-SUFFIX,bankcomm.com,DIRECT
+    - DOMAIN-SUFFIX,psbc.com,DIRECT
+    - DOMAIN-SUFFIX,cebbank.com,DIRECT
+    - DOMAIN-SUFFIX,citicbank.com,DIRECT
+    - DOMAIN-SUFFIX,spdb.com.cn,DIRECT
+    - DOMAIN-SUFFIX,cmbc.com.cn,DIRECT
+    - DOMAIN-SUFFIX,cib.com.cn,DIRECT
+    - DOMAIN-SUFFIX,hxb.com.cn,DIRECT
+    - DOMAIN-SUFFIX,pab.com,DIRECT
+    - DOMAIN-SUFFIX,bankofbeijing.com.cn,DIRECT
+    - DOMAIN-SUFFIX,pingan.com,DIRECT
+    - DOMAIN-SUFFIX,pingan.com.cn,DIRECT
+    - DOMAIN-SUFFIX,sdb.com.cn,DIRECT
+    - DOMAIN-SUFFIX,cgbchina.com.cn,DIRECT

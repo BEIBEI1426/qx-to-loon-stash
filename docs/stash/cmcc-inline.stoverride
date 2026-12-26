@@ -1,0 +1,70 @@
+name: '中国移动签到(打开即签到)'
+category: sign
+desc: |-
+    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+    - 打开 App 进入签到页即签到，十分钟内只触发一次
+http:
+    mitm:
+        - 'wx.10086.cn'
+        - 'client.app.coc.10086.cn'
+    force-http-engine:
+        - 'wx.10086.cn'
+        - 'client.app.coc.10086.cn'
+    script:
+        -   name: cmcc-inline
+            match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/'
+            type: request
+            engine: auto
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: cmcc-inline
+            match: '^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/'
+            type: response
+            engine: auto
+            require-body: false
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: cmcc-inline
+            match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
+            type: request
+            engine: auto
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: cmcc-inline
+            match: '^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin'
+            type: response
+            engine: auto
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: cmcc-inline
+            match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin'
+            type: request
+            engine: auto
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+        -   name: cmcc-inline
+            match: '^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin'
+            type: response
+            engine: auto
+            require-body: true
+            max-size: 2097152
+            timeout: 60
+            binary-mode: false
+cron:
+    script:
+        -   name: cmcc-inline
+            cron: '5 8 * * *'
+            timeout: 60
+script-providers:
+    cmcc-inline:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-inline.js
+        interval: 86400
