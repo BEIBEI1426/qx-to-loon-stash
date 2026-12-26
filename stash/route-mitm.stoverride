@@ -1,0 +1,17 @@
+name: '小度 抓包分流'
+category: tool
+desc: 把百度/小度相关域名转发到本机 mitmproxy（192.168.43.163:8080）
+rules:
+    - DOMAIN-SUFFIX,xiaodu.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,dueros.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,duer.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,sofire.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,sofire-h3.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,appnavi.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,nsclick.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,crab.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,hmma.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,api.tuisong.baidu.com,mitmproxy
+    - DOMAIN-SUFFIX,duerstatic.cdn.bcebos.com,mitmproxy
+    - DOMAIN-SUFFIX,ubixioe.com,mitmproxy
+    - DOMAIN-SUFFIX,iggrowth.cn,mitmproxy
