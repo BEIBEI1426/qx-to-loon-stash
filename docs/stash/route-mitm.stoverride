@@ -13,5 +13,6 @@ rules:
     - DOMAIN-SUFFIX,hmma.baidu.com,mitmproxy
     - DOMAIN-SUFFIX,api.tuisong.baidu.com,mitmproxy
     - DOMAIN-SUFFIX,duerstatic.cdn.bcebos.com,mitmproxy
+    - DOMAIN,mitm.it,mitmproxy
     - DOMAIN-SUFFIX,ubixioe.com,mitmproxy
     - DOMAIN-SUFFIX,iggrowth.cn,mitmproxy
