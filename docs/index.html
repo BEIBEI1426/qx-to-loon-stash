@@ -13,12 +13,12 @@ header{padding:18px 16px 12px}h1{margin:0 0 4px;font-size:20px}p.sub{margin:0;co
 .name small{color:var(--mut);font-size:12px}
 .acts{display:flex;gap:7px;flex:none}
 .acts a,.acts button{border:0;border-radius:11px;padding:8px 13px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
-.loon{background:var(--pale);color:var(--blue)}
+
 .stash{background:#f0f2f5;color:#42566b}
 .toast{position:fixed;left:0;right:0;bottom:26px;margin:auto;width:max-content;max-width:88%;background:#132d46f2;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;display:none}
 .toast.on{display:block}
 </style>
-<header><h1>QX 规则库 · 逐条导入</h1><p class="sub">点 Loon 直接拉起 App 导入；点 Stash 复制覆写地址，粘到「覆写 → 添加 → URL」。每条都是独立条目，可单独开关或删除。</p></header>
+<header><h1>Stash 规则库 · 逐条导入</h1><p class="sub">点 Stash 复制覆写地址，粘到「覆写 → 添加 → URL」。每条都是独立条目，可单独开关或删除。</p></header>
 
 <div id="fixblock" style="margin:0 16px 14px;background:#fff;border:1px solid #e2e9f2;border-radius:16px;padding:14px">
   <b style="font-size:15px">修复版签到（推荐）</b>
@@ -65,10 +65,9 @@ function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t
 function render(){
   const rows=DATA.filter(d=>cat==='all'||d.c===cat);
   list.innerHTML=rows.map(d=>{
-    const plugin=RAW+'/loon/'+d.s+'.plugin';
     const ov=RAW+'/stash/'+d.s+'.stoverride';
     return '<div class="card"><div class="name"><b>'+d.n+'</b><small>'+d.s+' · '+CATS[d.c]+'</small></div>'+
-      '<div class="acts"><a class="loon" href="loon://import?plugin='+encodeURIComponent(plugin)+'">Loon</a>'+
+      '<div class="acts">'+
       '<button class="stash" data-url="'+ov+'">Stash</button></div></div>';
   }).join('');
 }
