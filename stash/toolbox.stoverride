@@ -1,6 +1,6 @@
 name: AI 工具箱
 category: tool
-desc: "|-\n    - Sub-Store 统一托管：茉莉奶白 / 中国移动 / 壹品仓 / 汤小嘟 签到 + 支付直连"
+desc: Sub-Store 托管：茉莉奶白 / 中国移动 / 壹品仓 / 汤小嘟 签到 + 支付直连
 http:
   mitm:
   - webapi.qmai.cn
