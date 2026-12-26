@@ -1,12 +1,16 @@
 name: '小度 去开屏'
 category: ad
 desc: |-
-    - 清空小度开屏广告接口的返回列表
-    - 广告和摇一摇同源（screenStyle=SHAKE），清空后两者一起消失
+    - 用 mock 直接替换开屏广告接口的返回，list 置空
+    - 广告与摇一摇同源，一并消失
 http:
     mitm:
         - 'xiaodu.baidu.com'
     force-http-engine:
         - 'xiaodu.baidu.com'
-    body-rewrite:
-        - '^https://xiaodu\.baidu\.com/xiaoduapp/v1/index/index/flashScreen response-jq .data.list = []'
+mock:
+    - match: '^https://xiaodu\.baidu\.com/xiaoduapp/v1/index/index/flashScreen'
+      status-code: 200
+      text: '{"status":0,"msg":"","logid":"0","data":{"config":{"dailyMaxShowTimes":0},"list":[],"isSkip":true,"splashDisplayColdInterval":0}}'
+      headers:
+          Content-Type: application/json;charset=UTF-8
