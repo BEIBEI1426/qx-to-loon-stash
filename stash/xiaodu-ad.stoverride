@@ -1,20 +1,29 @@
-name: '小度 去开屏'
+name: '小度 去开屏/推广'
 category: ad
-desc: 清空开屏广告接口返回的 list（响应脚本版）
+desc: |-
+    - 清空开屏广告（含摇一摇）
+    - 关闭会员推广横幅 vipCenterEntry（小度看家等页面的白金年卡卡片）
 http:
     mitm:
         - 'xiaodu.baidu.com'
     force-http-engine:
         - 'xiaodu.baidu.com'
     script:
-        -   name: xiaodusplash
+        -   name: xiaoduclean
             match: '^https://xiaodu\.baidu\.com/xiaoduapp/v1/index/index/flashScreen'
             type: response
             engine: auto
             require-body: true
             max-size: 2097152
             timeout: 20
+        -   name: xiaoduclean
+            match: '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1'
+            type: response
+            engine: auto
+            require-body: true
+            max-size: 4194304
+            timeout: 20
 script-providers:
-    xiaodusplash:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-splash.js?v1
+    xiaoduclean:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-clean.js?v1
         interval: 86400
