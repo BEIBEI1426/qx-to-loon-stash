@@ -1,0 +1,12 @@
+name: '小度 去开屏'
+category: ad
+desc: |-
+    - 清空小度开屏广告接口的返回列表
+    - 广告和摇一摇同源（screenStyle=SHAKE），清空后两者一起消失
+http:
+    mitm:
+        - 'xiaodu.baidu.com'
+    force-http-engine:
+        - 'xiaodu.baidu.com'
+    body-rewrite:
+        - '^https://xiaodu\.baidu\.com/xiaoduapp/v1/index/index/flashScreen response-jq .data.list = []'
