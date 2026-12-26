@@ -29,11 +29,15 @@ header{padding:18px 16px 12px}h1{margin:0 0 4px;font-size:20px}p.sub{margin:0;co
 (function(){
   var RAW="https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main";
   var items=[
-    ['茉莉奶白','每天 8:25 / 12:25 / 20:25 自动签','stash/mlnb.stoverride'],
+    ['壹品仓','每天 8:05 签到 + 领机会 + 抽奖×2','stash/ypc.stoverride'],
+    ['卫岗牛奶','每天 8:12 自动签','stash/weigang.stoverride'],
+    ['小度 去开屏','去掉开屏广告和摇一摇跳转','stash/xiaodu-ad.stoverride'],
+    ['签到面板','Stash 第三方服务页的卡片，点一下执行','stash/panel.stoverride'],
+    ['支付与网银直连','29 条规则，支付类不走代理','stash/payment-direct.stoverride'],
     ['茉莉奶白(打开即签到)','进小程序就签，不依赖定时','stash/mlnb-inline2.stoverride'],
-    ['中国移动','每天 8:05 自动签','stash/cmcc-sign.stoverride'],
     ['中国移动(打开即签到)','进签到页就签，不依赖定时','stash/cmcc-inline.stoverride'],
-    ['汤小嘟养成记','微盟小程序，每天 07:00 自动互动','stash/tangdaren.stoverride']
+    ['汤小嘟养成记','微盟小程序，每天 07:00 自动互动','stash/tangdaren.stoverride'],
+    ['奶茶先生','美团点餐签到（需解密美团域名）','stash/ncxs.stoverride']
   ];
   var box=document.getElementById('fixlist');
   box.innerHTML=items.map(function(x){
