@@ -1,0 +1,42 @@
+name: 灵狐灵购 签到 · @MaYIHEI
+desc: |-
+  - 签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换
+  - 定时：每天 08:33
+  - 首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/linghu.webp
+category: sign
+version: '2026-12-27'
+date: '2026-12-27'
+arguments-version: 1
+arguments:
+  merge:
+    type: switch
+    title: 统一通知
+    description: 打开后本脚本不单独弹通知，结果写进签到索引，由「签到汇总」统一播报
+    default: false
+http:
+  mitm:
+  - cn-yx-wxmall.dreame.tech
+  force-http-engine:
+  - cn-yx-wxmall.dreame.tech
+  script:
+  - name: linghu
+    match: ^https:\/\/cn-yx-wxmall\.dreame\.tech\/main\/my\/info
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 20
+    argument: merge=${args.merge}
+cron:
+  script:
+  - name: linghu
+    cron: 33 8 * * *
+    timeout: 60
+    argument: merge=${args.merge}
+script-providers:
+  linghu:
+    url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/linghu/linghu.js
+    interval: 86400

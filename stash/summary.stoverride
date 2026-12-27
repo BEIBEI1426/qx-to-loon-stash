@@ -1,0 +1,19 @@
+name: 签到汇总 · @MaYIHEI
+desc: |-
+  - 工具 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换
+  - 定时：每天 11:30
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/summary.webp
+category: tool
+version: '2026-12-27'
+date: '2026-12-27'
+cron:
+  script:
+  - name: summary
+    cron: 30 11 * * *
+    timeout: 30
+script-providers:
+  summary:
+    url: https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/summary/summary.js
+    interval: 86400

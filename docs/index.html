@@ -77,13 +77,734 @@ footer{padding:0 16px 34px;color:var(--mut);font-size:12px;line-height:1.7}
 </div>
 <main id="list"></main>
 <footer>
-  共 72 条覆写，本页由 <code>scripts/gen-site.py</code> 按 <code>stash/</code> 目录自动生成，最后更新 2026-12-27。<br>
+  共 116 条覆写，本页由 <code>scripts/gen-site.py</code> 按 <code>stash/</code> 目录自动生成，最后更新 2026-12-27。<br>
   脚本地址带版本号（?vN），覆写更新后在 Stash 覆写页下拉刷新即可。
 </footer>
 <div class="toast" id="toast"></div>
 <script>
 const RAW = "https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main";
 const ITEMS = [
+{
+"slug": "amap",
+"name": "高德地图 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:10",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "baidunetdisk",
+"name": "百度网盘 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:15",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "bhg",
+"name": "北京华联 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:08",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "camscanner",
+"name": "扫描全能王 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 10:15",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "cmcc-pc",
+"name": "中国移动 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:20",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "dreame",
+"name": "追觅 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:33",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "haidilao",
+"name": "海底捞 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 07:23",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "hellobike-pc",
+"name": "哈啰 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每 5 分钟",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "heybox",
+"name": "小黑盒 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:20",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "huisheng",
+"name": "惠省红包墙 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 00:05",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "ikang",
+"name": "爱康 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:20",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "laifen",
+"name": "徕芬 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:40",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "lhtj",
+"name": "龙湖天街 App 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：8-10 点每 19 分钟",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "lhtj-mp",
+"name": "龙湖天街 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:00",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "linghu",
+"name": "灵狐灵购 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:33",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "linli",
+"name": "林里 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 10:00",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "longde",
+"name": "龙德广场 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:05",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "mihoyo",
+"name": "米游社 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 06:13",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "milottery",
+"name": "小米抽奖 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:30",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "miniso",
+"name": "名创优品 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 07:37",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "mishop",
+"name": "小米商城 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:15",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "netease",
+"name": "网易云音乐 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：5 9,13,17,21,23 * * *",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "newmixc",
+"name": "一点万象 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:37",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "nodeseek-pc",
+"name": "NodeSeek 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:00",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "pan1",
+"name": "123社区 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:10",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "ppmt",
+"name": "泡泡玛特 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:00",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "qqmusic-pc",
+"name": "QQ 音乐 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：30 7 * * *、* 9-10 * * *、5 0,8,12,16,20,22 * * *",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "sfexpress",
+"name": "顺丰速运 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:45",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "sgcc",
+"name": "网上国网 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:30"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "smzdm-pc",
+"name": "什么值得买 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:25",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "songshan",
+"name": "松山棉店 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:20",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "tenvideo",
+"name": "腾讯视频 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 00:10",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "tingtingfm",
+"name": "听听FM 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:20",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "tuhu-pc",
+"name": "途虎养车 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 07:17",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "unicom",
+"name": "中国联通 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:30",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "wanda",
+"name": "万达电影 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:20",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "wedome",
+"name": "味多美 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:10",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "weibotalk",
+"name": "微博超话 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:00",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
 {
 "slug": "wetalk",
 "name": "WeTalk 签到与视频奖励",
@@ -98,6 +819,63 @@ const ITEMS = [
 {
 "t": "视频奖励次数",
 "v": "5"
+}
+],
+"icon": true
+},
+{
+"slug": "wps",
+"name": "WPS 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 10:00",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "youpin",
+"name": "小米有品 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 09:05",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
+}
+],
+"icon": true
+},
+{
+"slug": "youzan",
+"name": "影视飓风 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:55",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [
+{
+"t": "统一通知",
+"v": "False"
 }
 ],
 "icon": true
@@ -133,6 +911,20 @@ const ITEMS = [
 ],
 "params": [],
 "icon": false
+},
+{
+"slug": "bibisheng",
+"name": "笔笔省 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 07:30",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [],
+"icon": true
 },
 {
 "slug": "calshot",
@@ -173,6 +965,20 @@ const ITEMS = [
 ],
 "params": [],
 "icon": false
+},
+{
+"slug": "cmccbj",
+"name": "北京移动 签到",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 08:20",
+"首次按脚本头部注释里的路径打开一次对应页面，脚本自动抓登录态"
+],
+"params": [],
+"icon": true
 },
 {
 "slug": "guoquan",
@@ -927,6 +1733,19 @@ const ITEMS = [
 ],
 "params": [],
 "icon": false
+},
+{
+"slug": "summary",
+"name": "签到汇总",
+"author": "@MaYIHEI",
+"tag": "",
+"cat": "tool",
+"desc": [
+"工具 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
+"定时：每天 11:30"
+],
+"params": [],
+"icon": true
 },
 {
 "slug": "youtube",

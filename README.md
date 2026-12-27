@@ -6,12 +6,14 @@
 
 - 规则、脚本、思路全部来自原作者 **怎么肥事（TG @Nzmgs / GitHub ZenmoFeiShi）**，本仓库只做格式转换与 API 适配，没有改动规则的实际行为。
 - 贴吧相关脚本来自 app2smile/rules；汤小嘟来自 Xhy333/QuantumultX。
+- 另有 44 条来自 **MaYIHEI/paperclip**（TG @mayihei）：上游把各端配置写在脚本注释的
+  `===== Stash =====` 段里，`scripts/import-paperclip.py` 负责转成本仓库的覆写格式。
 - 规则本身的合法性、账号风险请自行判断：签到类脚本会处理你的登录态。
 
 ## 目录
 
     scripts/   转换后的 JS（含 QX → Stash API 兼容层）
-    stash/     逐条规则的 .stoverride（59 条）+ 若干合并/专用覆写
+    stash/     逐条规则的 .stoverride（132 条）+ 若干合并/专用覆写
     docs/      导览页（GitHub Pages）
 
 ## 用法
@@ -49,6 +51,18 @@ Stash → 覆写 → 右上角 + → 粘贴地址 → 保存 → 启用。
 
 脚本侧统一用 `$argument` 读这些值（例如 `draw=2`），新增参数时先用
 `python scripts/check_overrides.py` 验证声明与 `${args.x}` 引用是否对得上。
+
+## paperclip 合集
+
+44 条覆写（31 个 App + 13 个微信小程序）来自 MaYIHEI/paperclip，脚本地址直接指向上游
+`refs/heads/main`，上游更新即生效；本仓库只维护覆写外壳，不复制脚本源码。
+
+- 每条都有 `merge` 参数（默认关）：打开后该脚本不单独弹通知，改由「签到汇总」统一播报
+- 「签到汇总」（`stash/summary.stoverride`，每天 11:30）读各脚本写进 `checkin_registry`
+  的结果，一条通知看完今天成功/失败/需重抓
+- 上游已归档的（CASETiFY、滔搏运动、小程序版驴充充）没导入；AgentRouter 要填账号密码，
+  Stash 没有对应表单，也没导入
+- 重新导入：`python scripts/import-paperclip.py --src <paperclip 本地路径>`
 
 ## 已知差异
 
