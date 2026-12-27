@@ -6,19 +6,31 @@
     python scripts/check_overrides.py --network  # 额外检查 provider URL 是否可访问
 """
 import glob
+import json
 import os
 import re
 import sys
+import time
 import urllib.request
 
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CONFIG_PATH = os.path.join(ROOT, 'scripts', 'site-config.json')
 REQUIRED = ['name']
 SCRIPT_TYPES = {'request', 'response'}
 ARG_TYPES = {'switch', 'select', 'input'}
 ARG_NAME = re.compile(r'^[A-Za-z][A-Za-z0-9_]{0,63}$')
 ARG_USE = re.compile(r'\$\{args\.([A-Za-z][A-Za-z0-9_]*)([^}]*)\}')
+
+
+def hidden_slugs():
+    """导览页里隐藏的调试覆写不参与联网检查（它们多半指向临时转发的地址）。"""
+    try:
+        with open(CONFIG_PATH, encoding='utf-8') as f:
+            return set(json.load(f).get('hidden') or [])
+    except Exception:
+        return set()
 
 
 def iter_strings(node):
@@ -174,13 +186,20 @@ def check_file(path, network=False):
             if not isinstance(url, str) or not url.startswith('https://'):
                 errs.append(f'provider {name} 的 url 不是 https')
                 continue
-            try:
-                req = urllib.request.Request(url, method='GET', headers={'User-Agent': 'check-overrides'})
-                with urllib.request.urlopen(req, timeout=20) as r:
-                    if r.status != 200:
-                        errs.append(f'provider {name} 返回 {r.status}')
-            except Exception as e:
-                errs.append(f'provider {name} 不可访问: {e}')
+            last = None
+            for attempt in range(2):
+                try:
+                    req = urllib.request.Request(url, method='GET', headers={'User-Agent': 'check-overrides'})
+                    with urllib.request.urlopen(req, timeout=20) as r:
+                        if r.status == 200:
+                            last = None
+                            break
+                        last = f'返回 {r.status}'
+                except Exception as e:
+                    last = f'不可访问: {e}'
+                time.sleep(2)
+            if last:
+                errs.append(f'provider {name} {last}')
 
     return errs
 
@@ -194,10 +213,22 @@ def main():
     if not files:
         print('没有找到任何 .stoverride')
         return 1
+    if network:
+        # docs/stash 是 stash 的镜像，联网检查只跑一遍，省一半时间
+        seen, uniq = set(), []
+        for f in files:
+            slug = os.path.basename(f)
+            if slug in seen:
+                continue
+            seen.add(slug)
+            uniq.append(f)
+        files = uniq
 
     bad = 0
+    hidden = hidden_slugs() if network else set()
     for f in files:
-        errs = check_file(f, network)
+        slug = os.path.basename(f)[:-len('.stoverride')]
+        errs = check_file(f, network and slug not in hidden)
         if errs:
             bad += 1
             print(f'\n✗ {os.path.relpath(f, ROOT)}')
