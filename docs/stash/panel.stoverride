@@ -51,5 +51,5 @@ script-providers:
     url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Tangdaren.js?v3
     interval: 86400
   weigang-panel:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v5
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v6
     interval: 86400

@@ -35,5 +35,5 @@ cron:
     timeout: 60
 script-providers:
   baidi:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/baidi.js?v1
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/baidi.js?v2
     interval: 86400

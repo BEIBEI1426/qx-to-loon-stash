@@ -45,6 +45,8 @@ STORE = {
     'alittle': ('一点点', '一点点'),
     'mlnb': ('茉莉奶白', '茉莉奶白'),
     'ncxs': ('奶茶先生', '奶茶'),
+    'baidi': ('白帝订奶', '白帝'),
+    'chenguang': ('晨光牛奶', '晨光'),
     'tangdaren': ('汤小嘟', '汤小嘟'),
     'gyrfalcon': ('Gyrfalcon', 'Gyrfalcon'),
     'cwkj': ('畅玩空间', '畅玩'),

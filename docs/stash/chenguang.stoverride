@@ -47,5 +47,5 @@ cron:
     timeout: 60
 script-providers:
   chenguang:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/chenguang.js?v1
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/chenguang.js?v2
     interval: 86400
