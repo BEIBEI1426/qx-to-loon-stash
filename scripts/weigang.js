@@ -40,83 +40,19 @@
     }
   } catch (e) {}
 })();
-
-/* --- 签到战报上报（added by BEIBEI1426，勿删） --- */
-(function () {
-  var g = (typeof globalThis !== "undefined") ? globalThis : this;
-  var KEY = "weigang", NAME = "卫岗牛奶签到", AUTHOR = "beiqiu";
-  var lastT = 0;
-  function rd(k) {
-    try {
-      if (g.$prefs && g.$prefs.valueForKey) return g.$prefs.valueForKey(k);
-      if (g.$persistentStore) return g.$persistentStore.read(k);
-    } catch (e) {}
-    return null;
-  }
-  function wr(v, k) {
-    try {
-      if (g.$prefs && g.$prefs.setValueForKey) return g.$prefs.setValueForKey(v, k);
-      if (g.$persistentStore) return g.$persistentStore.write(v, k);
-    } catch (e) {}
-  }
-  function register() {
-    var reg = {};
-    try { reg = JSON.parse(rd("checkin_registry") || "{}") || {}; } catch (e) { reg = {}; }
-    reg[KEY + "_status"] = { name: NAME, author: AUTHOR, run: "http://1.1.1.1/checkin/" + KEY };
-    wr(JSON.stringify(reg), "checkin_registry");
-  }
-  function report(s, b) {
-    var now = Date.now();
-    if (now - lastT < 1500) return;
-    lastT = now;
-    var txt = String(s || "") + " " + String(b || "");
-    register();
-    // 抓 Cookie/凭证 的提示不算签到结果
-    if (/获取成功|已获取|已保存|参数获取|抓取成功|已抓到|已捕获/.test(txt)) {
-      wr(String(now), KEY + "_ck"); // 抓取时间，抓取总览页用
-      return;
-    }
-    var state = "ok";
-    if (/失效|过期|重新抓|重新获取|未获取|缺少/.test(txt)) state = "cookie";
-    else if (/❌|失败|异常|错误/.test(txt)) state = "fail";
-    wr(JSON.stringify({
-      v: 1, t: now, name: NAME, author: AUTHOR, s: state,
-      msg: String(s || "").slice(0, 120),
-      asset: String(b || "").replace(/\s*\n\s*/g, " · ").slice(0, 200)
-    }), KEY + "_status");
-  }
-  try {
-    var origNotify = g.$notify;
-    if (typeof origNotify === "function") {
-      g.$notify = function (t, s, b, o) {
-        try { report(s, b); } catch (e) {}
-        return origNotify.apply(this, arguments);
-      };
-    }
-    var np = g.$notification;
-    if (np && typeof np.post === "function" && !np.__reportHooked) {
-      var origPost = np.post;
-      np.post = function (t, s, b, o) {
-        try { report(s, b); } catch (e) {}
-        return origPost.apply(np, arguments);
-      };
-      np.__reportHooked = true;
-    }
-  } catch (e) {}
-})();
-//2026/12/26
+//2026/12/27
 /*
 @Name：卫岗牛奶签到
 @Author：TG@ZenMoFiShi
-@Version：1.0.0
+@Version：1.0.1
 @Desc：卫岗牛奶微信小程序每日自动签到，核对连签天数与累计签到档位奖励（已发放/发放异常/还差天数），通过 login_ticket 滚动续期会话（30 天），按 appId 与 kdt_id 严格隔离店铺凭证；自动捕获登录态（打开卫岗牛奶小程序进入「我的」或签到页一次即可获取或恢复 CK）
 [rewrite_local]
-^https:\/\/uic\.youzan\.com\/passport\/ url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.0
-^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.0
-^https:\/\/h5\.youzan\.com\/ url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.0
+^https:\/\/uic\.youzan\.com\/passport\/ url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.1
+^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json url script-response-body https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.1
+^https:\/\/h5\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=93047526|(?:app_id|appId)=wx4aecbcde2d174feb)(?:&|$) url script-request-header https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.1
 
 [task_local]
-12 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.0, tag=卫岗牛奶, enabled=true
+12 8 * * * https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/weigang.js?v=1.0.1, tag=卫岗牛奶, enabled=true
 
 [MITM]
 hostname = uic.youzan.com, h5.youzan.com

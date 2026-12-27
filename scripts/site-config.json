@@ -64,19 +64,6 @@
     "youzan"
   ],
   "hidden": [
-    "capture-xiaodu",
-    "capture-xiaodu2",
-    "capture-ypc",
-    "capture-ypc2",
-    "capture-ypc3",
-    "cktest",
-    "cron-test",
-    "min-cron",
-    "min-probe",
-    "min-probe2",
-    "notifytest",
-    "probe-qmai",
-    "probe3",
     "mlnb-inline",
     "mlnb-ghproxy",
     "mlnb-now"

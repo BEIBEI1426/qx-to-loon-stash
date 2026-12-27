@@ -6,8 +6,8 @@ author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 icon: https://beibei1426.github.io/qx-to-loon-stash/icons/weigang.webp
 category: sign
-version: '2026-12-27'
-date: '2026-12-27'
+version: '2026-12-28'
+date: '2026-12-28'
 http:
   mitm:
   - uic.youzan.com
@@ -33,7 +33,7 @@ http:
     timeout: 60
     binary-mode: false
   - name: weigang
-    match: ^https:\/\/h5\.youzan\.com\/
+    match: ^https:\/\/h5\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=93047526|(?:app_id|appId)=wx4aecbcde2d174feb)(?:&|$)
     type: request
     engine: auto
     require-body: false
@@ -47,5 +47,5 @@ cron:
     timeout: 60
 script-providers:
   weigang:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v5
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v6
     interval: 86400

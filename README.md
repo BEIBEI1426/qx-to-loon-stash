@@ -77,6 +77,10 @@ Stash → 覆写 → 右上角 + → 粘贴地址 → 保存 → 启用。
 
 ## 已知差异
 
+抓包分流、探针、调试类覆写（`capture-*`、`route-mitm`、`probe-*`、`min-probe`、`cron-test` 等）
+不进仓库也不上导览页：它们会暴露内网地址和分流结构。这类文件只留在本地
+`work/local-overrides/`，需要时在 Stash 里新建「本地覆写」粘进去。
+
 - 黑料不打烊：3 条改 Accept-Encoding 的 request-header 无等价动作。
 - YouTube：1 条 302 目标含正则捕获，已跳过。
 - 哈啰：script-echo-response 无对应能力。

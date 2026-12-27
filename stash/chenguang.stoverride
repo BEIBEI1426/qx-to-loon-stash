@@ -1,0 +1,51 @@
+name: 晨光牛奶签到 · @Nzmgs
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 08:16
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/chenguang.webp
+category: sign
+version: '2026-12-28'
+date: '2026-12-28'
+http:
+  mitm:
+  - www.tianshangding.net
+  - vip.tianshangding.net
+  force-http-engine:
+  - www.tianshangding.net
+  - vip.tianshangding.net
+  script:
+  - name: chenguang
+    match: ^https:\/\/www\.tianshangding\.net\/XcxWebService\/TsdXcx\.asmx\/(?:get_vipId|GetOpenid_v2|Get_sessionKey)(?:\?|$)
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: chenguang
+    match: ^https:\/\/www\.tianshangding\.net\/.*[?&](?:nzid|openid|vipId)=
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: chenguang
+    match: ^https:\/\/vip\.tianshangding\.net\/api\/
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+cron:
+  script:
+  - name: chenguang
+    cron: 16 8 * * *
+    timeout: 60
+script-providers:
+  chenguang:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/chenguang.js?v1
+    interval: 86400
