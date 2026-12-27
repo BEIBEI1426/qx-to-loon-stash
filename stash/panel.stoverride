@@ -38,7 +38,7 @@ tiles:
   backgroundColor: '#64D2FF'
 script-providers:
   ypc-panel:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v5
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v6
     interval: 86400
   mlnb-panel:
     url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb-inline2.js
