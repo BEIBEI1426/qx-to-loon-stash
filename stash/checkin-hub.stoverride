@@ -5,6 +5,7 @@ desc: |-
   - 数据来自各脚本写进 checkin_registry 的登记，装没装对应覆写一目了然
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/checkin-hub.webp
 category: tool
 version: '2026-12-27'
 date: '2026-12-27'

@@ -5,6 +5,7 @@ desc: |-
   - 开关在 App 内「我的 → 我的服务 → 净化设置」
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/cmcc-pure.webp
 category: sign
 version: '2026-12-27'
 date: '2026-12-27'

@@ -4,6 +4,7 @@ desc: |-
   - 广告与摇一摇同源（screenStyle=SHAKE），一并消失
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/xiaodu-ad.webp
 category: ad
 version: '2026-12-27'
 date: '2026-12-27'

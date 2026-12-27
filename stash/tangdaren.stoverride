@@ -6,6 +6,7 @@ desc: |-
   - 多账号在 QH_TDR 里用 & 分隔
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/tangdaren.webp
 category: sign
 version: '2026-12-27'
 date: '2026-12-27'

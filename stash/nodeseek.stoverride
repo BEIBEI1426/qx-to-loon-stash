@@ -4,6 +4,7 @@ desc: |-
   - 定时：每天 00:01
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/nodeseek.webp
 category: sign
 version: '2026-12-27'
 date: '2026-12-27'

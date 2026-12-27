@@ -5,6 +5,7 @@ desc: |-
   - 未转换：8 条复合逻辑规则(AND/PROTOCOL)、1 个设置页 webview 脚本（Stash 无 echo 能力，默认参数生效）
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/jdpure.webp
 category: ad
 version: '2026-12-27'
 date: '2026-12-27'

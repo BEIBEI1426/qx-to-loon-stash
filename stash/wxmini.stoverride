@@ -2,6 +2,7 @@ name: 小程序净化合集 · @Nzmgs
 desc: '- 去广告 · 来源 ZenmoFeiShi/Qx · 自动转换'
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/wxmini.webp
 category: ad
 version: '2026-12-27'
 date: '2026-12-27'
