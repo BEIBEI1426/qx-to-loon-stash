@@ -40,6 +40,67 @@
     }
   } catch (e) {}
 })();
+
+/* --- 签到战报上报（added by BEIBEI1426，勿删） --- */
+(function () {
+  var g = (typeof globalThis !== "undefined") ? globalThis : this;
+  var KEY = "calshot", NAME = "CalShot 每日打卡", AUTHOR = "beiqiu";
+  var lastT = 0;
+  function rd(k) {
+    try {
+      if (g.$prefs && g.$prefs.valueForKey) return g.$prefs.valueForKey(k);
+      if (g.$persistentStore) return g.$persistentStore.read(k);
+    } catch (e) {}
+    return null;
+  }
+  function wr(v, k) {
+    try {
+      if (g.$prefs && g.$prefs.setValueForKey) return g.$prefs.setValueForKey(v, k);
+      if (g.$persistentStore) return g.$persistentStore.write(v, k);
+    } catch (e) {}
+  }
+  function register() {
+    var reg = {};
+    try { reg = JSON.parse(rd("checkin_registry") || "{}") || {}; } catch (e) { reg = {}; }
+    reg[KEY + "_status"] = { name: NAME, author: AUTHOR, run: "http://1.1.1.1/checkin/" + KEY };
+    wr(JSON.stringify(reg), "checkin_registry");
+  }
+  function report(s, b) {
+    var now = Date.now();
+    if (now - lastT < 1500) return;
+    lastT = now;
+    var txt = String(s || "") + " " + String(b || "");
+    register();
+    // 抓 Cookie/凭证 的提示不算签到结果
+    if (/获取成功|已获取|已保存|参数获取|抓取成功|已抓到/.test(txt)) return;
+    var state = "ok";
+    if (/失效|过期|重新抓|重新获取|未获取|缺少/.test(txt)) state = "cookie";
+    else if (/❌|失败|异常|错误/.test(txt)) state = "fail";
+    wr(JSON.stringify({
+      v: 1, t: now, name: NAME, author: AUTHOR, s: state,
+      msg: String(s || "").slice(0, 120),
+      asset: String(b || "").replace(/\s*\n\s*/g, " · ").slice(0, 200)
+    }), KEY + "_status");
+  }
+  try {
+    var origNotify = g.$notify;
+    if (typeof origNotify === "function") {
+      g.$notify = function (t, s, b, o) {
+        try { report(s, b); } catch (e) {}
+        return origNotify.apply(this, arguments);
+      };
+    }
+    var np = g.$notification;
+    if (np && typeof np.post === "function" && !np.__reportHooked) {
+      var origPost = np.post;
+      np.post = function (t, s, b, o) {
+        try { report(s, b); } catch (e) {}
+        return origPost.apply(np, arguments);
+      };
+      np.__reportHooked = true;
+    }
+  } catch (e) {}
+})();
 //2026/07/04
 /*
 @Name：CalShot 每日打卡

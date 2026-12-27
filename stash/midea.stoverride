@@ -46,5 +46,5 @@ cron:
     timeout: 60
 script-providers:
   midea:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js?v3
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js?v4
     interval: 86400

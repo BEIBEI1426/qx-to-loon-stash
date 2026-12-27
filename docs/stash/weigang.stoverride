@@ -46,5 +46,5 @@ cron:
     timeout: 60
 script-providers:
   weigang:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v3
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v4
     interval: 86400

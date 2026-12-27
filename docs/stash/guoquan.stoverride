@@ -29,5 +29,5 @@ cron:
     timeout: 60
 script-providers:
   guoquan:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js?v3
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js?v4
     interval: 86400

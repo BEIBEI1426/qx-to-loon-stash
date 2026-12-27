@@ -64,6 +64,17 @@ Stash → 覆写 → 右上角 + → 粘贴地址 → 保存 → 启用。
   Stash 没有对应表单，也没导入
 - 重新导入：`python scripts/import-paperclip.py --src <paperclip 本地路径>`
 
+## 战报里有本仓库自己的脚本
+
+「签到战报」原来只认 paperclip 那套 `checkin_registry` 协议，本仓库 QX 转来的脚本不会出现。
+`scripts/add-report-hook.py` 在 29 个签到脚本开头注入了一小段钩子：包装 `$notify` /
+`$notification.post`，跑完把结果写进 `<slug>_status` 并登记到 `checkin_registry`，脚本本身
+的逻辑一行没动。
+
+- 只是抓 Cookie/凭证的提示不算签到结果，只登记不写状态
+- 判定：含「失效/过期/重新抓」记 `需重抓`，含「❌/失败/异常」记 `失败`，其余记 `成功`
+- 重新注入：`python scripts/add-report-hook.py`（幂等，会顺便升 provider 的 ?vN）
+
 ## 已知差异
 
 - 黑料不打烊：3 条改 Accept-Encoding 的 request-header 无等价动作。
