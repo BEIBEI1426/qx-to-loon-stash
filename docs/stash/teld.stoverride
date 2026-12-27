@@ -1,0 +1,34 @@
+name: 特来电签到 · @Nzmgs
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 08:25
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+category: sign
+version: '2026-12-27'
+date: '2026-12-27'
+http:
+  mitm:
+  - sgi.teld.cn
+  - sgi.teld.cc
+  force-http-engine:
+  - sgi.teld.cn
+  - sgi.teld.cc
+  script:
+  - name: teld
+    match: ^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+cron:
+  script:
+  - name: teld
+    cron: 25 8 * * *
+    timeout: 60
+script-providers:
+  teld:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js?v3
+    interval: 86400

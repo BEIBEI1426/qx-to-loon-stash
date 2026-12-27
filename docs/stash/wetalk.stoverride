@@ -1,0 +1,62 @@
+name: WeTalk 签到与视频奖励 · @Nzmgs
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 08:55
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/wetalk.webp
+category: sign
+version: '2026-12-27'
+date: '2026-12-27'
+arguments-version: 1
+arguments:
+  video:
+    type: select
+    title: 视频奖励次数
+    description: 每天签到后自动领取视频奖励的次数，间隔 30 秒；0 = 不领
+    default: '5'
+    options:
+    - value: '0'
+      label: 不领
+    - value: '3'
+      label: 3 次
+    - value: '5'
+      label: 5 次（默认）
+    - value: '8'
+      label: 8 次
+    - value: '10'
+      label: 10 次
+http:
+  mitm:
+  - api.wetalkapp.com
+  force-http-engine:
+  - api.wetalkapp.com
+  script:
+  - name: wetalk
+    match: ^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+    argument: 'video=${args.video}'
+  - name: wetalk
+    match: ^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+    argument: 'video=${args.video}'
+cron:
+  script:
+  - name: wetalk
+    cron: 55 8 * * *
+    timeout: 60
+    argument: 'video=${args.video}'
+script-providers:
+  wetalk:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js?v4
+    interval: 86400

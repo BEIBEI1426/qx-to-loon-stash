@@ -6,6 +6,7 @@ on:
     paths:
       - 'stash/**'
       - 'docs/stash/**'
+      - 'docs/index.html'
       - 'scripts/**'
       - '.github/workflows/validate.yml'
   pull_request:
@@ -26,6 +27,9 @@ jobs:
 
       - name: Validate override structure
         run: python scripts/check_overrides.py
+
+      - name: Check docs site is up to date
+        run: python scripts/gen-site.py --check
 
   providers:
     runs-on: ubuntu-latest

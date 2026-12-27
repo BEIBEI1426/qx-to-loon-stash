@@ -135,7 +135,16 @@ const WT_STORE = 'wetalk_qx_accounts_v3';
 const WT_INVITER = 'wetalk_qx_inviter';
 const WT_SECRET = '0fOiukQq7jXZV2GRi9LGlO';
 const WT_HOST = 'https://api.wetalkapp.com/app/';
-const WT_VIDEO_COUNT = 5;
+/* 覆写参数：video=N（0-10，默认 5）。由 .stoverride 的 arguments 表单传入 */
+const WT_ARG = (typeof $argument === "undefined" || !$argument) ? "" : String($argument);
+function wtArgInt(name, def, min, max) {
+  const m = WT_ARG.match(new RegExp(name + "=(\\d+)"));
+  if (!m) return def;
+  const v = parseInt(m[1], 10);
+  if (isNaN(v)) return def;
+  return Math.max(min, Math.min(v, max));
+}
+const WT_VIDEO_COUNT = wtArgInt("video", 5, 0, 10);
 const WT_VIDEO_GAP = 30000;
 const wtIsRequest = typeof $request !== 'undefined' && !!$request;
 const wtIsResponse = typeof $response !== 'undefined' && !!$response;
@@ -256,7 +265,9 @@ async function wtExecute(id, account, store) {
   } else messages.push(`签到：${before.notallowcheckinreason || '今日已完成'}`);
   let videoOK = 0;
   let videoCoins = 0;
-  if (before.isallowvideobonus === false) {
+  if (WT_VIDEO_COUNT <= 0) {
+    messages.push('视频：已在覆写参数里关闭');
+  } else if (before.isallowvideobonus === false) {
     messages.push(`视频：${before.notallowvideobonusreason || '当前不可领取，跳过无效请求'}`);
   } else for (let i = 1; i <= WT_VIDEO_COUNT; i++) {
     try {
@@ -264,14 +275,14 @@ async function wtExecute(id, account, store) {
       const amount = Number(wtAmount(result, before.videobonus)) || 0;
       videoOK++;
       videoCoins += amount;
-      messages.push(`视频 ${i}/5：+${amount} Coins`);
+      messages.push(`视频 ${i}/${WT_VIDEO_COUNT}：+${amount} Coins`);
     } catch (e) {
-      messages.push(`视频 ${i}/5：${wtError(e)}`);
+      messages.push(`视频 ${i}/${WT_VIDEO_COUNT}：${wtError(e)}`);
       break;
     }
     if (i < WT_VIDEO_COUNT) await wtSleep(WT_VIDEO_GAP);
   }
-  messages.push(`视频合计：成功 ${videoOK}/5，+${videoCoins.toFixed(4)} Coins`);
+  if (WT_VIDEO_COUNT > 0) messages.push(`视频合计：成功 ${videoOK}/${WT_VIDEO_COUNT}，+${videoCoins.toFixed(4)} Coins`);
   const code = $prefs.valueForKey(WT_INVITER) || '';
   if (before.canSetInviter && code) {
     try { await wtRequest(account, 'setInviter', { inviteCode: code }); messages.push('邀请码：回填成功'); }

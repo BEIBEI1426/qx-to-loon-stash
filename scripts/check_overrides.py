@@ -7,6 +7,7 @@
 """
 import glob
 import os
+import re
 import sys
 import urllib.request
 
@@ -15,6 +16,94 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRED = ['name']
 SCRIPT_TYPES = {'request', 'response'}
+ARG_TYPES = {'switch', 'select', 'input'}
+ARG_NAME = re.compile(r'^[A-Za-z][A-Za-z0-9_]{0,63}$')
+ARG_USE = re.compile(r'\$\{args\.([A-Za-z][A-Za-z0-9_]*)([^}]*)\}')
+
+
+def iter_strings(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for k, v in node.items():
+            if isinstance(k, str):
+                yield k
+            yield from iter_strings(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from iter_strings(v)
+
+
+def check_arguments(data):
+    """校验 arguments / arguments-version 表单声明与 ${args.x} 引用。"""
+    errs = []
+    args = data.get('arguments')
+    ver = data.get('arguments-version')
+    if args is None and ver is None:
+        return errs
+    if ver != 1:
+        errs.append(f'arguments-version 应为 1，实为 {ver!r}')
+    if not isinstance(args, dict) or not args:
+        errs.append('有 arguments-version 但没有声明 arguments')
+        return errs
+
+    for name, spec in args.items():
+        label = f'arguments.{name}'
+        if not isinstance(name, str) or not ARG_NAME.match(name or ''):
+            errs.append(f'{label}: 参数名要以字母开头，只含字母/数字/下划线，最长 64')
+        if not isinstance(spec, dict):
+            errs.append(f'{label}: 应为映射')
+            continue
+        t = spec.get('type')
+        if t not in ARG_TYPES:
+            errs.append(f'{label}: type 应为 switch/select/input，实为 {t!r}')
+        if not spec.get('title'):
+            errs.append(f'{label}: 缺少 title（表单上看不到名字）')
+        if 'default' not in spec:
+            errs.append(f'{label}: 缺少 default')
+        default = spec.get('default')
+        if t == 'switch' and not isinstance(default, bool):
+            errs.append(f'{label}: switch 的 default 应为 true/false，实为 {default!r}')
+        if t == 'select':
+            opts = spec.get('options')
+            if not isinstance(opts, list) or not opts:
+                errs.append(f'{label}: select 需要非空的 options')
+            else:
+                values = []
+                for o in opts:
+                    if not isinstance(o, dict) or 'value' not in o:
+                        errs.append(f'{label}: options 每项要有 value（label 可选）')
+                        continue
+                    values.append(str(o['value']))
+                if values and default is not None and str(default) not in values:
+                    errs.append(f'{label}: default={default!r} 不在 options 里')
+        if t == 'input':
+            vt = spec.get('value-type')
+            if vt is not None and vt not in ('string', 'integer', 'number'):
+                errs.append(f'{label}: value-type 只支持 string/integer/number，实为 {vt!r}')
+            lo, hi = spec.get('minimum'), spec.get('maximum')
+            for k, v in (('minimum', lo), ('maximum', hi)):
+                if v is not None and not isinstance(v, (int, float)):
+                    errs.append(f'{label}: {k} 应为数字')
+            if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) and lo > hi:
+                errs.append(f'{label}: minimum 大于 maximum')
+            if vt == 'integer' and default is not None:
+                try:
+                    int(str(default))
+                except ValueError:
+                    errs.append(f'{label}: value-type=integer 但 default={default!r} 不是整数')
+
+    used = set()
+    for s in iter_strings(data):
+        for m in ARG_USE.finditer(s):
+            used.add(m.group(1))
+    unknown = sorted(used - set(args))
+    for u in unknown:
+        errs.append(f'正文引用了 ${{args.{u}}}，但 arguments 里没有这个参数')
+    for name in args:
+        if name not in used:
+            errs.append(f'arguments.{name} 声明了但正文没用到（表单项不会有作用）')
+    return errs
 
 
 def check_file(path, network=False):
@@ -29,6 +118,7 @@ def check_file(path, network=False):
     for k in REQUIRED:
         if not data.get(k):
             errs.append(f'缺少 {k}')
+    errs.extend(check_arguments(data))
 
     http = data.get('http') or {}
     if not isinstance(http, dict):

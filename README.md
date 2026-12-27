@@ -20,6 +20,9 @@ Stash → 覆写 → 右上角 + → 粘贴地址 → 保存 → 启用。
 
 导览页：https://beibei1426.github.io/qx-to-loon-stash/
 
+导览页由 `scripts/gen-site.py` 扫描 `stash/` 生成，新增或修改覆写后重跑一次即可，
+`docs/stash/` 是同一批文件的镜像，也由它同步。CI 会用 `--check` 校验页面是否过期。
+
 ## 常用覆写
 
 | 名称 | 文件 |
@@ -32,6 +35,20 @@ Stash → 覆写 → 右上角 + → 粘贴地址 → 保存 → 启用。
 | 汤小嘟养成记 | stash/tangdaren.stoverride |
 
 脚本地址带版本号（?vN），改动后在 Stash 覆写页下拉刷新即可。
+
+## 可调参数（Stash 5.0+）
+
+部分覆写把「因人而异」的值做成了表单，安装后在 Stash 的「覆写 → 详情 → 参数」里改，
+改完 `Save & Apply` 立即生效；改回默认值会跟随作者后续更新。
+
+| 覆写 | 参数 | 默认 |
+| --- | --- | --- |
+| 壹品仓 | `draw` 签到后抽奖次数（0-3） | 2 |
+| 小度 去开屏 | `block_splash` 拦截开屏广告 | 开 |
+| WeTalk | `video` 视频奖励次数（0-10） | 5 |
+
+脚本侧统一用 `$argument` 读这些值（例如 `draw=2`），新增参数时先用
+`python scripts/check_overrides.py` 验证声明与 `${args.x}` 引用是否对得上。
 
 ## 已知差异
 

@@ -2,11 +2,28 @@ name: 壹品仓每日签到 · @beiqiu88 · 逆向签名
 desc: |-
   - 每天 08:05 自动签到 + 领浏览任务机会 + 抽奖；抓到登录态会提醒
   - 首次需打开 App 进签到页一次，脚本自动抓取 token 与设备号
+  - 抽奖次数可在覆写「参数」里改（0 = 只签到不抽奖）
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign
 version: '2026-12-27'
 date: '2026-12-27'
+arguments-version: 1
+arguments:
+  draw:
+    type: select
+    title: 签到后抽奖次数
+    description: 领完浏览任务机会后抽几次奖；机会不足会自动提前停下
+    default: '2'
+    options:
+    - value: '0'
+      label: 只签到，不抽奖
+    - value: '1'
+      label: 抽 1 次
+    - value: '2'
+      label: 抽 2 次（默认）
+    - value: '3'
+      label: 抽 3 次
 http:
   mitm:
   - '*.shanghaicang.com.cn'
@@ -22,12 +39,14 @@ http:
     require-body: true
     max-size: 1048576
     timeout: 20
+    argument: 'draw=${args.draw}'
 cron:
   script:
   - name: ypc
     cron: 5 8 * * *
     timeout: 60
+    argument: 'draw=${args.draw}'
 script-providers:
   ypc:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v5
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v6
     interval: 86400

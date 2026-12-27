@@ -1,0 +1,43 @@
+name: 蔚来 签到与惊喜商城 · @Nzmgs
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 08:40
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/nio.webp
+category: sign
+version: '2026-12-27'
+date: '2026-12-27'
+http:
+  mitm:
+  - app.nio.com
+  - gateway-front-external.nio.com
+  force-http-engine:
+  - app.nio.com
+  - gateway-front-external.nio.com
+  script:
+  - name: nio
+    match: ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: nio
+    match: ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+cron:
+  script:
+  - name: nio
+    cron: 40 8 * * *
+    timeout: 60
+script-providers:
+  nio:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js?v3
+    interval: 86400

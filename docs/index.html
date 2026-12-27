@@ -1,76 +1,1162 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QX 规则库 · 逐条导入</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stash 规则库（自用整合）</title>
 <style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#16283d;--mut:#6b7f95;--line:#e2e9f2;--blue:#0a67d0;--pale:#eaf3ff}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:var(--ink)}
-header{padding:18px 16px 12px}h1{margin:0 0 4px;font-size:20px}p.sub{margin:0;color:var(--mut);font-size:13px}
-.chips{display:flex;gap:8px;overflow:auto;padding:10px 16px 14px;position:sticky;top:0;background:var(--bg);z-index:2}
-.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:7px 14px;font-size:14px}
+:root{--bg:#f5f7fb;--card:#fff;--ink:#16283d;--mut:#6b7f95;--line:#e4eaf3;--blue:#0a67d0;--pale:#eaf3ff;--green:#0f8a5f;--pgreen:#e6f6ef}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 16px 8px}
+h1{margin:0 0 6px;font-size:20px;letter-spacing:.2px}
+p.sub{margin:0;color:var(--mut);font-size:13px}
+.links{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:12px;color:var(--blue);text-decoration:none;background:var(--pale);border-radius:999px;padding:5px 11px}
+section.pick{padding:14px 16px 4px}
+.pickhead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.pickhead b{font-size:15px;white-space:nowrap}
+.pickhead span{font-size:12px;color:var(--mut)}
+#features{display:grid;gap:8px}
+@media(min-width:640px){#features{grid-template-columns:1fr 1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;min-width:0}
+.feat .t{flex:1 1 0;min-width:0}
+.feat .t b{display:block;font-size:14px}
+.feat .t small{color:var(--mut);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 16px 12px;border-bottom:1px solid var(--line)}
+#q{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;font-size:14px;color:var(--ink);outline:none}
+#q:focus{border-color:#b9d4f5}
+.chips{display:flex;gap:7px;overflow:auto;margin-top:9px;padding-bottom:2px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:6px 13px;font-size:13px}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-#list{padding:0 16px 40px;display:grid;gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;display:flex;align-items:center;gap:12px}
-.name{flex:1;min-width:0}.name b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
-.name small{color:var(--mut);font-size:12px}
-.acts{display:flex;gap:7px;flex:none}
-.acts a,.acts button{border:0;border-radius:11px;padding:8px 13px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer}
-
-.stash{background:#f0f2f5;color:#42566b}
-.toast{position:fixed;left:0;right:0;bottom:26px;margin:auto;width:max-content;max-width:88%;background:#132d46f2;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;display:none}
-.toast.on{display:block}
+#list{padding:12px 16px 30px;display:grid;gap:9px}
+@media(min-width:760px){#list{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;display:flex;gap:11px;min-width:0}
+.ico{width:40px;height:40px;flex:none;border-radius:11px;background:#eef2f8;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;color:#93a6bb;font-size:16px}
+.ico img{width:100%;height:100%;object-fit:cover;display:block}
+.body{flex:1 1 0;min-width:0}
+#features>*,#list>*{min-width:0}
+.row1{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.row1 b{font-size:15px}
+.au{font-size:11px;color:var(--mut);background:#f1f5fa;border-radius:999px;padding:2px 7px}
+.tag{font-size:11px;color:#7a6a2f;background:#fdf6e3;border-radius:999px;padding:2px 7px}
+.desc{margin:5px 0 0;color:var(--mut);font-size:12.5px}
+.desc div{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pbox{margin-top:6px;font-size:12px;color:var(--green);background:var(--pgreen);border-radius:10px;padding:6px 9px}
+.pbox b{font-weight:600}
+.acts{display:flex;flex-direction:column;gap:6px;flex:none;justify-content:center}
+.acts a,.acts button{border:0;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;white-space:nowrap}
+.cp{background:var(--pale);color:var(--blue)}
+.inst{background:var(--ink);color:#fff}
+.empty{padding:26px 4px;color:var(--mut);font-size:13px;text-align:center;grid-column:1/-1}
+footer{padding:0 16px 34px;color:var(--mut);font-size:12px;line-height:1.7}
+.toast{position:fixed;left:0;right:0;bottom:26px;margin:auto;width:max-content;max-width:88%;background:#132d46f2;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .18s}
+.toast.on{opacity:1}
 </style>
-<header><h1>Stash 规则库（自用整合）</h1><p class="sub">个人自用整合：规则与脚本来自 @Nzmgs 等原作者，我只做格式转换与少量自建。点 Stash 复制地址，粘到「覆写 → 添加 → URL」。</p></header>
+</head>
+<body>
+<header>
+  <h1>Stash 规则库（自用整合）</h1>
+  <p class="sub">个人自用整合：规则与脚本来自各原作者，我只做格式转换与少量自建。点「复制」拿地址，粘到 Stash → 覆写 → 添加 → URL。</p>
+  <div class="links">
+    <a href="https://t.me/beiqiu88" target="_blank" rel="noopener">频道 @beiqiu88</a>
+    <a href="https://github.com/BEIBEI1426/qx-to-loon-stash" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/README.md" target="_blank" rel="noopener">说明</a>
+  </div>
+</header>
 
-<div id="fixblock" style="margin:0 16px 14px;background:#fff;border:1px solid #e2e9f2;border-radius:16px;padding:14px">
-  <b style="font-size:15px">修复版签到（推荐）</b>
-  <p style="margin:6px 0 10px;color:#6b7f95;font-size:13px">脚本已修复 httpClient 调用签名。之前装过旧版请先删掉再重装，否则会一直"签到没反应"。</p>
-  <div id="fixlist"></div>
+<section class="pick">
+  <div class="pickhead"><b>推荐先装</b><span>点「安装」直接进 Stash，没反应就用「复制」手动添加</span></div>
+  <div id="features"></div>
+</section>
+
+<div class="bar">
+  <input id="q" type="search" placeholder="搜索：应用名 / 作者 / 功能" autocomplete="off">
+  <div class="chips" id="chips"></div>
 </div>
-<script>
-(function(){
-  var RAW="https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main";
-  var items=[
-    ['壹品仓 · @beiqiu88','每天 8:05 签到 + 领机会 + 抽奖×2','stash/ypc.stoverride'],
-    ['卫岗牛奶 · @Nzmgs','每天 8:12 自动签','stash/weigang.stoverride'],
-    ['小度 去开屏 · @beiqiu88','去掉开屏广告和摇一摇跳转','stash/xiaodu-ad.stoverride'],
-    ['签到面板 · @beiqiu88','Stash 第三方服务页的卡片，点一下执行','stash/panel.stoverride'],
-    ['支付与网银直连 · @beiqiu88','29 条规则，支付类不走代理','stash/payment-direct.stoverride'],
-    ['汤小嘟养成记 · @Xhy333','微盟小程序，每天 07:00 自动互动','stash/tangdaren.stoverride'],
-    ['奶茶先生 · @Nzmgs','美团点餐签到（需解密美团域名）','stash/ncxs.stoverride']
-  ];
-  var box=document.getElementById('fixlist');
-  box.innerHTML=items.map(function(x){
-    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eef2f7">'+
-      '<div style="flex:1;min-width:0"><b style="font-size:14px;display:block">'+x[0]+'</b>'+
-      '<small style="color:#6b7f95;font-size:12px">'+x[1]+'</small></div>'+
-      '<button class="cp" data-url="'+RAW+'/'+x[2]+'" style="border:0;background:#eaf3ff;color:#0a67d0;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600">复制地址</button></div>';
-  }).join('');
-  box.addEventListener('click',function(e){
-    var b=e.target.closest('button.cp'); if(!b) return;
-    navigator.clipboard.writeText(b.dataset.url).then(function(){ b.textContent='已复制'; setTimeout(function(){ b.textContent='复制地址'; },1500); });
-  });
-})();
-</script>
-<div class="chips" id="chips"></div>
-<div id="list"></div>
+<main id="list"></main>
+<footer>
+  共 72 条覆写，本页由 <code>scripts/gen-site.py</code> 按 <code>stash/</code> 目录自动生成，最后更新 2026-12-27。<br>
+  脚本地址带版本号（?vN），覆写更新后在 Stash 覆写页下拉刷新即可。
+</footer>
 <div class="toast" id="toast"></div>
 <script>
-const RAW="https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main";
-const DATA=[{"s":"weigang","n":"卫岗牛奶签到","c":"sign"},{"s":"ncxs","n":"奶茶先生","c":"sign"},{"s":"mlnb","n":"茉莉奶白","c":"sign"},{"s":"teld","n":"特来电签到","c":"sign"},{"s":"heiliao","n":"黑料不打烊净化","c":"ad"},{"s":"alittle","n":"一点点奶茶签到","c":"sign"},{"s":"cmcc-sign","n":"中国移动签到","c":"sign"},{"s":"wetalk","n":"WeTalk 签到与视频奖励","c":"sign"},{"s":"t3cx","n":"T3打车 签到与福气任务","c":"sign"},{"s":"pingme","n":"PingMe 签到+视频奖励","c":"sign"},{"s":"midea","n":"美的服务签到","c":"sign"},{"s":"ymxk","n":"悦马星空 签到","c":"sign"},{"s":"pdddk","n":"拼多多打卡（自动获取 CK）","c":"sign"},{"s":"qqmusic","n":"QQ音乐 签到与金币领奖","c":"sign"},{"s":"cmcc","n":"中国移动 App 净化","c":"ad"},{"s":"xclean","n":"XClean X 网页净化与自动翻译","c":"ad"},{"s":"wxnwhchd","n":"皖小能/芜湖充换电 签到","c":"sign"},{"s":"wytc","n":"芜优停车 签到与积分任务","c":"sign"},{"s":"laoniangjiu","n":"老娘舅中式快餐 签到与积分商城","c":"sign"},{"s":"guoquan","n":"锅圈食汇 签到与积分任务","c":"sign"},{"s":"didi","n":"滴滴出行净化","c":"ad"},{"s":"youtube","n":"YouTube 自动增强","c":"tool"},{"s":"xxcd","n":"星星充电 签到与任务","c":"sign"},{"s":"laichong","n":"莱充 签到与视频任务","c":"sign"},{"s":"nio","n":"蔚来 签到与惊喜商城","c":"sign"},{"s":"hellobike","n":"哈啰净化","c":"ad"},{"s":"pinduoduo","n":"拼多多净化","c":"ad"},{"s":"txvideo","n":"腾讯视频净化","c":"ad"},{"s":"txsports","n":"腾讯体育净化","c":"ad"},{"s":"xhey","n":"今日水印相机广告净化","c":"ad"},{"s":"meituan","n":"美团 App 净化","c":"ad"},{"s":"guazi","n":"瓜子影视净化","c":"ad"},{"s":"hongze","n":"洪泽论坛 签到（多账号）","c":"sign"},{"s":"calshot","n":"CalShot 每日打卡","c":"sign"},{"s":"mixc","n":"一点万象 签到","c":"sign"},{"s":"migu","n":"咪咕视频解锁会员","c":"vip"},{"s":"mgtv","n":"芒果 TV 解锁会员","c":"vip"},{"s":"bili","n":"B站 gRPC 数据包净化","c":"ad"},{"s":"wxmini","n":"小程序净化合集","c":"ad"},{"s":"xzimu","n":"X字幕 无限翻译次数","c":"vip"},{"s":"gyrfalcon","n":"GyrfalconVPN 解锁 VIP 节点","c":"vip"},{"s":"tuhu","n":"途虎养车净化","c":"ad"},{"s":"tieba","n":"百度贴吧净化","c":"ad"},{"s":"t3","n":"T3 出行净化","c":"ad"},{"s":"soul","n":"Soul 净化","c":"ad"},{"s":"smzdm","n":"什么值得买净化","c":"ad"},{"s":"keep","n":"Keep 净化","c":"ad"},{"s":"hupu","n":"虎扑净化","c":"ad"},{"s":"cwkj","n":"畅玩空间 会员解锁","c":"vip"},{"s":"nodeseek","n":"NS论坛 签到","c":"sign"},{"s":"weibo","n":"微博净化","c":"ad"},{"s":"coolapk","n":"酷安全面净化","c":"ad"},{"s":"xterm256","n":"xTerm256 解锁会员","c":"vip"},{"s":"mtb","n":"磨题帮 解锁会员","c":"vip"},{"s":"lbx","n":"老百姓大药房 签到","c":"sign"},{"s":"suileyoo","n":"随乐游 签到","c":"sign"},{"s":"bpzj","n":"表盘专辑 解锁会员","c":"vip"},{"s":"bilibili-rank","n":"B站星榜热播通知","c":"tool"},{"s":"sf","n":"顺丰净化","c":"ad"}];
-const AUTHOR={tieba:'app2smile/rules',tangdaren:'@Xhy333'},CATS={all:'全部',ad:'去广告',sign:'签到',vip:'会员',tool:'工具'};
-let cat='all';
-const chips=document.getElementById('chips'), list=document.getElementById('list'), toast=document.getElementById('toast');
-function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),1800)}
-function render(){
-  const rows=DATA.filter(d=>cat==='all'||d.c===cat);
-  list.innerHTML=rows.map(d=>{
-    const ov=RAW+'/stash/'+d.s+'.stoverride';
-    return '<div class="card"><div class="name"><b>'+d.n+' · '+(AUTHOR[d.s]||'@Nzmgs')+'</b><small>'+d.s+' · '+CATS[d.c]+'</small></div>'+
-      '<div class="acts">'+
-      '<button class="stash" data-url="'+ov+'">Stash</button></div></div>';
-  }).join('');
+const RAW = "https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main";
+const ITEMS = [
+{
+"slug": "wetalk",
+"name": "WeTalk 签到与视频奖励",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:55"
+],
+"params": [
+{
+"t": "视频奖励次数",
+"v": "5"
 }
-chips.innerHTML=Object.entries(CATS).map(([k,v])=>'<button data-c="'+k+'"'+(k==='all'?' class="on"':'')+'>'+v+'</button>').join('');
-chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));render()};
-list.onclick=async e=>{const b=e.target.closest('button.stash');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.url);say('已复制覆写地址')}catch{say('复制失败，长按选择：'+b.dataset.url)}};
-render();
-</script></html>
+],
+"icon": true
+},
+{
+"slug": "ypc",
+"name": "壹品仓每日签到",
+"author": "@beiqiu88",
+"tag": "逆向签名",
+"cat": "sign",
+"desc": [
+"每天 08:05 自动签到 + 领浏览任务机会 + 抽奖；抓到登录态会提醒",
+"首次需打开 App 进签到页一次，脚本自动抓取 token 与设备号",
+"抽奖次数可在覆写「参数」里改（0 = 只签到不抽奖）"
+],
+"params": [
+{
+"t": "签到后抽奖次数",
+"v": "2"
+}
+],
+"icon": false
+},
+{
+"slug": "alittle",
+"name": "一点点奶茶签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:38"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "calshot",
+"name": "CalShot 每日打卡",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:01"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "cmcc-pure",
+"name": "中国移动 净化与签到",
+"author": "@Tag36",
+"tag": "",
+"cat": "sign",
+"desc": [
+"来源 Tag36/Surge（致谢 ccyykk666、ZenmoFeiShi），转换为 Stash",
+"App 全方位去广告 + 每日 8:05 多账号签到",
+"开关在 App 内「我的 → 我的服务 → 净化设置」"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "cmcc-sign",
+"name": "中国移动签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:05"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "guoquan",
+"name": "锅圈食汇 签到与积分任务",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:20"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "hongze",
+"name": "洪泽论坛 签到（多账号）",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 01:08"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "laichong",
+"name": "莱充 签到与视频任务",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:45"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "laoniangjiu",
+"name": "老娘舅中式快餐 签到与积分商城",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每 2 小时 10 分"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "lbx",
+"name": "老百姓大药房 签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 00:01"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "midea",
+"name": "美的服务签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 09:10"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "mixc",
+"name": "一点万象 签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 00:01"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "mlnb",
+"name": "茉莉奶白",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:25、12:25、20:25"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "ncxs",
+"name": "奶茶先生",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 07:35"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "nio",
+"name": "蔚来 签到与惊喜商城",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:40"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "nodeseek",
+"name": "NS论坛 签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 00:01"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "pdddk",
+"name": "拼多多打卡（自动获取 CK）",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:18"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "pingme",
+"name": "PingMe 签到+视频奖励",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:25"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "qqmusic",
+"name": "QQ音乐 签到与金币领奖",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每 5 分钟"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "suileyoo",
+"name": "随乐游 签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 00:01"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "t3cx",
+"name": "T3打车 签到与福气任务",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 09:18"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "tangdaren",
+"name": "汤小嘟养成记",
+"author": "@Xhy333",
+"tag": "",
+"cat": "sign",
+"desc": [
+"来源 Xhy333/QuantumultX，已转换为 Stash 格式",
+"首次进小程序 H5 页面自动抓取 wid + token",
+"定时：每天 07:00 自动互动 / 收猪 / 开盲盒"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "teld",
+"name": "特来电签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:25"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "weigang",
+"name": "卫岗牛奶签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:12"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "wxnwhchd",
+"name": "皖小能/芜湖充换电 签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:35"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "wytc",
+"name": "芜优停车 签到与积分任务",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 09:05"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "xxcd",
+"name": "星星充电 签到与任务",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:50"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "ymxk",
+"name": "悦马星空 签到",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "sign",
+"desc": [
+"签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 08:30"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "xiaodu-ad",
+"name": "小度 去开屏",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "ad",
+"desc": [
+"清空开屏广告接口 flashScreen 的返回列表",
+"广告与摇一摇同源（screenStyle=SHAKE），一并消失"
+],
+"params": [
+{
+"t": "拦截开屏广告",
+"v": "True"
+}
+],
+"icon": false
+},
+{
+"slug": "bili",
+"name": "B站 gRPC 数据包净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "cmcc",
+"name": "中国移动 App 净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "coolapk",
+"name": "酷安全面净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "didi",
+"name": "滴滴出行净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "guazi",
+"name": "瓜子影视净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "heiliao",
+"name": "黑料不打烊净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "hellobike",
+"name": "哈啰净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "hupu",
+"name": "虎扑净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "jdpure",
+"name": "Hey京东 净化",
+"author": "@Hey-sayiwanna",
+"tag": "",
+"cat": "ad",
+"desc": [
+"来源 Hey-sayiwanna/Surge-Modules，按 Surge 模块转换为 Stash 格式",
+"已转换：14 条本地应答(mock)、2 个响应脚本、6 条请求头改写、30 条规则",
+"未转换：8 条复合逻辑规则(AND/PROTOCOL)、1 个设置页 webview 脚本（Stash 无 echo 能力，默认参数生效）"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "keep",
+"name": "Keep 净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "meituan",
+"name": "美团 App 净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "pinduoduo",
+"name": "拼多多净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "sf",
+"name": "顺丰净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "smzdm",
+"name": "什么值得买净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "soul",
+"name": "Soul 净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "t3",
+"name": "T3 出行净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "tieba",
+"name": "百度贴吧净化",
+"author": "@beiqiu88",
+"tag": "app2smile/rules",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "tuhu",
+"name": "途虎养车净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "txsports",
+"name": "腾讯体育净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "txvideo",
+"name": "腾讯视频净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "weibo",
+"name": "微博净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "wxmini",
+"name": "小程序净化合集",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "xclean",
+"name": "XClean X 网页净化与自动翻译",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "xhey",
+"name": "今日水印相机广告净化",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "ad",
+"desc": [
+"去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "bpzj",
+"name": "表盘专辑 解锁会员",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "vip",
+"desc": [
+"会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "cwkj",
+"name": "畅玩空间 会员解锁",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "vip",
+"desc": [
+"会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "gyrfalcon",
+"name": "GyrfalconVPN 解锁 VIP 节点",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "vip",
+"desc": [
+"会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "mgtv",
+"name": "芒果 TV 解锁会员",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "vip",
+"desc": [
+"会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "migu",
+"name": "咪咕视频解锁会员",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "vip",
+"desc": [
+"会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "mtb",
+"name": "磨题帮 解锁会员",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "vip",
+"desc": [
+"会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "xterm256",
+"name": "xTerm256 解锁会员",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "vip",
+"desc": [
+"会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "xzimu",
+"name": "X字幕 无限翻译次数",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "vip",
+"desc": [
+"会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "bilibili-rank",
+"name": "B站星榜热播通知",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "tool",
+"desc": [
+"工具 · 来源 ZenmoFeiShi/Qx · 自动转换",
+"定时：每天 18:00"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "panel",
+"name": "签到面板",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "tool",
+"desc": [
+"点卡片立即执行对应签到，执行结果以通知返回"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "payment-direct",
+"name": "支付与网银直连",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "tool",
+"desc": [
+"让支付宝、微信支付、银联、各大银行网银强制直连，不经代理",
+"优先级高于兜底规则"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "route-mitm",
+"name": "小度 抓包分流",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "tool",
+"desc": [
+"把百度/小度相关域名转发到本机 mitmproxy（192.168.43.163:8080）"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "youtube",
+"name": "YouTube 自动增强",
+"author": "@Nzmgs",
+"tag": "",
+"cat": "tool",
+"desc": [
+"工具 · 来源 ZenmoFeiShi/Qx · 自动转换"
+],
+"params": [],
+"icon": true
+},
+{
+"slug": "zz-bundle-ad",
+"name": "QX 去广告合集",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "bundle",
+"desc": [
+"由 ZenmoFeiShi/Qx 转换，共 23 条"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "zz-bundle-all",
+"name": "QX 规则库 全量合集",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "bundle",
+"desc": [
+"由 ZenmoFeiShi/Qx 转换，共 57 条"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "zz-bundle-sign",
+"name": "QX 签到合集",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "bundle",
+"desc": [
+"由 ZenmoFeiShi/Qx 转换，共 24 条"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "zz-bundle-tool",
+"name": "QX 工具合集",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "bundle",
+"desc": [
+"由 ZenmoFeiShi/Qx 转换，共 2 条"
+],
+"params": [],
+"icon": false
+},
+{
+"slug": "zz-bundle-vip",
+"name": "QX 会员解锁合集",
+"author": "@beiqiu88",
+"tag": "",
+"cat": "bundle",
+"desc": [
+"由 ZenmoFeiShi/Qx 转换，共 8 条"
+],
+"params": [],
+"icon": false
+}
+];
+const FEATURED = ["ypc", "weigang", "xiaodu-ad", "panel", "payment-direct", "tangdaren", "ncxs"];
+const CATS = [["all", "全部"], ["sign", "签到"], ["ad", "去广告"], ["vip", "会员"], ["tool", "工具"], ["bundle", "合集"]];
+</script>
+<script>
+(function () {
+  var list = document.getElementById('list');
+  var chips = document.getElementById('chips');
+  var toast = document.getElementById('toast');
+  var q = document.getElementById('q');
+  var cat = 'all';
+
+  function say(t) {
+    toast.textContent = t;
+    toast.classList.add('on');
+    clearTimeout(say.t);
+    say.t = setTimeout(function () { toast.classList.remove('on'); }, 1800);
+  }
+
+  function urlOf(it) { return RAW + '/stash/' + it.slug + '.stoverride'; }
+  function instOf(it) { return 'stash://install-override?url=' + encodeURIComponent(urlOf(it)); }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function iconOf(it) {
+    var box = el('div', 'ico');
+    if (it.icon) {
+      var img = document.createElement('img');
+      img.src = 'icons/' + it.slug + '.webp';
+      img.alt = '';
+      img.loading = 'lazy';
+      box.appendChild(img);
+    } else {
+      box.textContent = (it.name || '?').trim().charAt(0);
+    }
+    return box;
+  }
+
+  function actions(it) {
+    var acts = el('div', 'acts');
+    var a = el('a', 'inst', '安装');
+    a.href = instOf(it);
+    var b = el('button', 'cp', '复制');
+    b.dataset.url = urlOf(it);
+    acts.appendChild(a);
+    acts.appendChild(b);
+    return acts;
+  }
+
+  function card(it) {
+    var c = el('div', 'card');
+    c.appendChild(iconOf(it));
+    var body = el('div', 'body');
+    var row = el('div', 'row1');
+    row.appendChild(el('b', null, it.name));
+    if (it.author) row.appendChild(el('span', 'au', it.author));
+    if (it.tag) row.appendChild(el('span', 'tag', it.tag));
+    body.appendChild(row);
+    if (it.desc.length) {
+      var d = el('div', 'desc');
+      var line = el('div', null, it.desc.join(' · '));
+      d.appendChild(line);
+      body.appendChild(d);
+    }
+    if (it.params.length) {
+      var p = el('div', 'pbox');
+      var names = it.params.map(function (x) { return x.t + (x.v !== '' ? '（' + x.v + '）' : ''); });
+      p.appendChild(el('b', null, '可调参数 ' + it.params.length + ' 项：'));
+      p.appendChild(document.createTextNode(names.join('、')));
+      body.appendChild(p);
+    }
+    c.appendChild(body);
+    c.appendChild(actions(it));
+    return c;
+  }
+
+  function matches(it, word) {
+    if (!word) return true;
+    var hay = [it.name, it.author, it.tag, it.slug, it.desc.join(' '), (it.params || []).map(function (p) { return p.t; }).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(word) >= 0;
+  }
+
+  function render() {
+    var word = (q.value || '').trim().toLowerCase();
+    var rows = ITEMS.filter(function (it) {
+      return (cat === 'all' || it.cat === cat) && matches(it, word);
+    });
+    list.innerHTML = '';
+    if (!rows.length) {
+      list.appendChild(el('div', 'empty', '没有匹配的规则'));
+      return;
+    }
+    rows.forEach(function (it) { list.appendChild(card(it)); });
+  }
+
+  function renderChips() {
+    chips.innerHTML = '';
+    CATS.forEach(function (c) {
+      var n = c[0] === 'all' ? ITEMS.length : ITEMS.filter(function (i) { return i.cat === c[0]; }).length;
+      var b = el('button', c[0] === cat ? 'on' : '', c[1] + ' ' + n);
+      b.dataset.c = c[0];
+      chips.appendChild(b);
+    });
+  }
+
+  function renderFeatures() {
+    var box = document.getElementById('features');
+    FEATURED.forEach(function (slug) {
+      var it = ITEMS.filter(function (i) { return i.slug === slug; })[0];
+      if (!it) return;
+      var f = el('div', 'feat');
+      f.appendChild(iconOf(it));
+      var t = el('div', 't');
+      t.appendChild(el('b', null, it.name));
+      t.appendChild(el('small', null, it.desc[0] || it.slug));
+      f.appendChild(t);
+      var acts = el('div', 'acts');
+      var a = el('a', 'inst', '安装');
+      a.href = instOf(it);
+      var b = el('button', 'cp', '复制');
+      b.dataset.url = urlOf(it);
+      acts.appendChild(a);
+      acts.appendChild(b);
+      f.appendChild(acts);
+      box.appendChild(f);
+    });
+  }
+
+  function onClick(e) {
+    var cp = e.target.closest('button.cp');
+    if (!cp) return;
+    var url = cp.dataset.url;
+    var done = function () { say('已复制：' + url); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { say('复制失败，长按选择：' + url); });
+    } else {
+      say('复制失败，长按选择：' + url);
+    }
+  }
+
+  chips.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    cat = b.dataset.c;
+    renderChips();
+    render();
+  });
+  document.addEventListener('click', onClick);
+  q.addEventListener('input', render);
+  renderChips();
+  renderFeatures();
+  render();
+})();
+</script>
+</body>
+</html>

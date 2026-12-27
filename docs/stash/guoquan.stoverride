@@ -1,0 +1,33 @@
+name: 锅圈食汇 签到与积分任务 · @Nzmgs
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 08:20
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/guoquan.webp
+category: sign
+version: '2026-12-27'
+date: '2026-12-27'
+http:
+  mitm:
+  - apigw.zzgqsh.com
+  force-http-engine:
+  - apigw.zzgqsh.com
+  script:
+  - name: guoquan
+    match: ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+cron:
+  script:
+  - name: guoquan
+    cron: 20 8 * * *
+    timeout: 60
+script-providers:
+  guoquan:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js?v3
+    interval: 86400

@@ -7,6 +7,13 @@ homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: ad
 version: '2026-12-27'
 date: '2026-12-27'
+arguments-version: 1
+arguments:
+  block_splash:
+    type: switch
+    title: 拦截开屏广告
+    description: 关闭后不处理 flashScreen，恢复小度原有开屏（含摇一摇）
+    default: true
 http:
   mitm:
   - xiaodu.baidu.com
@@ -20,7 +27,8 @@ http:
     require-body: true
     max-size: 2097152
     timeout: 20
+    argument: 'block_splash=${args.block_splash}'
 script-providers:
   xiaodusplash:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-splash.js?v2
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-splash.js?v3
     interval: 86400

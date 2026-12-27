@@ -38,6 +38,16 @@
 })();
 
 /* ================= 壹品仓 每日签到 ================= */
+var YPC_ARG = (typeof $argument !== "undefined" && $argument) ? String($argument) : "";
+function ypcArgInt(name, def, max) {
+  var m = YPC_ARG.match(new RegExp(name + "=(\\d+)"));
+  if (!m) return def;
+  var v = parseInt(m[1], 10);
+  if (isNaN(v) || v < 0) return def;
+  return Math.min(v, max);
+}
+var YPC_DRAW_MAX = ypcArgInt("draw", 2, 3);
+
 var YPC = {
   KEY: 'base64:qC93ZPHeTNxh2SwB/DeOSb0zUwhHWHWHiU61ZDAPvdnOjkOYE=',
   VERSION: '5.13.0',
@@ -243,7 +253,7 @@ function ypcTask() {
 
 /* 依次抽奖，最多 3 次，遇到没有机会就停 */
 function ypcDrawLoop(token, st, lines, tried) {
-  if (tried >= 3) return Promise.resolve();
+  if (tried >= YPC_DRAW_MAX) return Promise.resolve();
   return ypcSend(token, '/activity-service/lottery/start', { id: st.lotteryId || YPC.LOTTERY_ID })
     .then(function (lot) {
       var lc = lot && lot.code;

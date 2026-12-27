@@ -1,0 +1,35 @@
+{
+  "title": "Stash 规则库（自用整合）",
+  "subtitle": "个人自用整合：规则与脚本来自各原作者，我只做格式转换与少量自建。点「复制」拿地址，粘到 Stash → 覆写 → 添加 → URL。",
+  "channel": "https://t.me/beiqiu88",
+  "channelName": "@beiqiu88",
+  "repo": "https://github.com/BEIBEI1426/qx-to-loon-stash",
+  "rawBase": "https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main",
+  "featured": [
+    "ypc",
+    "weigang",
+    "xiaodu-ad",
+    "panel",
+    "payment-direct",
+    "tangdaren",
+    "ncxs"
+  ],
+  "hidden": [
+    "capture-xiaodu",
+    "capture-xiaodu2",
+    "capture-ypc",
+    "capture-ypc2",
+    "capture-ypc3",
+    "cktest",
+    "cron-test",
+    "min-cron",
+    "min-probe",
+    "min-probe2",
+    "notifytest",
+    "probe-qmai",
+    "probe3",
+    "mlnb-inline",
+    "mlnb-ghproxy",
+    "mlnb-now"
+  ]
+}
