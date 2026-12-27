@@ -1,0 +1,13 @@
+name: 家乐园速购 抓包分流 · @beiqiu88
+desc: |-
+  - 把家乐园速购小程序的 subuy.com / qrstuvwxyzab.com 域名转发到本机 mitmproxy（192.168.43.163:8080）
+  - 只在抓包时启用，平时关掉，否则小程序会连不上
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/capture-jiale.webp
+category: tool
+version: '2026-12-28'
+date: '2026-12-28'
+rules:
+- DOMAIN-SUFFIX,subuy.com,mitmproxy
+- DOMAIN-SUFFIX,qrstuvwxyzab.com,mitmproxy

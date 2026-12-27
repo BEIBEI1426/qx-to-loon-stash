@@ -59,6 +59,7 @@ LETTERS = {
     'route-mitm': ('抓', '#FF9F0A'),
     'checkin-hub': ('览', '#5E5CE6'),
     'capture-commacube': ('逗', '#FF375F'),
+    'capture-jiale': ('家', '#FF6B35'),
     'dhlf': ('逗', '#FF7A45'),
     'wxmini': ('小', '#32ADE6'),
     'xclean': ('X', '#8E8E93'),
