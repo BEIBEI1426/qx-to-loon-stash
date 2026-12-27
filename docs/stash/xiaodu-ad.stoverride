@@ -25,5 +25,5 @@ http:
             timeout: 20
 script-providers:
     xiaoduclean:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-clean.js?v2
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-clean.js?v3
         interval: 86400
