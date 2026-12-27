@@ -1,4 +1,4 @@
-name: '最小测试 探针 v2 · @beibei_88'
+name: '最小测试 探针 v2 · @beiqiu88'
 category: sign
 desc: |-
     - 命中会往请求头写入 x-probe-hit，用它在 Stash 里验证脚本是否真的执行

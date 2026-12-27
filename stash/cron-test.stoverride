@@ -1,4 +1,4 @@
-name: 'cron 存活测试 · @beibei_88'
+name: 'cron 存活测试 · @beiqiu88'
 category: sign
 desc: |-
     - 每小时整点弹一条通知，收到就说明 Stash 的 cron 正常工作
