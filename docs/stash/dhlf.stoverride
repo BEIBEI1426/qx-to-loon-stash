@@ -1,0 +1,30 @@
+name: 逗号立方 签到 · @beiqiu88
+desc: |-
+  - 每天 08:50 自动签到，顺手报当前积分；接口无签名，只要 token
+  - 首次需打开「逗号立方」小程序进一次签到页，脚本自动抓 token
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+category: sign
+version: '2026-12-28'
+date: '2026-12-28'
+http:
+  mitm:
+  - '*.commacube.com'
+  - commacube.com
+  script:
+  - name: dhlf
+    match: ^https:\/\/[a-z0-9-]+\.commacube\.com\/api\/
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 1048576
+    timeout: 20
+cron:
+  script:
+  - name: dhlf
+    cron: 50 8 * * *
+    timeout: 60
+script-providers:
+  dhlf:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/dhlf.js?v2
+    interval: 86400
