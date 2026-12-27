@@ -1,29 +1,22 @@
-name: '小度 去开屏/推广 · @beiqiu88 · 逆向接口'
+name: '小度 去开屏 · @beiqiu88'
 category: ad
 desc: |-
-    - 清空开屏广告（含摇一摇）
-    - 关闭会员推广横幅 vipCenterEntry（小度看家等页面的白金年卡卡片）
+    - 清空开屏广告接口 flashScreen 的返回列表
+    - 广告与摇一摇同源（screenStyle=SHAKE），一并消失
 http:
     mitm:
         - 'xiaodu.baidu.com'
     force-http-engine:
         - 'xiaodu.baidu.com'
     script:
-        -   name: xiaoduclean
+        -   name: xiaodusplash
             match: '^https://xiaodu\.baidu\.com/xiaoduapp/v1/index/index/flashScreen'
             type: response
             engine: auto
             require-body: true
             max-size: 2097152
             timeout: 20
-        -   name: xiaoduclean
-            match: '^https://xiaodu\.baidu\.com/appserver/gateway/app/v1'
-            type: response
-            engine: auto
-            require-body: true
-            max-size: 4194304
-            timeout: 20
 script-providers:
-    xiaoduclean:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-clean.js?v4
+    xiaodusplash:
+        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-splash.js?v2
         interval: 86400
