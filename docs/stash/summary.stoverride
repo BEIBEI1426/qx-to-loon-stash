@@ -6,8 +6,8 @@ author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 icon: https://beibei1426.github.io/qx-to-loon-stash/icons/summary.webp
 category: tool
-version: '2026-12-27'
-date: '2026-12-27'
+version: '2026-12-28'
+date: '2026-12-28'
 http:
   mitm:
   - 1.1.1.1

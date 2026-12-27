@@ -29,7 +29,7 @@ STASH_DIR = os.path.join(ROOT, 'stash')
 ICON_DIR = os.path.join(ROOT, 'docs', 'icons')
 ICON_BASE = 'https://beibei1426.github.io/qx-to-loon-stash/icons'
 RAW_BASE = 'https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main'
-TODAY = '2026-12-27'
+TODAY = '2026-12-28'
 AUTHOR = '@beiqiu88'
 HOMEPAGE = 'https://github.com/BEIBEI1426/qx-to-loon-stash'
 
@@ -55,6 +55,7 @@ CONTENT = {
     ('app', 'newmixc'): ('newmixc', '一点万象', 'sign'),
     ('app', 'nodeseek'): ('nodeseek-pc', 'NodeSeek', 'sign'),
     ('app', 'pan1'): ('pan1', '123社区', 'sign'),
+    ('app', 'pinduoduo'): ('pinduoduo-pc', '拼多多', 'sign'),
     ('app', 'qqmusic'): ('qqmusic-pc', 'QQ 音乐', 'sign'),
     ('app', 'sfexpress'): ('sfexpress', '顺丰速运', 'sign'),
     ('app', 'sgcc'): ('sgcc', '网上国网', 'sign'),
