@@ -180,7 +180,7 @@ if (typeof $request !== 'undefined' && $request) {
   (function () {
     var ARG = (typeof $argument !== 'undefined' && $argument) ? String($argument) : '';
     var mRank = ARG.match(/rank=(\d+)/);
-    var RANK_SCORE = mRank ? Number(mRank[1]) : 7;
+    var RANK_SCORE = mRank ? Number(mRank[1]) : 0; // 排行榜无实际权益，默认不加
     var token = rd(KEY_TOKEN);
     if (!token) {
       say('逗号立方', '🚫 缺少 token', '打开「逗号立方」小程序，进签到页一次即可');
