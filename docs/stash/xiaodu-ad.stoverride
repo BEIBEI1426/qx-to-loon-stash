@@ -1,22 +1,26 @@
-name: '小度 去开屏 · @beiqiu88'
+name: 小度 去开屏 · @beiqiu88
+desc: '- 清空开屏广告接口 flashScreen 的返回列表
+
+  - 广告与摇一摇同源（screenStyle=SHAKE），一并消失'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: ad
-desc: |-
-    - 清空开屏广告接口 flashScreen 的返回列表
-    - 广告与摇一摇同源（screenStyle=SHAKE），一并消失
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - 'xiaodu.baidu.com'
-    force-http-engine:
-        - 'xiaodu.baidu.com'
-    script:
-        -   name: xiaodusplash
-            match: '^https://xiaodu\.baidu\.com/xiaoduapp/v1/index/index/flashScreen'
-            type: response
-            engine: auto
-            require-body: true
-            max-size: 2097152
-            timeout: 20
+  mitm:
+  - xiaodu.baidu.com
+  force-http-engine:
+  - xiaodu.baidu.com
+  script:
+  - name: xiaodusplash
+    match: ^https://xiaodu\.baidu\.com/xiaoduapp/v1/index/index/flashScreen
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 20
 script-providers:
-    xiaodusplash:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-splash.js?v2
-        interval: 86400
+  xiaodusplash:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xiaodu-splash.js?v2
+    interval: 86400

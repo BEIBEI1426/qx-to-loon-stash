@@ -1,25 +1,29 @@
-name: '抓包 壹品仓 · @beiqiu88'
+name: 抓包 壹品仓 · @beiqiu88
+desc: '- 临时用：把签到请求体编码进请求头，便于读取
+
+  - 抓完就删掉'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: tool
-desc: |-
-    - 临时用：把签到请求体编码进请求头，便于读取
-    - 抓完就删掉
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - '*.shanghaicang.com.cn'
-        - 'shanghaicang.com.cn'
-    force-http-engine:
-        - 'ypc-services.shanghaicang.com.cn'
-        - 'ypch5.shanghaicang.com.cn'
-        - 'api.shanghaicang.com.cn'
-    script:
-        -   name: cap2
-            match: '^https?://ypc-services\.shanghaicang\.com\.cn/activity-service/sign-in/'
-            type: request
-            engine: auto
-            require-body: true
-            max-size: 1048576
-            timeout: 20
+  mitm:
+  - '*.shanghaicang.com.cn'
+  - shanghaicang.com.cn
+  force-http-engine:
+  - ypc-services.shanghaicang.com.cn
+  - ypch5.shanghaicang.com.cn
+  - api.shanghaicang.com.cn
+  script:
+  - name: cap2
+    match: ^https?://ypc-services\.shanghaicang\.com\.cn/activity-service/sign-in/
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 1048576
+    timeout: 20
 script-providers:
-    cap2:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v1
-        interval: 86400
+  cap2:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cap2.js?v1
+    interval: 86400

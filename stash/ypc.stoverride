@@ -1,29 +1,33 @@
-name: '壹品仓每日签到 · @beiqiu88 · 逆向签名'
+name: 壹品仓每日签到 · @beiqiu88 · 逆向签名
+desc: '- 每天 08:05 自动签到 + 领浏览任务机会 + 抽奖；抓到登录态会提醒
+
+  - 首次需打开 App 进签到页一次，脚本自动抓取 token 与设备号'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign
-desc: |-
-    - 每天 08:05 自动签到 + 领浏览任务机会 + 抽奖；抓到登录态会提醒
-    - 首次需打开 App 进签到页一次，脚本自动抓取 token 与设备号
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - '*.shanghaicang.com.cn'
-        - 'shanghaicang.com.cn'
-    force-http-engine:
-        - 'ypc-services.shanghaicang.com.cn'
-        - 'ypch5.shanghaicang.com.cn'
-    script:
-        -   name: ypc
-            match: '^https?://ypc-services\.shanghaicang\.com\.cn/'
-            type: request
-            engine: auto
-            require-body: true
-            max-size: 1048576
-            timeout: 20
+  mitm:
+  - '*.shanghaicang.com.cn'
+  - shanghaicang.com.cn
+  force-http-engine:
+  - ypc-services.shanghaicang.com.cn
+  - ypch5.shanghaicang.com.cn
+  script:
+  - name: ypc
+    match: ^https?://ypc-services\.shanghaicang\.com\.cn/
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 1048576
+    timeout: 20
 cron:
-    script:
-        -   name: ypc
-            cron: '5 8 * * *'
-            timeout: 60
+  script:
+  - name: ypc
+    cron: 5 8 * * *
+    timeout: 60
 script-providers:
-    ypc:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v5
-        interval: 86400
+  ypc:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v5
+    interval: 86400

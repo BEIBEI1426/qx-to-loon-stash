@@ -1,8 +1,12 @@
 name: QX 签到合集
-category: bundle
 desc: '|-
 
   - 由 ZenmoFeiShi/Qx 转换，共 24 条'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+category: bundle
+version: '2026-12-27'
+date: '2026-12-27'
 http:
   mitm:
   - crmapi.alittle-group.cn

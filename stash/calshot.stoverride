@@ -1,28 +1,33 @@
-name: 'CalShot 每日打卡 · @Nzmgs'
+name: CalShot 每日打卡 · @Nzmgs
+desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+  - 定时：每天 08:01'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/calshot.webp
 category: sign
-desc: |-
-    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-    - 定时：每天 08:01
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - 'calshotapi.sdtsdt.net'
-    force-http-engine:
-        - 'calshotapi.sdtsdt.net'
-    script:
-        -   name: calshot
-            match: '^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)'
-            type: request
-            engine: auto
-            require-body: false
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
+  mitm:
+  - calshotapi.sdtsdt.net
+  force-http-engine:
+  - calshotapi.sdtsdt.net
+  script:
+  - name: calshot
+    match: ^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
 cron:
-    script:
-        -   name: calshot
-            cron: '1 8 * * *'
-            timeout: 60
+  script:
+  - name: calshot
+    cron: 1 8 * * *
+    timeout: 60
 script-providers:
-    calshot:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js?v3
-        interval: 86400
+  calshot:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js?v3
+    interval: 86400

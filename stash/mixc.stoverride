@@ -1,28 +1,33 @@
-name: '一点万象 签到 · @Nzmgs'
+name: 一点万象 签到 · @Nzmgs
+desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+  - 定时：每天 00:01'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/mixc.webp
 category: sign
-desc: |-
-    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-    - 定时：每天 00:01
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - 'app.mixcapp.com'
-    force-http-engine:
-        - 'app.mixcapp.com'
-    script:
-        -   name: mixc
-            match: '^https?:\/\/app\.mixcapp\.com\/mixc\/gateway'
-            type: request
-            engine: auto
-            require-body: true
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
+  mitm:
+  - app.mixcapp.com
+  force-http-engine:
+  - app.mixcapp.com
+  script:
+  - name: mixc
+    match: ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
 cron:
-    script:
-        -   name: mixc
-            cron: '1 0 * * *'
-            timeout: 60
+  script:
+  - name: mixc
+    cron: 1 0 * * *
+    timeout: 60
 script-providers:
-    mixc:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js?v3
-        interval: 86400
+  mixc:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js?v3
+    interval: 86400

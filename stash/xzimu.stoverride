@@ -1,48 +1,52 @@
-name: 'X字幕 无限翻译次数 · @Nzmgs'
+name: X字幕 无限翻译次数 · @Nzmgs
+desc: '- 会员 · 来源 ZenmoFeiShi/Qx · 自动转换'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/xzimu.webp
 category: vip
-desc: |-
-    - 会员 · 来源 ZenmoFeiShi/Qx · 自动转换
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - 'apps.tltgame.com'
-        - '47.251.39.178'
-    force-http-engine:
-        - 'apps.tltgame.com'
-        - '47.251.39.178'
-    script:
-        -   name: xzimu
-            match: '^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus'
-            type: response
-            engine: auto
-            require-body: true
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
-        -   name: xzimu
-            match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
-            type: request
-            engine: auto
-            require-body: true
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
-        -   name: xzimu
-            match: '^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post'
-            type: response
-            engine: auto
-            require-body: true
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
-        -   name: xzimu
-            match: '^http:\/\/47\.251\.39\.178:18080\/task\/runSegment'
-            type: request
-            engine: auto
-            require-body: true
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
+  mitm:
+  - apps.tltgame.com
+  - 47.251.39.178
+  force-http-engine:
+  - apps.tltgame.com
+  - 47.251.39.178
+  script:
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: xzimu
+    match: ^http:\/\/47\.251\.39\.178:18080\/task\/runSegment
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
 script-providers:
-    xzimu:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js?v3
-        interval: 86400
+  xzimu:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js?v3
+    interval: 86400

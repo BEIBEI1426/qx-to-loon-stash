@@ -1,50 +1,54 @@
-name: '签到面板 · @beiqiu88'
-category: tool
+name: 签到面板 · @beiqiu88
 desc: 点卡片立即执行对应签到，执行结果以通知返回
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+category: tool
+version: '2026-12-27'
+date: '2026-12-27'
 tiles:
-    - name: ypc-panel
-      interval: 3600
-      title: '壹品仓'
-      content: '点一下：签到+领机会+抽奖'
-      icon: 'cart.fill'
-      backgroundColor: '#0A84FF'
-    - name: mlnb-panel
-      interval: 3600
-      title: '茉莉奶白'
-      content: '点一下：签到'
-      icon: 'cup.and.saucer.fill'
-      backgroundColor: '#34C759'
-    - name: cmcc-panel
-      interval: 3600
-      title: '中国移动'
-      content: '点一下：签到'
-      icon: 'phone.fill'
-      backgroundColor: '#FF9F0A'
-    - name: tangdaren-panel
-      interval: 3600
-      title: '汤小嘟'
-      content: '点一下：互动/收猪/盲盒'
-      icon: 'gift.fill'
-      backgroundColor: '#BF5AF2'
-    - name: weigang-panel
-      interval: 3600
-      title: '卫岗牛奶'
-      content: '点一下：签到'
-      icon: 'drop.fill'
-      backgroundColor: '#64D2FF'
+- name: ypc-panel
+  interval: 3600
+  title: 壹品仓
+  content: 点一下：签到+领机会+抽奖
+  icon: cart.fill
+  backgroundColor: '#0A84FF'
+- name: mlnb-panel
+  interval: 3600
+  title: 茉莉奶白
+  content: 点一下：签到
+  icon: cup.and.saucer.fill
+  backgroundColor: '#34C759'
+- name: cmcc-panel
+  interval: 3600
+  title: 中国移动
+  content: 点一下：签到
+  icon: phone.fill
+  backgroundColor: '#FF9F0A'
+- name: tangdaren-panel
+  interval: 3600
+  title: 汤小嘟
+  content: 点一下：互动/收猪/盲盒
+  icon: gift.fill
+  backgroundColor: '#BF5AF2'
+- name: weigang-panel
+  interval: 3600
+  title: 卫岗牛奶
+  content: 点一下：签到
+  icon: drop.fill
+  backgroundColor: '#64D2FF'
 script-providers:
-    ypc-panel:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v5
-        interval: 86400
-    mlnb-panel:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb-inline2.js
-        interval: 86400
-    cmcc-panel:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-inline.js
-        interval: 86400
-    tangdaren-panel:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Tangdaren.js?v1
-        interval: 86400
-    weigang-panel:
-        url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v3
-        interval: 86400
+  ypc-panel:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v5
+    interval: 86400
+  mlnb-panel:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb-inline2.js
+    interval: 86400
+  cmcc-panel:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-inline.js
+    interval: 86400
+  tangdaren-panel:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Tangdaren.js?v1
+    interval: 86400
+  weigang-panel:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v3
+    interval: 86400

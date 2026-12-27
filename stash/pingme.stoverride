@@ -1,36 +1,41 @@
-name: 'PingMe 签到+视频奖励 · @Nzmgs'
+name: PingMe 签到+视频奖励 · @Nzmgs
+desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+  - 定时：每天 08:25'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/pingme.webp
 category: sign
-desc: |-
-    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-    - 定时：每天 08:25
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - 'api.pingmeapp.net'
-    force-http-engine:
-        - 'api.pingmeapp.net'
-    script:
-        -   name: pingme
-            match: '^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
-            type: request
-            engine: auto
-            require-body: false
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
-        -   name: pingme
-            match: '^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode'
-            type: response
-            engine: auto
-            require-body: true
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
+  mitm:
+  - api.pingmeapp.net
+  force-http-engine:
+  - api.pingmeapp.net
+  script:
+  - name: pingme
+    match: ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: pingme
+    match: ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
 cron:
-    script:
-        -   name: pingme
-            cron: '25 8 * * *'
-            timeout: 60
+  script:
+  - name: pingme
+    cron: 25 8 * * *
+    timeout: 60
 script-providers:
-    pingme:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js?v3
-        interval: 86400
+  pingme:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js?v3
+    interval: 86400

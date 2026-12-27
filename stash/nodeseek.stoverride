@@ -1,28 +1,32 @@
-name: 'NS论坛 签到 · @Nzmgs'
+name: NS论坛 签到 · @Nzmgs
+desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+  - 定时：每天 00:01'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign
-desc: |-
-    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-    - 定时：每天 00:01
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - 'www.nodeseek.com'
-    force-http-engine:
-        - 'www.nodeseek.com'
-    script:
-        -   name: nodeseek
-            match: '^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$'
-            type: request
-            engine: auto
-            require-body: false
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
+  mitm:
+  - www.nodeseek.com
+  force-http-engine:
+  - www.nodeseek.com
+  script:
+  - name: nodeseek
+    match: ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
 cron:
-    script:
-        -   name: nodeseek
-            cron: '1 0 * * *'
-            timeout: 60
+  script:
+  - name: nodeseek
+    cron: 1 0 * * *
+    timeout: 60
 script-providers:
-    nodeseek:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js?v3
-        interval: 86400
+  nodeseek:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js?v3
+    interval: 86400

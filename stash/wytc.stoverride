@@ -1,36 +1,41 @@
-name: '芜优停车 签到与积分任务 · @Nzmgs'
+name: 芜优停车 签到与积分任务 · @Nzmgs
+desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+
+  - 定时：每天 09:05'
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/wytc.webp
 category: sign
-desc: |-
-    - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-    - 定时：每天 09:05
+version: '2026-12-27'
+date: '2026-12-27'
 http:
-    mitm:
-        - 'parking.whcsbc.com'
-    force-http-engine:
-        - 'parking.whcsbc.com'
-    script:
-        -   name: wytc
-            match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/'
-            type: request
-            engine: auto
-            require-body: false
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
-        -   name: wytc
-            match: '^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*'
-            type: response
-            engine: auto
-            require-body: true
-            max-size: 2097152
-            timeout: 60
-            binary-mode: false
+  mitm:
+  - parking.whcsbc.com
+  force-http-engine:
+  - parking.whcsbc.com
+  script:
+  - name: wytc
+    match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wytc
+    match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
 cron:
-    script:
-        -   name: wytc
-            cron: '5 9 * * *'
-            timeout: 60
+  script:
+  - name: wytc
+    cron: 5 9 * * *
+    timeout: 60
 script-providers:
-    wytc:
-        url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v3
-        interval: 86400
+  wytc:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v3
+    interval: 86400

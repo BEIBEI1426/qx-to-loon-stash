@@ -1,0 +1,44 @@
+name: validate-overrides
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'stash/**'
+      - 'docs/stash/**'
+      - 'scripts/**'
+      - '.github/workflows/validate.yml'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate override structure
+        run: python scripts/check_overrides.py
+
+  providers:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Check provider URLs are reachable
+        run: python scripts/check_overrides.py --network
