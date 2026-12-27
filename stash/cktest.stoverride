@@ -1,4 +1,4 @@
-name: 'CK 链路测试 · 自建'
+name: 'CK 链路测试 · @beibei_88'
 category: sign
 desc: |-
     - 请求阶段抓 qm-user-token 存本地，cron 每分钟把存储长度发到 ?cklen=

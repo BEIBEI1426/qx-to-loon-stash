@@ -1,4 +1,4 @@
-name: '探针 webapi.qmai.cn · 自建'
+name: '探针 webapi.qmai.cn · @beibei_88'
 category: sign
 desc: |-
     - 仅用于确认 Stash 是否拦到了 webapi.qmai.cn 的请求，验证完请删除

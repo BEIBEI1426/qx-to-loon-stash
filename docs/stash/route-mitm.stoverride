@@ -1,4 +1,4 @@
-name: '小度 抓包分流 · 自建'
+name: '小度 抓包分流 · @beibei_88'
 category: tool
 desc: 把百度/小度相关域名转发到本机 mitmproxy（192.168.43.163:8080）
 rules:
