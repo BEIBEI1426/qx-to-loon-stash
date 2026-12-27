@@ -1,6 +1,8 @@
-# qx-to-stash
+# qx-to-stash（自用整合）
 
-把 ZenmoFeiShi/Qx 的 Quantumult X 规则（59 条）转换成 **Stash 覆写**，并附带 QX 脚本 API 的兼容层。
+个人自用整合：把 ZenmoFeiShi/Qx 的 Quantumult X 规则（59 条）转换成 **Stash 覆写**，并附带 QX 脚本 API 的兼容层。
+
+> 本仓库是个人自用整理，非上述任何项目的官方仓库；转载或使用请保留原作者信息。
 
 - 规则、脚本、思路全部来自原作者 **怎么肥事（TG @Nzmgs / GitHub ZenmoFeiShi）**，本仓库只做格式转换与 API 适配，没有改动规则的实际行为。
 - 贴吧相关脚本来自 app2smile/rules；汤小嘟来自 Xhy333/QuantumultX。
@@ -27,8 +29,6 @@ Stash → 覆写 → 右上角 + → 粘贴地址 → 保存 → 启用。
 | 小度 去开屏/推广 | stash/xiaodu-ad.stoverride |
 | 签到面板 | stash/panel.stoverride |
 | 支付与网银直连 | stash/payment-direct.stoverride |
-| 茉莉奶白（打开即签） | stash/mlnb-inline2.stoverride |
-| 中国移动（打开即签） | stash/cmcc-inline.stoverride |
 | 汤小嘟养成记 | stash/tangdaren.stoverride |
 
 脚本地址带版本号（?vN），改动后在 Stash 覆写页下拉刷新即可。
