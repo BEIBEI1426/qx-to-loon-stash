@@ -1,5 +1,8 @@
 name: TG Notify
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -11,50 +14,81 @@ jobs:
       - name: Send to Telegram channel
         env:
           BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COMMITS: ${{ toJson(github.event.commits) }}
           PUSHER: ${{ github.event.pusher.name }}
           BRANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
         run: |
+          export COMPARE_FILE="${RUNNER_TEMP}/compare.json"
+          curl -sS -f -m 20 \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${REPO}/compare/${BEFORE}...${AFTER}" \
+            -o "${COMPARE_FILE}" || echo '{}' > "${COMPARE_FILE}"
+
           MSG=$(python3 - <<'PY'
           import json, os
 
-          REPO = 'https://github.com/BEIBEI1426/qx-to-loon-stash'
-          MAX_COMMITS = 5
-          MAX_FILES = 6
-          LIMIT = 3700
+          REPO = os.environ.get('REPO') or 'BEIBEI1426/qx-to-loon-stash'
+          REPO_URL = 'https://github.com/' + REPO
+          NAME = REPO.split('/')[-1]
+          MAX_COMMITS, MAX_FILES, LIMIT = 5, 10, 3700
 
-          commits = json.loads(os.environ.get('COMMITS') or '[]')
-          pusher = (os.environ.get('PUSHER') or '').strip()
+          def load_env(name):
+              try:
+                  return json.loads(os.environ.get(name) or 'null')
+              except Exception:
+                  return None
+
+          cmp_data = {}
+          path = os.environ.get('COMPARE_FILE')
+          if path and os.path.exists(path):
+              try:
+                  with open(path, encoding='utf-8') as fh:
+                      cmp_data = json.load(fh) or {}
+              except Exception:
+                  cmp_data = {}
+
+          commits = cmp_data.get('commits') or load_env('COMMITS') or []
+          files = cmp_data.get('files') or []
+          pusher = (os.environ.get('PUSHER') or '').strip() or '未知'
           branch = (os.environ.get('BRANCH') or 'main').strip()
 
-          lines = ['🔄 qx-to-loon-stash 更新了', '👤 %s → %s' % (pusher or '未知', branch), '']
+          lines = ['🔄 %s 更新了' % NAME, '👤 %s → %s' % (pusher, branch), '']
 
-          if not commits:
-              lines.append('（没有提交明细）')
-          else:
+          if commits:
               for c in commits[:MAX_COMMITS]:
-                  sha = (c.get('id') or '')[:7]
-                  raw = (c.get('message') or '').strip().splitlines()
-                  lines.append('%s %s' % (sha, raw[0] if raw else '(no message)'))
-                  files = []
-                  for mark, key in (('+', 'added'), ('~', 'modified'), ('-', 'removed')):
-                      for f in (c.get(key) or []):
-                          files.append('%s %s' % (mark, f))
-                  for f in files[:MAX_FILES]:
-                      lines.append('   ' + f)
-                  if len(files) > MAX_FILES:
-                      lines.append('   …还有 %d 个文件' % (len(files) - MAX_FILES))
-                  if not files:
-                      lines.append('   （无文件变更）')
-                  lines.append('')
+                  sha = (c.get('sha') or c.get('id') or '')[:7]
+                  body = c.get('message')
+                  if body is None and isinstance(c.get('commit'), dict):
+                      body = c['commit'].get('message')
+                  head = (body or '').strip().splitlines()
+                  lines.append('%s %s' % (sha, head[0] if head else '(no message)'))
               if len(commits) > MAX_COMMITS:
                   lines.append('…共 %d 个提交，只显示前 %d 个' % (len(commits), MAX_COMMITS))
-                  lines.append('')
+          else:
+              lines.append('（没有提交明细）')
+          lines.append('')
+
+          marks = {'added': '+', 'modified': '~', 'removed': '-', 'renamed': '→'}
+          if files:
+              for f in files[:MAX_FILES]:
+                  stat = ''
+                  if f.get('additions') is not None or f.get('deletions') is not None:
+                      stat = '  +%s -%s' % (f.get('additions') or 0, f.get('deletions') or 0)
+                  lines.append('   %s %s%s' % (marks.get(f.get('status'), '?'), f.get('filename') or '', stat))
+              if len(files) > MAX_FILES:
+                  lines.append('   …还有 %d 个文件' % (len(files) - MAX_FILES))
+          else:
+              lines.append('   （无文件变更）')
 
           msg = '\n'.join(lines).rstrip()
           if len(msg) > LIMIT:
               msg = msg[:LIMIT].rstrip() + '\n…'
-          print(msg + '\n' + REPO)
+          print(msg + '\n' + REPO_URL)
           PY
           )
           echo "$MSG"
