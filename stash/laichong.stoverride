@@ -28,5 +28,5 @@ cron:
     timeout: 60
 script-providers:
   laichong:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js?v4
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js?v5
     interval: 86400

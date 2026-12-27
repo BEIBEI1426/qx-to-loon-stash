@@ -48,5 +48,5 @@ cron:
     argument: 'draw=${args.draw}'
 script-providers:
   ypc:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v7
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v8
     interval: 86400

@@ -29,5 +29,5 @@ cron:
     timeout: 60
 script-providers:
   calshot:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js?v4
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js?v5
     interval: 86400

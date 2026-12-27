@@ -1708,7 +1708,7 @@ rules:
 - DOMAIN-SUFFIX,biz.weibo.com,REJECT
 script-providers:
   alittle:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/alittle_sign.js?v3
     interval: 86400
   bili:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/bili_view_ad.js
@@ -1720,10 +1720,10 @@ script-providers:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/BPZJ.js
     interval: 86400
   calshot:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js?v3
     interval: 86400
   cmcc-sign:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc_sign.js?v3
     interval: 86400
   cmcc:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-ad-clean.js
@@ -1732,7 +1732,7 @@ script-providers:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/TilingSales_getNav.js
     interval: 86400
   guoquan:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js?v3
     interval: 86400
   gyrfalcon:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/gyrfalcon_unlock.js
@@ -1744,16 +1744,16 @@ script-providers:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/easybike-ad.js
     interval: 86400
   hongze:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hongze.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hongze.js?v3
     interval: 86400
   laichong:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js?v3
     interval: 86400
   laoniangjiu:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/laoniangjiu.js?v3
     interval: 86400
   lbx:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LKXDYF.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LKXDYF.js?v3
     interval: 86400
   meituan:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MT.js
@@ -1762,46 +1762,46 @@ script-providers:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mgtv_vip.js
     interval: 86400
   midea:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js?v3
     interval: 86400
   migu:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/migu_vip.js
     interval: 86400
   mixc:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js?v3
     interval: 86400
   mlnb:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb.js?v3
     interval: 86400
   mtb:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MTB.js
     interval: 86400
   nio:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js?v3
     interval: 86400
   nodeseek:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js?v3
     interval: 86400
   pdddk:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js?v3
     interval: 86400
   pinduoduo:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Pinduoduo.js
     interval: 86400
   pingme:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js?v3
     interval: 86400
   qqmusic:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/qqmusic.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/qqmusic.js?v3
     interval: 86400
   suileyoo:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js?v3
     interval: 86400
   t3cx:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js?v3
     interval: 86400
   teld:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js?v3
     interval: 86400
   tieba:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/tieba-json.js
@@ -1816,16 +1816,16 @@ script-providers:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Txvideoad.js
     interval: 86400
   wetalk:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js?v3
     interval: 86400
   wxmini:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/MeiTuanNoAd.js
     interval: 86400
   wxnwhchd:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wxnwhchd.js?v3
     interval: 86400
   wytc:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v3
     interval: 86400
   xclean:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XClean.js
@@ -1834,13 +1834,13 @@ script-providers:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xhey-ad-clean.js
     interval: 86400
   xxcd:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js?v3
     interval: 86400
   xzimu:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xzimu-unlock.js
     interval: 86400
   ymxk:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js?v3
     interval: 86400
   youtube:
     url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/yt-auto-header.js

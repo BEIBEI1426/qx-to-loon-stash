@@ -25,5 +25,5 @@ http:
     require-body: false
 script-providers:
   mlnbinline:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb-inline.js?v2
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb-inline.js?v3
     interval: 86400

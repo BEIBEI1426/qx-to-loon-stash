@@ -1,0 +1,26 @@
+name: 抓取总览 · @beiqiu88
+desc: |-
+  - 一页看完所有签到脚本：有没有抓到登录态、什么时候抓的、最近一次签到结果
+  - 打开 http://1.1.1.1/checkin/hub ；加 ?format=json 返回同一份数据
+  - 数据来自各脚本写进 checkin_registry 的登记，装没装对应覆写一目了然
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+category: tool
+version: '2026-12-27'
+date: '2026-12-27'
+http:
+  mitm:
+  - 1.1.1.1
+  - one.one.one.one
+  script:
+  - name: checkin-hub
+    match: ^https?://(1\.1\.1\.1|one\.one\.one\.one)/checkin/(hub|cookies)(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 10
+script-providers:
+  checkin-hub:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/checkin-hub.js?v1
+    interval: 86400

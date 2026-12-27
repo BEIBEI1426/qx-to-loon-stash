@@ -68,7 +68,10 @@
     var txt = String(s || "") + " " + String(b || "");
     register();
     // 抓 Cookie/凭证 的提示不算签到结果
-    if (/获取成功|已获取|已保存|参数获取|抓取成功|已抓到/.test(txt)) return;
+    if (/获取成功|已获取|已保存|参数获取|抓取成功|已抓到|已捕获/.test(txt)) {
+      wr(String(now), KEY + "_ck"); // 抓取时间，抓取总览页用
+      return;
+    }
     var state = "ok";
     if (/失效|过期|重新抓|重新获取|未获取|缺少/.test(txt)) state = "cookie";
     else if (/❌|失败|异常|错误/.test(txt)) state = "fail";

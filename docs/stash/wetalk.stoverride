@@ -58,5 +58,5 @@ cron:
     argument: 'video=${args.video}'
 script-providers:
   wetalk:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js?v5
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js?v6
     interval: 86400
