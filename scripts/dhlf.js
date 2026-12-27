@@ -105,6 +105,45 @@ function fetchJSON(url) {
   });
 }
 
+function postJSON(url, obj) {
+  var body = JSON.stringify(obj);
+  return new Promise(function (resolve, reject) {
+    var headers = { 'User-Agent': UA, 'Referer': REF, 'Content-Type': 'application/json', 'Accept': 'application/json' };
+    var handle = function (err, resp, data) {
+      if (err) return reject(String(err));
+      try { resolve(JSON.parse(data)); } catch (e) { reject('返回不是 JSON: ' + String(data).slice(0, 120)); }
+    };
+    try {
+      if (typeof $task !== 'undefined' && $task.fetch) {
+        $task.fetch({ url: url, method: 'POST', headers: headers, body: body }).then(function (r) { handle(null, r, r.body); }, function (e) { handle(e || 'fetch error'); });
+      } else if (typeof $httpClient !== 'undefined') {
+        $httpClient.post({ url: url, headers: headers, body: body }, handle);
+      } else {
+        reject('没有可用的 HTTP 客户端');
+      }
+    } catch (e) { reject(String(e)); }
+  });
+}
+
+// 倒水我最强（user_game_id 1）：分数由客户端提交，直接补一笔并回读排名
+function submitRank(uid, score) {
+  if (!score) return Promise.resolve('');
+  return postJSON(SHAKE + '/Usergame/addRankScore', { user_id: Number(uid), score: Number(score) })
+    .then(function (r) {
+      if (!r || r.code !== 1) return '倒水榜提交失败：' + ((r && r.msg) || '未知');
+      return postJSON(SHAKE + '/Usergame/getGameRank', { user_id: Number(uid) }).then(function (g) {
+        var list = (g && g.data && g.data.rank_list) || [];
+        for (var i = 0; i < list.length; i++) {
+          if (String(list[i].user_id) === String(uid)) {
+            return '倒水榜 +' + score + ' 分，现在 ' + list[i].rank_score + ' 分第 ' + list[i].rank + ' 名';
+          }
+        }
+        return '倒水榜 +' + score + ' 分';
+      });
+    })
+    .catch(function (e) { return '倒水榜异常：' + String(e).slice(0, 60); });
+}
+
 // 抽奖：有次数就先扣次数再抽，最多抽 5 次，不用真的玩小程序里的游戏
 function drawAll(uid) {
   var prizes = [];
@@ -139,6 +178,9 @@ if (typeof $request !== 'undefined' && $request) {
   $done({});
 } else {
   (function () {
+    var ARG = (typeof $argument !== 'undefined' && $argument) ? String($argument) : '';
+    var mRank = ARG.match(/rank=(\d+)/);
+    var RANK_SCORE = mRank ? Number(mRank[1]) : 7;
     var token = rd(KEY_TOKEN);
     if (!token) {
       say('逗号立方', '🚫 缺少 token', '打开「逗号立方」小程序，进签到页一次即可');
@@ -173,6 +215,10 @@ if (typeof $request !== 'undefined' && $request) {
         }
         drawAll(uid).then(function (prizes) {
           if (prizes.length) extra.push('抽奖 ' + prizes.length + ' 次：' + prizes.join('、'));
+          return submitRank(uid, RANK_SCORE).then(function (line) {
+            if (line) extra.push(line);
+          });
+        }).then(function () {
           say('逗号立方', head, extra.join('\n'));
           $done();
         });

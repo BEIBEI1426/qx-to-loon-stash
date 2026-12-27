@@ -1,6 +1,7 @@
 name: 逗号立方 签到 · @beiqiu88
 desc: |-
-  - 每天 08:50 自动签到，顺手报当前积分、把游戏抽奖次数抽掉；接口无签名，只要 token
+  - 每天 08:50 自动签到、报当前积分、把抽奖次数抽掉，再给倒水榜补一笔分
+  - 接口全都无签名，只要 token 和 u_id
   - 首次需打开「逗号立方」小程序进一次签到页，脚本自动抓 token
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
@@ -8,6 +9,22 @@ icon: https://beibei1426.github.io/qx-to-loon-stash/icons/dhlf.webp
 category: sign
 version: '2026-12-28'
 date: '2026-12-28'
+arguments-version: 1
+arguments:
+  rank:
+    type: select
+    title: 倒水榜每日加分
+    description: 「倒水我最强」的分数由客户端提交，这里决定每天补多少（通过第2关+2、第3关+5，默认 7）
+    default: '7'
+    options:
+    - value: '0'
+      label: 不加
+    - value: '7'
+      label: 7 分（模拟通关一次）
+    - value: '20'
+      label: 20 分
+    - value: '50'
+      label: 50 分
 http:
   mitm:
   - '*.commacube.com'
@@ -25,7 +42,8 @@ cron:
   - name: dhlf
     cron: 50 8 * * *
     timeout: 60
+    argument: 'rank=${args.rank}'
 script-providers:
   dhlf:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/dhlf.js?v3
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/dhlf.js?v4
     interval: 86400
