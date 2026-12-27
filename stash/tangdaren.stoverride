@@ -22,12 +22,12 @@ http:
   - '*.weimobwmc.com'
   script:
   - name: tangdaren
-    match: ^https?://.*/h5/
+    match: ^https?://(?:[^/?#]+\.)?(?:weimobcloud|weimobwmc|weimob)\.com/.*h5/
     type: request
     engine: auto
     require-body: false
   - name: tangdaren
-    match: ^https?://.*/h5/
+    match: ^https?://(?:[^/?#]+\.)?(?:weimobcloud|weimobwmc|weimob)\.com/.*h5/
     type: response
     engine: auto
     require-body: true
