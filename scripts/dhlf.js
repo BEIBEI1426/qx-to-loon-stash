@@ -66,6 +66,9 @@ var KEY_TOKEN = 'dhlf_token';
 var UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.81(0x18005136) NetType/WIFI Language/zh_CN';
 var REF = 'https://servicewechat.com/wx66cc8311d124122d/399/page-frame.html';
 var BASE = 'https://user.commacube.com/api';
+var SHAKE = 'https://shake.commacube.com/api';
+var GAME_CHANCE = 114;   // 游戏次数用这个 id
+var GAME_DRAW = 115;     // 抽奖用这个 id
 
 function rd(k) {
   try {
@@ -100,6 +103,28 @@ function fetchJSON(url) {
       }
     } catch (e) { reject(String(e)); }
   });
+}
+
+// 抽奖：有次数就先扣次数再抽，最多抽 5 次，不用真的玩小程序里的游戏
+function drawAll(uid) {
+  var prizes = [];
+  var step = function (round) {
+    if (round >= 5) return Promise.resolve(prizes);
+    return fetchJSON(SHAKE + '/Game/chance?u_id=' + uid + '&game_id=' + GAME_CHANCE).then(function (c) {
+      var n = Number((c && c.chance) || 0);
+      if (!n) return prizes;
+      return fetchJSON(SHAKE + '/Common/reduceGameNum?u_id=' + uid + '&game_id=' + GAME_CHANCE)
+        .then(function () {
+          return fetchJSON(SHAKE + '/Common/getDraw?game_id=' + GAME_DRAW + '&u_id=' + uid);
+        })
+        .then(function (d) {
+          var name = (d && d.data && d.data.name) || (d && d.msg) || '未知';
+          prizes.push(name);
+          return step(round + 1);
+        });
+    }).catch(function () { return prizes; });
+  };
+  return step(0);
 }
 
 // 抓 token：任何 commacube 接口带着 token 就存下来
@@ -140,8 +165,17 @@ if (typeof $request !== 'undefined' && $request) {
           var bonus = (sd.current_bonus != null) ? sd.current_bonus : sd.score;
           if (bonus != null) extra.push('当前积分 ' + bonus);
         }
-        say('逗号立方', head, extra.join('\n'));
-        $done();
+        var uid = rd('dhlf_uid');
+        if (!uid) {
+          say('逗号立方', head, extra.join('\n'));
+          $done();
+          return;
+        }
+        drawAll(uid).then(function (prizes) {
+          if (prizes.length) extra.push('抽奖 ' + prizes.length + ' 次：' + prizes.join('、'));
+          say('逗号立方', head, extra.join('\n'));
+          $done();
+        });
       });
     }).catch(function (e) {
       say('逗号立方', '❌ 运行异常', String(e).slice(0, 160));

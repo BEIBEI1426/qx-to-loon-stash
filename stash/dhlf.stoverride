@@ -1,6 +1,6 @@
 name: 逗号立方 签到 · @beiqiu88
 desc: |-
-  - 每天 08:50 自动签到，顺手报当前积分；接口无签名，只要 token
+  - 每天 08:50 自动签到，顺手报当前积分、把游戏抽奖次数抽掉；接口无签名，只要 token
   - 首次需打开「逗号立方」小程序进一次签到页，脚本自动抓 token
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
@@ -27,5 +27,5 @@ cron:
     timeout: 60
 script-providers:
   dhlf:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/dhlf.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/dhlf.js?v3
     interval: 86400
