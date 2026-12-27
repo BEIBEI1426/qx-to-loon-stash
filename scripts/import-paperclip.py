@@ -89,13 +89,19 @@ CAT_WORD = {'sign': '签到', 'ad': '去广告', 'vip': '会员', 'tool': '工�
 EXTRA_HTTP = {
     ('app', 'summary'): [{
         'name': 'summary',
-        'match': r'^http://1\.1\.1\.1/checkin/(report|all)(\?|$)',
+        'match': r'^https?://(1\.1\.1\.1|one\.one\.one\.one)/checkin/(report|all)(\?|$)',
         'type': 'request',
         'engine': 'auto',
         'require-body': False,
         'max-size': 65536,
         'timeout': 10,
     }],
+}
+
+# 上游只写了 http://1.1.1.1。Safari 会把 http 升级成 https 并缓存那条 301，
+# 所以这两个也要 MITM，否则刷新后仍然直接跳到 one.one.one.one 的 404。
+EXTRA_MITM = {
+    ('app', 'summary'): ['1.1.1.1', 'one.one.one.one'],
 }
 
 
@@ -207,9 +213,11 @@ def build(grp, name, src, with_icons):
 
     out_http = {}
     mitm = http.get('mitm') or []
+    mitm = list(mitm) + [h for h in EXTRA_MITM.get((grp, name), []) if h not in mitm]
     if mitm:
         out_http['mitm'] = list(mitm)
-        out_http['force-http-engine'] = list(mitm)
+        if http.get('mitm'):
+            out_http['force-http-engine'] = list(http['mitm'])
     if entries:
         out_http['script'] = []
         for e in entries:

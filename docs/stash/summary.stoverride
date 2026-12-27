@@ -9,9 +9,12 @@ category: tool
 version: '2026-12-27'
 date: '2026-12-27'
 http:
+  mitm:
+  - 1.1.1.1
+  - one.one.one.one
   script:
   - name: summary
-    match: ^http://1\.1\.1\.1/checkin/(report|all)(\?|$)
+    match: ^https?://(1\.1\.1\.1|one\.one\.one\.one)/checkin/(report|all)(\?|$)
     type: request
     engine: auto
     require-body: false
