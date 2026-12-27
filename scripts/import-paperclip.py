@@ -84,6 +84,20 @@ CONTENT = {
 
 CAT_WORD = {'sign': '签到', 'ad': '去广告', 'vip': '会员', 'tool': '工具'}
 
+# 上游 Stash 段漏写的条目：签到汇总的战报页由 summary.js 自己响应请求
+# （Surge 版是 type=http-request, pattern=^http:\/\/1\.1\.1\.1\/checkin\/report(\?|$)）
+EXTRA_HTTP = {
+    ('app', 'summary'): [{
+        'name': 'summary',
+        'match': r'^http://1\.1\.1\.1/checkin/(report|all)(\?|$)',
+        'type': 'request',
+        'engine': 'auto',
+        'require-body': False,
+        'max-size': 65536,
+        'timeout': 10,
+    }],
+}
+
 
 class BlockDumper(yaml.SafeDumper):
     """多行字符串用 | 块样式输出"""
@@ -211,6 +225,8 @@ def build(grp, name, src, with_icons):
             if arg:
                 item['argument'] = arg
             out_http['script'].append(item)
+    for extra in EXTRA_HTTP.get((grp, name), []):
+        out_http.setdefault('script', []).append(dict(extra))
 
     out_cron = {}
     if cron_entries:

@@ -8,6 +8,15 @@ icon: https://beibei1426.github.io/qx-to-loon-stash/icons/summary.webp
 category: tool
 version: '2026-12-27'
 date: '2026-12-27'
+http:
+  script:
+  - name: summary
+    match: ^http://1\.1\.1\.1/checkin/(report|all)(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 10
 cron:
   script:
   - name: summary
