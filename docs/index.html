@@ -14,6 +14,11 @@ p.sub{margin:0;color:var(--mut);font-size:13px}
 .links{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .links a{font-size:12px;color:var(--blue);text-decoration:none;background:var(--pale);border-radius:999px;padding:5px 11px}
 section.pick{padding:14px 16px 4px}
+.shots{display:flex;gap:8px;padding:12px 16px 2px;flex-wrap:wrap}
+.shot{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);display:block;min-width:0}
+.shot b{display:block;font-size:14px;color:var(--blue)}
+.shot small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.45}
+.shotnote{padding:6px 16px 0;color:var(--mut);font-size:11.5px}
 .pickhead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
 .pickhead b{font-size:15px;white-space:nowrap}
 .pickhead span{font-size:12px;color:var(--mut)}
@@ -65,6 +70,9 @@ footer{padding:0 16px 34px;color:var(--mut);font-size:12px;line-height:1.7}
     <a href="https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/README.md" target="_blank" rel="noopener">说明</a>
   </div>
 </header>
+
+<div class="shots" id="shots"></div>
+<p class="shotnote">战报页要装了「签到汇总」覆写才能打开，地址是本机拦截的 1.1.1.1，不联网。</p>
 
 <section class="pick">
   <div class="pickhead"><b>推荐先装</b><span>点「安装」直接进 Stash，没反应就用「复制」手动添加</span></div>
@@ -1822,6 +1830,7 @@ const ITEMS = [
 ];
 const FEATURED = ["ypc", "weigang", "xiaodu-ad", "panel", "payment-direct", "tangdaren", "ncxs"];
 const CATS = [["all", "全部"], ["sign", "签到"], ["ad", "去广告"], ["vip", "会员"], ["tool", "工具"], ["bundle", "合集"]];
+const SHORTCUTS = [{"label": "签到战报", "url": "http://1.1.1.1/checkin/report", "desc": "一页看完今天的成功与奖励、失败原因、需重抓，可一键清除失效 Cookie"}, {"label": "签到数据", "url": "http://1.1.1.1/checkin/all", "desc": "同一份数据的 JSON，给小组件或脚本读取"}];
 </script>
 <script>
 (function () {
@@ -1955,6 +1964,21 @@ const CATS = [["all", "全部"], ["sign", "签到"], ["ad", "去广告"], ["vip"
     });
   }
 
+  function renderShots() {
+    var box = document.getElementById('shots');
+    if (!SHORTCUTS.length) { box.style.display = 'none'; return; }
+    SHORTCUTS.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'shot';
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.appendChild(el('b', null, s.label));
+      if (s.desc) a.appendChild(el('small', null, s.desc));
+      box.appendChild(a);
+    });
+  }
+
   function onClick(e) {
     var cp = e.target.closest('button.cp');
     if (!cp) return;
@@ -1977,6 +2001,7 @@ const CATS = [["all", "全部"], ["sign", "签到"], ["ad", "去广告"], ["vip"
   document.addEventListener('click', onClick);
   q.addEventListener('input', render);
   renderChips();
+  renderShots();
   renderFeatures();
   render();
 })();

@@ -14,6 +14,18 @@
     "tangdaren",
     "ncxs"
   ],
+  "shortcuts": [
+    {
+      "label": "签到战报",
+      "url": "http://1.1.1.1/checkin/report",
+      "desc": "一页看完今天的成功与奖励、失败原因、需重抓，可一键清除失效 Cookie"
+    },
+    {
+      "label": "签到数据",
+      "url": "http://1.1.1.1/checkin/all",
+      "desc": "同一份数据的 JSON，给小组件或脚本读取"
+    }
+  ],
   "hidden": [
     "capture-xiaodu",
     "capture-xiaodu2",

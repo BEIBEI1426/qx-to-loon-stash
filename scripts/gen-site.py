@@ -130,6 +130,11 @@ p.sub{margin:0;color:var(--mut);font-size:13px}
 .links{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .links a{font-size:12px;color:var(--blue);text-decoration:none;background:var(--pale);border-radius:999px;padding:5px 11px}
 section.pick{padding:14px 16px 4px}
+.shots{display:flex;gap:8px;padding:12px 16px 2px;flex-wrap:wrap}
+.shot{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);display:block;min-width:0}
+.shot b{display:block;font-size:14px;color:var(--blue)}
+.shot small{display:block;color:var(--mut);font-size:12px;margin-top:2px;line-height:1.45}
+.shotnote{padding:6px 16px 0;color:var(--mut);font-size:11.5px}
 .pickhead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
 .pickhead b{font-size:15px;white-space:nowrap}
 .pickhead span{font-size:12px;color:var(--mut)}
@@ -182,6 +187,9 @@ footer{padding:0 16px 34px;color:var(--mut);font-size:12px;line-height:1.7}
   </div>
 </header>
 
+<div class="shots" id="shots"></div>
+<p class="shotnote">战报页要装了「签到汇总」覆写才能打开，地址是本机拦截的 1.1.1.1，不联网。</p>
+
 <section class="pick">
   <div class="pickhead"><b>推荐先装</b><span>点「安装」直接进 Stash，没反应就用「复制」手动添加</span></div>
   <div id="features"></div>
@@ -202,6 +210,7 @@ const RAW = __RAWJSON__;
 const ITEMS = __DATA__;
 const FEATURED = __FEATURED__;
 const CATS = __CATS__;
+const SHORTCUTS = __SHORTCUTS__;
 </script>
 <script>
 (function () {
@@ -335,6 +344,21 @@ const CATS = __CATS__;
     });
   }
 
+  function renderShots() {
+    var box = document.getElementById('shots');
+    if (!SHORTCUTS.length) { box.style.display = 'none'; return; }
+    SHORTCUTS.forEach(function (s) {
+      var a = document.createElement('a');
+      a.className = 'shot';
+      a.href = s.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.appendChild(el('b', null, s.label));
+      if (s.desc) a.appendChild(el('small', null, s.desc));
+      box.appendChild(a);
+    });
+  }
+
   function onClick(e) {
     var cp = e.target.closest('button.cp');
     if (!cp) return;
@@ -357,6 +381,7 @@ const CATS = __CATS__;
   document.addEventListener('click', onClick);
   q.addEventListener('input', render);
   renderChips();
+  renderShots();
   renderFeatures();
   render();
 })();
@@ -402,6 +427,7 @@ def build_html(cfg, items):
         '__DATA__': json.dumps(data, ensure_ascii=False, indent=0),
         '__FEATURED__': json.dumps(featured, ensure_ascii=False),
         '__CATS__': json.dumps(cats, ensure_ascii=False),
+        '__SHORTCUTS__': json.dumps(cfg.get('shortcuts') or [], ensure_ascii=False),
     }
     for k, v in subs.items():
         html = html.replace(k, v)
