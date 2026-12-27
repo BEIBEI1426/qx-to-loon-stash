@@ -21,7 +21,8 @@ section.pick{padding:14px 16px 4px}
 @media(min-width:640px){#features{grid-template-columns:1fr 1fr}}
 .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;min-width:0}
 .feat .t{flex:1 1 0;min-width:0}
-.feat .t b{display:block;font-size:14px}
+.feat .t .row1{margin:0}
+.feat .t .row1 b{font-size:14px}
 .feat .t small{color:var(--mut);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 16px 12px;border-bottom:1px solid var(--line)}
 #q{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;font-size:14px;color:var(--ink);outline:none}
@@ -1117,7 +1118,10 @@ const CATS = [["all", "全部"], ["sign", "签到"], ["ad", "去广告"], ["vip"
       var f = el('div', 'feat');
       f.appendChild(iconOf(it));
       var t = el('div', 't');
-      t.appendChild(el('b', null, it.name));
+      var row = el('div', 'row1');
+      row.appendChild(el('b', null, it.name));
+      if (it.author) row.appendChild(el('span', 'au', it.author));
+      t.appendChild(row);
       t.appendChild(el('small', null, it.desc[0] || it.slug));
       f.appendChild(t);
       var acts = el('div', 'acts');
