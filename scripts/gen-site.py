@@ -69,6 +69,7 @@ def desc_lines(desc):
 
 def collect(cfg):
     hidden = set(cfg.get('hidden') or [])
+    mini = set(cfg.get('mini') or [])
     icons_dir = os.path.join(ROOT, 'docs', 'icons')
     items = []
     for path in sorted(glob.glob(os.path.join(ROOT, 'stash', '*.stoverride'))):
@@ -104,6 +105,7 @@ def collect(cfg):
             'author': author,
             'tag': tag,
             'cat': str(data.get('category') or 'tool'),
+            'kind': 'mp' if slug in mini else 'app',
             'desc': desc,
             'params': params,
             'date': str(data.get('version') or data.get('date') or ''),
@@ -151,6 +153,8 @@ section.pick{padding:14px 16px 4px}
 .chips{display:flex;gap:7px;overflow:auto;margin-top:9px;padding-bottom:2px}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:6px 13px;font-size:13px}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips.kind button.on{background:#6b3fa0;border-color:#6b3fa0}
+.badge{font-size:11px;color:#6b3fa0;background:#f3e9fb;border-radius:999px;padding:2px 7px}
 #list{padding:12px 16px 30px;display:grid;gap:9px}
 @media(min-width:760px){#list{grid-template-columns:1fr 1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;display:flex;gap:11px;min-width:0}
@@ -197,6 +201,7 @@ footer{padding:0 16px 34px;color:var(--mut);font-size:12px;line-height:1.7}
 
 <div class="bar">
   <input id="q" type="search" placeholder="搜索：应用名 / 作者 / 功能" autocomplete="off">
+  <div class="chips kind" id="kinds"></div>
   <div class="chips" id="chips"></div>
 </div>
 <main id="list"></main>
@@ -211,14 +216,17 @@ const ITEMS = __DATA__;
 const FEATURED = __FEATURED__;
 const CATS = __CATS__;
 const SHORTCUTS = __SHORTCUTS__;
+const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
 </script>
 <script>
 (function () {
   var list = document.getElementById('list');
   var chips = document.getElementById('chips');
+  var kinds = document.getElementById('kinds');
   var toast = document.getElementById('toast');
   var q = document.getElementById('q');
   var cat = 'all';
+  var kind = 'all';
 
   function say(t) {
     toast.textContent = t;
@@ -269,6 +277,7 @@ const SHORTCUTS = __SHORTCUTS__;
     var row = el('div', 'row1');
     row.appendChild(el('b', null, it.name));
     if (it.author) row.appendChild(el('span', 'au', it.author));
+    if (it.kind === 'mp') row.appendChild(el('span', 'badge', '小程序'));
     if (it.tag) row.appendChild(el('span', 'tag', it.tag));
     body.appendChild(row);
     if (it.desc.length) {
@@ -298,7 +307,8 @@ const SHORTCUTS = __SHORTCUTS__;
   function render() {
     var word = (q.value || '').trim().toLowerCase();
     var rows = ITEMS.filter(function (it) {
-      return (cat === 'all' || it.cat === cat) && matches(it, word);
+      return (cat === 'all' || it.cat === cat) &&
+        (kind === 'all' || it.kind === kind) && matches(it, word);
     });
     list.innerHTML = '';
     if (!rows.length) {
@@ -315,6 +325,16 @@ const SHORTCUTS = __SHORTCUTS__;
       var b = el('button', c[0] === cat ? 'on' : '', c[1] + ' ' + n);
       b.dataset.c = c[0];
       chips.appendChild(b);
+    });
+  }
+
+  function renderKinds() {
+    kinds.innerHTML = '';
+    KINDS.forEach(function (k) {
+      var n = k[0] === 'all' ? ITEMS.length : ITEMS.filter(function (i) { return i.kind === k[0]; }).length;
+      var b = el('button', k[0] === kind ? 'on' : '', k[1] + ' ' + n);
+      b.dataset.k = k[0];
+      kinds.appendChild(b);
     });
   }
 
@@ -378,9 +398,17 @@ const SHORTCUTS = __SHORTCUTS__;
     renderChips();
     render();
   });
+  kinds.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    kind = b.dataset.k;
+    renderKinds();
+    render();
+  });
   document.addEventListener('click', onClick);
   q.addEventListener('input', render);
   renderChips();
+  renderKinds();
   renderShots();
   renderFeatures();
   render();
@@ -398,6 +426,7 @@ def build_html(cfg, items):
         'author': it['author'],
         'tag': it['tag'],
         'cat': it['cat'],
+        'kind': it['kind'],
         'desc': it['desc'][:3],
         'params': [{'t': p['t'], 'v': p['v']} for p in it['params']],
         'icon': it['icon'],

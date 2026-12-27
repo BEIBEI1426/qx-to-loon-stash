@@ -26,6 +26,24 @@
       "desc": "同一份数据的 JSON，给小组件或脚本读取"
     }
   ],
+  "mini": [
+    "mlnb",
+    "ncxs",
+    "tangdaren",
+    "bhg",
+    "bibisheng",
+    "haidilao",
+    "huisheng",
+    "lhtj-mp",
+    "linli",
+    "longde",
+    "miniso",
+    "ppmt",
+    "songshan",
+    "tuhu-pc",
+    "wedome",
+    "youzan"
+  ],
   "hidden": [
     "capture-xiaodu",
     "capture-xiaodu2",
