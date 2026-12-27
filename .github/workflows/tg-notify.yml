@@ -1,0 +1,32 @@
+name: TG Notify
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send to Telegram channel
+        env:
+          BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          COMMITS: ${{ toJson(github.event.commits) }}
+        run: |
+          MSG=$(python3 - <<'PY'
+          import json, os
+          commits = json.loads(os.environ['COMMITS'])
+          lines = ['🔄 qx-to-loon-stash 更新了']
+          for c in commits[:10]:
+              msg = (c.get('message') or '').strip().splitlines()
+              lines.append(f"• {msg[0] if msg else '(no message)'}")
+          lines.append('https://github.com/BEIBEI1426/qx-to-loon-stash')
+          print('\n'.join(lines))
+          PY
+          )
+          echo "$MSG"
+          curl -sS --fail-with-body -m 30 -X POST \
+            "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id=@beiqiu88 \
+            --data-urlencode text="$MSG"
+          echo
