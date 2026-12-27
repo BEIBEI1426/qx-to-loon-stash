@@ -1,4 +1,4 @@
-name: '茉莉奶白(打开即签到 v2)'
+name: '茉莉奶白(打开即签到 v2) · 改造自 @Nzmgs'
 category: sign
 desc: |-
     - 修复 httpClient 调用签名后的版本
