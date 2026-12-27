@@ -20,6 +20,7 @@ http:
   mitm:
   - pbaccess.video.qq.com
   - vip.video.qq.com
+  - 1.1.1.1
   force-http-engine:
   - pbaccess.video.qq.com
   - vip.video.qq.com
@@ -32,6 +33,13 @@ http:
     max-size: 2097152
     timeout: 20
     argument: merge=${args.merge}
+  - name: tenvideo
+    match: ^https?://1\.1\.1\.1/checkin/tenvideo(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
 cron:
   script:
   - name: tenvideo

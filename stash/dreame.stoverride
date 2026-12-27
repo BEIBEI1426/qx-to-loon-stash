@@ -19,6 +19,7 @@ arguments:
 http:
   mitm:
   - cn-wxmall.dreame.tech
+  - 1.1.1.1
   force-http-engine:
   - cn-wxmall.dreame.tech
   script:
@@ -30,6 +31,13 @@ http:
     max-size: 2097152
     timeout: 20
     argument: merge=${args.merge}
+  - name: dreame
+    match: ^https?://1\.1\.1\.1/checkin/dreame(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
 cron:
   script:
   - name: dreame

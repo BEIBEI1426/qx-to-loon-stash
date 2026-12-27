@@ -19,6 +19,7 @@ arguments:
 http:
   mitm:
   - webapi.qmai.cn
+  - 1.1.1.1
   force-http-engine:
   - webapi.qmai.cn
   script:
@@ -30,6 +31,13 @@ http:
     max-size: 2097152
     timeout: 20
     argument: merge=${args.merge}
+  - name: linli
+    match: ^https?://1\.1\.1\.1/checkin/linli(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
 cron:
   script:
   - name: linli

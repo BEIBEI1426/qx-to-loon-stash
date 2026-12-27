@@ -15,6 +15,17 @@ arguments:
     title: 统一通知
     description: 打开后本脚本不单独弹通知，结果写进签到索引，由「签到汇总」统一播报
     default: false
+http:
+  script:
+  - name: sgcc
+    match: ^https?://1\.1\.1\.1/checkin/sgcc(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
+  mitm:
+  - 1.1.1.1
 cron:
   script:
   - name: sgcc

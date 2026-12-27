@@ -236,6 +236,23 @@ def build(grp, name, src, with_icons):
     for extra in EXTRA_HTTP.get((grp, name), []):
         out_http.setdefault('script', []).append(dict(extra))
 
+    # 战报页每行的「立即签到」：上游用 http://1.1.1.1/checkin/<自己> 触发一次现跑
+    if name != 'summary':
+        m_run = re.search(r'http://1\.1\.1\.1/checkin/([A-Za-z0-9_-]+)', src)
+        if m_run:
+            out_http.setdefault('script', []).append({
+                'name': slug,
+                'match': r'^https?://1\.1\.1\.1/checkin/' + m_run.group(1) + r'(\?|$)',
+                'type': 'request',
+                'engine': 'auto',
+                'require-body': False,
+                'max-size': 65536,
+                'timeout': 120,
+            })
+            hosts = out_http.setdefault('mitm', [])
+            if '1.1.1.1' not in hosts:
+                hosts.append('1.1.1.1')
+
     out_cron = {}
     if cron_entries:
         out_cron['script'] = []

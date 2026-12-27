@@ -19,6 +19,7 @@ arguments:
 http:
   mitm:
   - app.mixcapp.com
+  - 1.1.1.1
   force-http-engine:
   - app.mixcapp.com
   script:
@@ -30,6 +31,13 @@ http:
     max-size: 2097152
     timeout: 20
     argument: merge=${args.merge}
+  - name: newmixc
+    match: ^https?://1\.1\.1\.1/checkin/newmixc(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
 cron:
   script:
   - name: newmixc

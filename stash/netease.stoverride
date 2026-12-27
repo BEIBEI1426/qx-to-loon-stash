@@ -19,6 +19,7 @@ arguments:
 http:
   mitm:
   - interface3.music.163.com
+  - 1.1.1.1
   force-http-engine:
   - interface3.music.163.com
   script:
@@ -30,6 +31,13 @@ http:
     max-size: 2097152
     timeout: 20
     argument: merge=${args.merge}
+  - name: netease
+    match: ^https?://1\.1\.1\.1/checkin/netease(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
 cron:
   script:
   - name: netease

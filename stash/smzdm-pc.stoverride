@@ -19,6 +19,7 @@ arguments:
 http:
   mitm:
   - user-api.smzdm.com
+  - 1.1.1.1
   force-http-engine:
   - user-api.smzdm.com
   script:
@@ -30,6 +31,13 @@ http:
     max-size: 2097152
     timeout: 20
     argument: merge=${args.merge}
+  - name: smzdm-pc
+    match: ^https?://1\.1\.1\.1/checkin/smzdm(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
 cron:
   script:
   - name: smzdm-pc

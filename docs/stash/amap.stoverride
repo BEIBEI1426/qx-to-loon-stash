@@ -20,6 +20,7 @@ http:
   mitm:
   - m5.amap.com
   - m5-zb.amap.com
+  - 1.1.1.1
   force-http-engine:
   - m5.amap.com
   - m5-zb.amap.com
@@ -40,6 +41,13 @@ http:
     max-size: 2097152
     timeout: 20
     argument: merge=${args.merge}
+  - name: amap
+    match: ^https?://1\.1\.1\.1/checkin/amap(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
 cron:
   script:
   - name: amap

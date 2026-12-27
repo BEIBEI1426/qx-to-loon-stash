@@ -20,6 +20,7 @@ http:
   mitm:
   - api-takumi.miyoushe.com
   - api-takumi.mihoyo.com
+  - 1.1.1.1
   force-http-engine:
   - api-takumi.miyoushe.com
   - api-takumi.mihoyo.com
@@ -32,6 +33,13 @@ http:
     max-size: 2097152
     timeout: 20
     argument: merge=${args.merge}
+  - name: mihoyo
+    match: ^https?://1\.1\.1\.1/checkin/mihoyo(\?|$)
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 65536
+    timeout: 120
 cron:
   script:
   - name: mihoyo
