@@ -1,7 +1,7 @@
 name: 锅圈食汇 签到与积分任务 · @Nzmgs
-desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-
-  - 定时：每天 08:20'
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 08:20
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 icon: https://beibei1426.github.io/qx-to-loon-stash/icons/guoquan.webp

@@ -1,7 +1,7 @@
 name: T3打车 签到与福气任务 · @Nzmgs
-desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-
-  - 定时：每天 09:18'
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 09:18
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign

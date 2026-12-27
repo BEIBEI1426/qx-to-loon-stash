@@ -1,7 +1,7 @@
 name: 小度 去开屏 · @beiqiu88
-desc: '- 清空开屏广告接口 flashScreen 的返回列表
-
-  - 广告与摇一摇同源（screenStyle=SHAKE），一并消失'
+desc: |-
+  - 清空开屏广告接口 flashScreen 的返回列表
+  - 广告与摇一摇同源（screenStyle=SHAKE），一并消失
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: ad

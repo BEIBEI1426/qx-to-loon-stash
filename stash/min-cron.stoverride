@@ -1,7 +1,7 @@
 name: 定时任务探针 · @beiqiu88
-desc: '- 每分钟触发一次，用来确认 Stash 的 cron 是否真的在跑
-
-  - 命中会在 qmai 上留一个 ?cronprobe=1 的请求，并弹通知'
+desc: |-
+  - 每分钟触发一次，用来确认 Stash 的 cron 是否真的在跑
+  - 命中会在 qmai 上留一个 ?cronprobe=1 的请求，并弹通知
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign

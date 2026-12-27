@@ -1,7 +1,7 @@
 name: 蔚来 签到与惊喜商城 · @Nzmgs
-desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-
-  - 定时：每天 08:40'
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 08:40
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 icon: https://beibei1426.github.io/qx-to-loon-stash/icons/nio.webp

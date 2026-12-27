@@ -1,5 +1,9 @@
 name: Hey京东！(Stash 转换版)
-desc: "|-\n    - 来源 Hey-sayiwanna/Surge-Modules，按 Surge 模块转换为 Stash 格式\n    - 已转换：14 条本地应答(mock)、2 个响应脚本、6 条请求头改写、30 条规则\n    - 未转换：8 条复合逻辑规则(AND/PROTOCOL)、1 个设置页 webview 脚本（Stash 无 echo 能力，默认参数生效）"
+desc: |-
+  |-
+      - 来源 Hey-sayiwanna/Surge-Modules，按 Surge 模块转换为 Stash 格式
+      - 已转换：14 条本地应答(mock)、2 个响应脚本、6 条请求头改写、30 条规则
+      - 未转换：8 条复合逻辑规则(AND/PROTOCOL)、1 个设置页 webview 脚本（Stash 无 echo 能力，默认参数生效）
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: ad

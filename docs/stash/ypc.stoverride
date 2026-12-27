@@ -1,7 +1,7 @@
 name: 壹品仓每日签到 · @beiqiu88 · 逆向签名
-desc: '- 每天 08:05 自动签到 + 领浏览任务机会 + 抽奖；抓到登录态会提醒
-
-  - 首次需打开 App 进签到页一次，脚本自动抓取 token 与设备号'
+desc: |-
+  - 每天 08:05 自动签到 + 领浏览任务机会 + 抽奖；抓到登录态会提醒
+  - 首次需打开 App 进签到页一次，脚本自动抓取 token 与设备号
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign

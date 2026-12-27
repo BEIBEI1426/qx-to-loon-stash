@@ -1,7 +1,7 @@
 name: 抓包 壹品仓 v3 · @beiqiu88
-desc: '- 抓取壹品仓 activity-service 下所有请求体（签到 + 抽奖）
-
-  - 抓完删掉'
+desc: |-
+  - 抓取壹品仓 activity-service 下所有请求体（签到 + 抽奖）
+  - 抓完删掉
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: tool

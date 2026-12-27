@@ -1,7 +1,7 @@
 name: 抓包 小度 网关 · @beiqiu88
-desc: '- 只读：把开屏广告接口的响应原文带出来（不含任何修改）
-
-  - 分析完删掉'
+desc: |-
+  - 只读：把开屏广告接口的响应原文带出来（不含任何修改）
+  - 分析完删掉
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: tool

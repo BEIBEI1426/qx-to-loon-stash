@@ -1,7 +1,7 @@
 name: cron 存活测试 · @beiqiu88
-desc: '- 每小时整点弹一条通知，收到就说明 Stash 的 cron 正常工作
-
-  - 不需要的话直接删掉这条覆写即可'
+desc: |-
+  - 每小时整点弹一条通知，收到就说明 Stash 的 cron 正常工作
+  - 不需要的话直接删掉这条覆写即可
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign

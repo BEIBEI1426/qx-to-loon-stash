@@ -1,7 +1,7 @@
 name: 抓包 壹品仓 v2 · @beiqiu88
-desc: '- 把签到请求体编码进请求头，用于读取签名参数
-
-  - 抓完删掉'
+desc: |-
+  - 把签到请求体编码进请求头，用于读取签名参数
+  - 抓完删掉
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: tool

@@ -1,7 +1,7 @@
 name: 最小测试 探针 v2 · @beiqiu88
-desc: '- 命中会往请求头写入 x-probe-hit，用它在 Stash 里验证脚本是否真的执行
-
-  - 验证完请删除'
+desc: |-
+  - 命中会往请求头写入 x-probe-hit，用它在 Stash 里验证脚本是否真的执行
+  - 验证完请删除
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign

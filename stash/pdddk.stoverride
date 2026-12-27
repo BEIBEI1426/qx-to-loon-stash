@@ -1,7 +1,7 @@
 name: 拼多多打卡（自动获取 CK） · @Nzmgs
-desc: '- 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
-
-  - 定时：每天 08:18'
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 08:18
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign

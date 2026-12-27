@@ -1,5 +1,9 @@
 name: 中国移动 净化与签到 · @Tag36
-desc: "|-\n    - 来源 Tag36/Surge（致谢 ccyykk666、ZenmoFeiShi），转换为 Stash\n    - App 全方位去广告 + 每日 8:05 多账号签到\n    - 开关在 App 内「我的 → 我的服务 → 净化设置」，也可用覆写参数"
+desc: |-
+  |-
+      - 来源 Tag36/Surge（致谢 ccyykk666、ZenmoFeiShi），转换为 Stash
+      - App 全方位去广告 + 每日 8:05 多账号签到
+      - 开关在 App 内「我的 → 我的服务 → 净化设置」，也可用覆写参数
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 category: sign
