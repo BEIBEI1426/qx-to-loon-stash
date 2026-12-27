@@ -148,7 +148,11 @@ section.pick{padding:14px 16px 4px}
 .feat .t .row1 b{font-size:14px}
 .feat .t small{color:var(--mut);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 16px 12px;border-bottom:1px solid var(--line)}
-#q{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;font-size:14px;color:var(--ink);outline:none}
+.searchrow{display:flex;gap:8px;align-items:center}
+#q{flex:1 1 auto;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;font-size:14px;color:var(--ink);outline:none}
+#newbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600}
+#newbtn.on{background:#0f8a5f;border-color:#0f8a5f;color:#fff}
+.chipdate{font-size:11px;color:#0f8a5f;background:var(--pgreen);border-radius:999px;padding:2px 7px;margin-right:4px}
 #q:focus{border-color:#b9d4f5}
 .chips{display:flex;gap:7px;overflow:auto;margin-top:9px;padding-bottom:2px}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:6px 13px;font-size:13px}
@@ -200,7 +204,10 @@ footer{padding:0 16px 34px;color:var(--mut);font-size:12px;line-height:1.7}
 </section>
 
 <div class="bar">
-  <input id="q" type="search" placeholder="搜索：应用名 / 作者 / 功能" autocomplete="off">
+  <div class="searchrow">
+    <input id="q" type="search" placeholder="搜索：应用名 / 作者 / 功能" autocomplete="off">
+    <button id="newbtn" type="button">最新</button>
+  </div>
   <div class="chips kind" id="kinds"></div>
   <div class="chips" id="chips"></div>
 </div>
@@ -225,8 +232,10 @@ const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
   var kinds = document.getElementById('kinds');
   var toast = document.getElementById('toast');
   var q = document.getElementById('q');
+  var newbtn = document.getElementById('newbtn');
   var cat = 'all';
   var kind = 'all';
+  var byNew = false;
 
   function say(t) {
     toast.textContent = t;
@@ -282,7 +291,9 @@ const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
     body.appendChild(row);
     if (it.desc.length) {
       var d = el('div', 'desc');
-      var line = el('div', null, it.desc.join(' · '));
+      var line = el('div');
+      if (byNew && it.date) line.appendChild(el('span', 'chipdate', String(it.date).slice(5)));
+      line.appendChild(document.createTextNode(it.desc.join(' · ')));
       d.appendChild(line);
       body.appendChild(d);
     }
@@ -309,6 +320,9 @@ const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
     var rows = ITEMS.filter(function (it) {
       return (cat === 'all' || it.cat === cat) &&
         (kind === 'all' || it.kind === kind) && matches(it, word);
+    });
+    if (byNew) rows = rows.slice().sort(function (a, b) {
+      return String(b.date || '').localeCompare(String(a.date || ''));
     });
     list.innerHTML = '';
     if (!rows.length) {
@@ -407,6 +421,11 @@ const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
   });
   document.addEventListener('click', onClick);
   q.addEventListener('input', render);
+  newbtn.addEventListener('click', function () {
+    byNew = !byNew;
+    newbtn.classList.toggle('on', byNew);
+    render();
+  });
   renderChips();
   renderKinds();
   renderShots();
@@ -427,6 +446,7 @@ def build_html(cfg, items):
         'tag': it['tag'],
         'cat': it['cat'],
         'kind': it['kind'],
+        'date': it['date'],
         'desc': it['desc'][:3],
         'params': [{'t': p['t'], 'v': p['v']} for p in it['params']],
         'icon': it['icon'],

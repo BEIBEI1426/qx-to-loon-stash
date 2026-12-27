@@ -30,7 +30,11 @@ section.pick{padding:14px 16px 4px}
 .feat .t .row1 b{font-size:14px}
 .feat .t small{color:var(--mut);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 16px 12px;border-bottom:1px solid var(--line)}
-#q{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;font-size:14px;color:var(--ink);outline:none}
+.searchrow{display:flex;gap:8px;align-items:center}
+#q{flex:1 1 auto;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;font-size:14px;color:var(--ink);outline:none}
+#newbtn{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600}
+#newbtn.on{background:#0f8a5f;border-color:#0f8a5f;color:#fff}
+.chipdate{font-size:11px;color:#0f8a5f;background:var(--pgreen);border-radius:999px;padding:2px 7px;margin-right:4px}
 #q:focus{border-color:#b9d4f5}
 .chips{display:flex;gap:7px;overflow:auto;margin-top:9px;padding-bottom:2px}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:6px 13px;font-size:13px}
@@ -82,7 +86,10 @@ footer{padding:0 16px 34px;color:var(--mut);font-size:12px;line-height:1.7}
 </section>
 
 <div class="bar">
-  <input id="q" type="search" placeholder="搜索：应用名 / 作者 / 功能" autocomplete="off">
+  <div class="searchrow">
+    <input id="q" type="search" placeholder="搜索：应用名 / 作者 / 功能" autocomplete="off">
+    <button id="newbtn" type="button">最新</button>
+  </div>
   <div class="chips kind" id="kinds"></div>
   <div class="chips" id="chips"></div>
 </div>
@@ -102,6 +109,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:10",
@@ -122,6 +130,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:15",
@@ -142,6 +151,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:08",
@@ -162,6 +172,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 10:15",
@@ -182,6 +193,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:20",
@@ -202,6 +214,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:33",
@@ -222,6 +235,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 07:23",
@@ -242,6 +256,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每 5 分钟",
@@ -262,6 +277,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:20",
@@ -282,6 +298,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 00:05",
@@ -302,6 +319,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:20",
@@ -322,6 +340,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:40",
@@ -342,6 +361,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：8-10 点每 19 分钟",
@@ -362,6 +382,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:00",
@@ -382,6 +403,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:33",
@@ -402,6 +424,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 10:00",
@@ -422,6 +445,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:05",
@@ -442,6 +466,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 06:13",
@@ -462,6 +487,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:30",
@@ -482,6 +508,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 07:37",
@@ -502,6 +529,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:15",
@@ -522,6 +550,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：5 9,13,17,21,23 * * *",
@@ -542,6 +571,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:37",
@@ -562,6 +592,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:00",
@@ -582,6 +613,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:10",
@@ -602,6 +634,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:00",
@@ -622,6 +655,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：30 7 * * *、* 9-10 * * *、5 0,8,12,16,20,22 * * *",
@@ -642,6 +676,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:45",
@@ -662,6 +697,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:30"
@@ -681,6 +717,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:25",
@@ -701,6 +738,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:20",
@@ -721,6 +759,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 00:10",
@@ -741,6 +780,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:20",
@@ -761,6 +801,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 07:17",
@@ -781,6 +822,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:30",
@@ -801,6 +843,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:20",
@@ -821,6 +864,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:10",
@@ -841,6 +885,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:00",
@@ -861,6 +906,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:55"
@@ -880,6 +926,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 10:00",
@@ -900,6 +947,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 09:05",
@@ -920,6 +968,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:55",
@@ -940,6 +989,7 @@ const ITEMS = [
 "tag": "逆向签名",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "每天 08:05 自动签到 + 领浏览任务机会 + 抽奖；抓到登录态会提醒",
 "首次需打开 App 进签到页一次，脚本自动抓取 token 与设备号",
@@ -960,6 +1010,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:38"
@@ -974,6 +1025,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 07:30",
@@ -989,6 +1041,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:01"
@@ -1003,6 +1056,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "来源 Tag36/Surge（致谢 ccyykk666、ZenmoFeiShi），转换为 Stash",
 "App 全方位去广告 + 每日 8:05 多账号签到",
@@ -1018,6 +1072,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:05"
@@ -1032,6 +1087,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 08:20",
@@ -1047,6 +1103,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-28",
 "desc": [
 "每天 08:50 自动签到，顺手报当前积分；接口无签名，只要 token",
 "首次需打开「逗号立方」小程序进一次签到页，脚本自动抓 token"
@@ -1061,6 +1118,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:20"
@@ -1075,6 +1133,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 01:08"
@@ -1089,6 +1148,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:45"
@@ -1103,6 +1163,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每 2 小时 10 分"
@@ -1117,6 +1178,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 00:01"
@@ -1131,6 +1193,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 09:10"
@@ -1145,6 +1208,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 00:01"
@@ -1159,6 +1223,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:25、12:25、20:25"
@@ -1173,6 +1238,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 07:35"
@@ -1187,6 +1253,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:40"
@@ -1201,6 +1268,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 00:01"
@@ -1215,6 +1283,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:18"
@@ -1229,6 +1298,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:25"
@@ -1243,6 +1313,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每 5 分钟"
@@ -1257,6 +1328,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 00:01"
@@ -1271,6 +1343,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 09:18"
@@ -1285,6 +1358,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "来源 Xhy333/QuantumultX，已转换为 Stash 格式",
 "首次进小程序 H5 页面自动抓取 wid + token",
@@ -1300,6 +1374,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:25"
@@ -1314,6 +1389,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:12"
@@ -1328,6 +1404,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:35"
@@ -1342,6 +1419,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 09:05"
@@ -1356,6 +1434,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:50"
@@ -1370,6 +1449,7 @@ const ITEMS = [
 "tag": "",
 "cat": "sign",
 "kind": "mp",
+"date": "2026-12-27",
 "desc": [
 "签到 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 08:30"
@@ -1384,6 +1464,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "清空开屏广告接口 flashScreen 的返回列表",
 "广告与摇一摇同源（screenStyle=SHAKE），一并消失"
@@ -1403,6 +1484,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1416,6 +1498,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1429,6 +1512,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1442,6 +1526,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1455,6 +1540,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1468,6 +1554,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1481,6 +1568,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1494,6 +1582,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1507,6 +1596,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "来源 Hey-sayiwanna/Surge-Modules，按 Surge 模块转换为 Stash 格式",
 "已转换：14 条本地应答(mock)、2 个响应脚本、6 条请求头改写、30 条规则",
@@ -1522,6 +1612,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1535,6 +1626,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1548,6 +1640,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1561,6 +1654,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1574,6 +1668,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1587,6 +1682,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1600,6 +1696,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1613,6 +1710,7 @@ const ITEMS = [
 "tag": "app2smile/rules",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1626,6 +1724,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1639,6 +1738,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1652,6 +1752,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1665,6 +1766,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1678,6 +1780,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1691,6 +1794,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1704,6 +1808,7 @@ const ITEMS = [
 "tag": "",
 "cat": "ad",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "去广告 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1717,6 +1822,7 @@ const ITEMS = [
 "tag": "",
 "cat": "vip",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1730,6 +1836,7 @@ const ITEMS = [
 "tag": "",
 "cat": "vip",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1743,6 +1850,7 @@ const ITEMS = [
 "tag": "",
 "cat": "vip",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1756,6 +1864,7 @@ const ITEMS = [
 "tag": "",
 "cat": "vip",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1769,6 +1878,7 @@ const ITEMS = [
 "tag": "",
 "cat": "vip",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1782,6 +1892,7 @@ const ITEMS = [
 "tag": "",
 "cat": "vip",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1795,6 +1906,7 @@ const ITEMS = [
 "tag": "",
 "cat": "vip",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1808,6 +1920,7 @@ const ITEMS = [
 "tag": "",
 "cat": "vip",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "会员 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1821,6 +1934,7 @@ const ITEMS = [
 "tag": "",
 "cat": "tool",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "工具 · 来源 ZenmoFeiShi/Qx · 自动转换",
 "定时：每天 18:00"
@@ -1835,6 +1949,7 @@ const ITEMS = [
 "tag": "",
 "cat": "tool",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "把逗号立方小程序的 commacube.com / xxdou.icu 域名转发到本机 mitmproxy（192.168.43.163:8080）",
 "只在抓包时启用，平时关掉，否则小程序会连不上"
@@ -1849,6 +1964,7 @@ const ITEMS = [
 "tag": "",
 "cat": "tool",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "一页看完所有签到脚本：有没有抓到登录态、什么时候抓的、最近一次签到结果",
 "打开 http://1.1.1.1/checkin/hub ；加 ?format=json 返回同一份数据",
@@ -1864,6 +1980,7 @@ const ITEMS = [
 "tag": "",
 "cat": "tool",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "点卡片立即执行对应签到，执行结果以通知返回"
 ],
@@ -1877,6 +1994,7 @@ const ITEMS = [
 "tag": "",
 "cat": "tool",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "让支付宝、微信支付、银联、各大银行网银强制直连，不经代理",
 "优先级高于兜底规则"
@@ -1891,6 +2009,7 @@ const ITEMS = [
 "tag": "",
 "cat": "tool",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "把百度/小度相关域名转发到本机 mitmproxy（192.168.43.163:8080）"
 ],
@@ -1904,6 +2023,7 @@ const ITEMS = [
 "tag": "",
 "cat": "tool",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "工具 · 来源 MaYIHEI/paperclip（TG @mayihei）· 自动转换",
 "定时：每天 11:30"
@@ -1918,6 +2038,7 @@ const ITEMS = [
 "tag": "",
 "cat": "tool",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "工具 · 来源 ZenmoFeiShi/Qx · 自动转换"
 ],
@@ -1931,6 +2052,7 @@ const ITEMS = [
 "tag": "",
 "cat": "bundle",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "由 ZenmoFeiShi/Qx 转换，共 23 条"
 ],
@@ -1944,6 +2066,7 @@ const ITEMS = [
 "tag": "",
 "cat": "bundle",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "由 ZenmoFeiShi/Qx 转换，共 57 条"
 ],
@@ -1957,6 +2080,7 @@ const ITEMS = [
 "tag": "",
 "cat": "bundle",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "由 ZenmoFeiShi/Qx 转换，共 24 条"
 ],
@@ -1970,6 +2094,7 @@ const ITEMS = [
 "tag": "",
 "cat": "bundle",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "由 ZenmoFeiShi/Qx 转换，共 2 条"
 ],
@@ -1983,6 +2108,7 @@ const ITEMS = [
 "tag": "",
 "cat": "bundle",
 "kind": "app",
+"date": "2026-12-27",
 "desc": [
 "由 ZenmoFeiShi/Qx 转换，共 8 条"
 ],
@@ -2002,8 +2128,10 @@ const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
   var kinds = document.getElementById('kinds');
   var toast = document.getElementById('toast');
   var q = document.getElementById('q');
+  var newbtn = document.getElementById('newbtn');
   var cat = 'all';
   var kind = 'all';
+  var byNew = false;
 
   function say(t) {
     toast.textContent = t;
@@ -2059,7 +2187,9 @@ const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
     body.appendChild(row);
     if (it.desc.length) {
       var d = el('div', 'desc');
-      var line = el('div', null, it.desc.join(' · '));
+      var line = el('div');
+      if (byNew && it.date) line.appendChild(el('span', 'chipdate', String(it.date).slice(5)));
+      line.appendChild(document.createTextNode(it.desc.join(' · ')));
       d.appendChild(line);
       body.appendChild(d);
     }
@@ -2086,6 +2216,9 @@ const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
     var rows = ITEMS.filter(function (it) {
       return (cat === 'all' || it.cat === cat) &&
         (kind === 'all' || it.kind === kind) && matches(it, word);
+    });
+    if (byNew) rows = rows.slice().sort(function (a, b) {
+      return String(b.date || '').localeCompare(String(a.date || ''));
     });
     list.innerHTML = '';
     if (!rows.length) {
@@ -2184,6 +2317,11 @@ const KINDS = [['all', '全部'], ['app', 'App'], ['mp', '小程序']];
   });
   document.addEventListener('click', onClick);
   q.addEventListener('input', render);
+  newbtn.addEventListener('click', function () {
+    byNew = !byNew;
+    newbtn.classList.toggle('on', byNew);
+    render();
+  });
   renderChips();
   renderKinds();
   renderShots();
