@@ -1,0 +1,30 @@
+name: 兰湘子 签到 · @beiqiu88
+desc: |-
+  - 每天 08:30 自动签到，通知里带拿到的券；接口明文 JSON，只要 appid + token
+  - 首次需打开「兰湘子」小程序进一次签到页，脚本自动抓登录态
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/lxz.webp
+category: sign
+version: '2026-12-29'
+date: '2026-12-29'
+http:
+  mitm:
+  - m.restosuite.cn
+  script:
+  - name: lxz
+    match: ^https:\/\/m\.restosuite\.cn\/api\/(user-auth\/auth|base\/customer\/userinfo|crm\/marketing\/sign_in_send_gift\/)
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 1048576
+    timeout: 20
+cron:
+  script:
+  - name: lxz
+    cron: 30 8 * * *
+    timeout: 60
+script-providers:
+  lxz:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/lxz.js?v2
+    interval: 86400
