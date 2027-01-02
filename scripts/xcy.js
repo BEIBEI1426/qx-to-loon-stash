@@ -119,11 +119,12 @@ if (typeof $request !== 'undefined' && $request) {
       appId: p.app_id || old.appId || '',
       kdtId: p.kdt_id || old.kdtId || '',
       checkinId: p.checkinId || old.checkinId || '',
-      cookie: (($request.headers || {}).cookie || ($request.headers || {}).Cookie || old.cookie || '')
+      cookie: (($request.headers || {}).cookie || ($request.headers || {}).Cookie || old.cookie || ''),
+      extra: (($request.headers || {})['extra-data'] || ($request.headers || {})['Extra-Data'] || old.extra || '')
     };
-    if (merged.token && (merged.token !== old.token || merged.cookie !== old.cookie)) {
+    if (merged.token && (merged.token !== old.token || merged.extra !== old.extra)) {
       wr(JSON.stringify(merged), K);
-      say('小菜园', '✅ Cookie 获取成功', 'token/cookie 已保存');
+      say('小菜园', '✅ Cookie 获取成功', 'token/sid 已保存');
     }
   }
   $done({});
@@ -136,7 +137,13 @@ if (typeof $request !== 'undefined' && $request) {
       $done();
       return;
     }
-    var hdr = cfg.cookie ? { cookie: cfg.cookie } : {};
+    var hdr = {};
+    if (cfg.cookie) hdr.cookie = cfg.cookie;
+    if (cfg.extra) {
+      hdr['Extra-Data'] = cfg.extra;
+    } else {
+      hdr['Extra-Data'] = JSON.stringify({ is_weapp: 1, version: '2.251.7.101', client: 'weapp', bizEnv: 'wsc' });
+    }
     var qs = 'app_id=' + encodeURIComponent(cfg.appId) + '&kdt_id=' + encodeURIComponent(cfg.kdtId) +
       '&access_token=' + encodeURIComponent(cfg.token);
     var needId = !cfg.checkinId;
