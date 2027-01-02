@@ -137,13 +137,17 @@ if (typeof $request !== 'undefined' && $request) {
       $done();
       return;
     }
+    if (!cfg.extra || cfg.extra.indexOf('"sid"') < 0) {
+      say('小菜园', '🚫 缺少会话', '打开小菜园商城 → 进签到页一次，抓到 sid 再运行');
+      $done();
+      return;
+    }
     var hdr = {};
     if (cfg.cookie) hdr.cookie = cfg.cookie;
-    if (cfg.extra) {
-      hdr['Extra-Data'] = cfg.extra;
-    } else {
-      hdr['Extra-Data'] = JSON.stringify({ is_weapp: 1, version: '2.251.7.101', client: 'weapp', bizEnv: 'wsc' });
-    }
+    var extraObj = {};
+    try { extraObj = JSON.parse(cfg.extra) || {}; } catch (e) { extraObj = {}; }
+    extraObj.ftime = Date.now();
+    hdr['Extra-Data'] = JSON.stringify(extraObj);
     var qs = 'app_id=' + encodeURIComponent(cfg.appId) + '&kdt_id=' + encodeURIComponent(cfg.kdtId) +
       '&access_token=' + encodeURIComponent(cfg.token);
     var needId = !cfg.checkinId;

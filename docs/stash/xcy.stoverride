@@ -12,7 +12,7 @@ http:
   mitm:
   - h5.youzan.com
   script:
-  - name: xcy_v4
+  - name: xcy_v5
     match: ^https:\/\/h5\.youzan\.com\/wscump\/checkin\/
     type: request
     engine: auto
@@ -21,10 +21,10 @@ http:
     timeout: 20
 cron:
   script:
-  - name: xcy_v4
+  - name: xcy_v5
     cron: 40 8 * * *
     timeout: 60
 script-providers:
-  xcy_v4:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xcy.js?v4
+  xcy_v5:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xcy.js?v5
     interval: 3600
