@@ -1,4 +1,4 @@
-name: 淘宝闪购 幸运星签到 v18 · @beiqiu88
+name: 淘宝闪购 幸运星签到 v19 · @beiqiu88
 desc: |-
   - 每天 09:30 自动签到（淘宝闪购 / 原饿了么「幸运星」互动中心），通知里报余额、奖励和任务进度
   - 首次需打开「淘宝」App →「淘宝闪购」（原饿了么）→「幸运星」一次，自动抓 cookie / x-umt / x-utdid / x-ele-ua
@@ -15,7 +15,7 @@ http:
   - h5.ele.me
   - h5.m.ele.me
   script:
-  - name: shangou_v18
+  - name: shangou_v19
     match: ^https:\/\/waimai-guide\.ele\.me\/
     type: request
     engine: auto
@@ -24,10 +24,10 @@ http:
     timeout: 20
 cron:
   script:
-  - name: shangou_v18
+  - name: shangou_v19
     cron: 30 9 * * *
     timeout: 60
 script-providers:
-  shangou_v18:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/shangou.js?v18
+  shangou_v19:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/shangou.js?v19
     interval: 3600

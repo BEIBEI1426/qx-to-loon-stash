@@ -92,7 +92,7 @@ var CPN = ['PLAY_NOTICE_CPN', 'INTERACT_RESOURCE_CPN', 'MORE_MENU_CPN', 'STAR_MS
 var RISK_RE = /FAIL_BIZ_USER_RISK|RISK_USER|USER_RISK|risk_check_error|用户存在风险/;
 var ALREADY_RE = /HAS_SIGN_IN|ALREADY|REPEAT|已经签到|已签到/;
 var DIAG = {};
-var BUILD = 'v18';
+var BUILD = 'v19';
 
 function rd(k) {
   try {
@@ -343,9 +343,13 @@ Session.prototype.call = function (api, ver, data, opt) {
   if (o.aladdin) {
     plans.push({ name: 'query-get', payload: plans[0].payload, qs: aladQs, mode: 'get' });
     plans.push({ name: 'form-body', payload: plans[0].payload, qs: aladQs, mode: 'post', body: formOf(plans[0].payload) });
-    plans.push({ name: 'nested', payload: JSON.stringify(Object.assign({}, base, { aladdin: alad })), qs: '', mode: 'post' });
+    var nested = JSON.stringify(Object.assign({}, base, { aladdin: alad }));
+    plans.push({ name: 'nested', payload: nested, qs: '', mode: 'post' });
+    // data 放进请求体（有的网关 POST 只读 body）
+    plans.push({ name: 'nested-form', payload: nested, qs: '', mode: 'post', body: formOf(nested) });
     if (o.bizId) {
-      // missionCollectionId 位置试探：平铺 collectionId / 塞进 aladdin
+      var numId = Number(o.bizId);
+      var numBase = Object.assign({}, base, { missionCollectionId: numId });
       plans.push({
         name: 'nested-collection',
         payload: JSON.stringify(Object.assign({}, base, { aladdin: alad, collectionId: o.bizId })),
@@ -355,6 +359,13 @@ Session.prototype.call = function (api, ver, data, opt) {
         name: 'nested-alad-coll',
         payload: JSON.stringify(Object.assign({}, base, { aladdin: Object.assign({}, alad, { missionCollectionId: o.bizId }) })),
         qs: '', mode: 'post'
+      });
+      plans.push({ name: 'nested-num', payload: JSON.stringify(Object.assign({}, numBase, { aladdin: alad })), qs: '', mode: 'post' });
+      plans.push({
+        name: 'nested-num-form',
+        payload: JSON.stringify(Object.assign({}, numBase, { aladdin: alad })),
+        qs: '', mode: 'post',
+        body: formOf(JSON.stringify(Object.assign({}, numBase, { aladdin: alad })))
       });
     }
   }
