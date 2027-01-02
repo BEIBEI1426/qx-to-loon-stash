@@ -91,6 +91,7 @@ var CPN = ['PLAY_NOTICE_CPN', 'INTERACT_RESOURCE_CPN', 'MORE_MENU_CPN', 'STAR_MS
 var RISK_RE = /FAIL_BIZ_USER_RISK|RISK_USER|USER_RISK|risk_check_error|用户存在风险/;
 var ALREADY_RE = /HAS_SIGN_IN|ALREADY|REPEAT|已经签到|已签到/;
 var DIAG = {};
+var BUILD = 'v16';
 
 function rd(k) {
   try {
@@ -584,6 +585,7 @@ else {
     var out = [];
     var collId = COLLECTION;
     var finish = function () {
+      out.push('· 脚本 ' + BUILD);
       if (s.cookie && s.cookie !== acc.cookie) {
         acc.cookie = s.cookie;
         wr(JSON.stringify(acc), K_ACC);
