@@ -78,6 +78,14 @@ var A_SIGN_RECEIVE = 'mtop.alsc.interact.playapp.signin.component.signinandrecei
 var A_SIGN_ONLY = 'mtop.alsc.interact.playapp.signin.component.recordsignin';
 var ASAC_SIGNIN = 'alsc3Lhy681SA5TT4iLHgL3';
 var ASAC_PAGEVIEW = 'alscFS8BNTO6jivYS7XOAM';
+var ASAC_TRIGGER = '2A21607NIIT1ND5C4YXJ6C';
+var ASAC_PRIZE = 'alscadOjfleDPawx9zVoT0';
+var A_TASK_QUERY = 'mtop.ele.biz.growth.task.core.querytask';
+var A_TASK_PAGEVIEW = 'mtop.ele.biz.growth.task.event.pageview';
+var A_TASK_TRIGGER = 'mtop.ele.biz.growth.task.event.trigger';
+var A_TASK_PRIZE = 'mtop.ele.biz.growth.task.core.receiveprize';
+var ALADDIN = { prodVersion: '12.8.8', ttid: 'android@eleme_android_12.8.8' };
+var COLLECTION = '3112';
 var BIZ = 'interact_center', PAGE_VER = '1.4.34';
 var CPN = ['PLAY_NOTICE_CPN', 'INTERACT_RESOURCE_CPN', 'MORE_MENU_CPN', 'STAR_MSG_CONTENT_CPN', 'PLAY_RESOURCE_CPN', 'INTERACT_CENTER_SKIN_COMPONENT', 'INTERACT_CENTER_BUBBLE', 'INTERACT_CENTER_LOTTERY'];
 var RISK_RE = /FAIL_BIZ_USER_RISK|RISK_USER|USER_RISK|risk_check_error|用户存在风险/;
@@ -210,6 +218,9 @@ Session.prototype.token = function () {
   var tk = ckGet(this.cookie, '_m_h5_tk');
   return tk ? tk.split('_')[0] : '';
 };
+Session.prototype.locInfo = function () {
+  return JSON.stringify([JSON.stringify({ lng: this.lng, lat: this.lat })]);
+};
 Session.prototype.headers = function () {
   var h = {
     'cookie': this.cookie,
@@ -250,14 +261,30 @@ Session.prototype.prime = function () {
     return !!self.token();
   }).catch(function () { return false; });
 };
-Session.prototype.call = function (api, ver, data, asac) {
+Session.prototype.call = function (api, ver, data, opt) {
   var self = this;
-  var payload = JSON.stringify(data || {});
+  var o = (typeof opt === 'string') ? { asac: opt } : (opt || {});
+  var body = data || {};
+  if (o.aladdin) {
+    body = Object.assign({}, body, {
+      platform: 'android',
+      product: 'eleme',
+      prodVersion: ALADDIN.prodVersion,
+      ttid: ALADDIN.ttid,
+      locationInfos: this.locInfo()
+    });
+  }
+  var payload = JSON.stringify(body);
   var t = String(Date.now());
   var sign = md5(this.token() + '&' + t + '&' + APPKEY + '&' + payload);
   var qs = 'jsv=' + JSV + '&appKey=' + APPKEY + '&t=' + t + '&sign=' + sign + '&api=' + api +
     '&v=' + ver + '&type=originaljson&dataType=json&data=' + encodeURIComponent(payload);
-  if (asac) qs += '&asac=' + asac;
+  if (o.asac) qs += '&asac=' + o.asac;
+  if (o.aladdin) {
+    qs += '&platform=android&product=eleme&prodVersion=' + ALADDIN.prodVersion +
+      '&ttid=' + encodeURIComponent(ALADDIN.ttid) +
+      '&locationInfos=' + encodeURIComponent(this.locInfo());
+  }
   var url = 'https://' + HOST + '/h5/' + api + '/' + ver + '/' + SUBVER + '/?' + qs;
   return postReq(url, '', this.headers()).then(function (r) {
     self.absorb(r.headers);
@@ -288,6 +315,140 @@ function findStar(node, depth) {
     }
   }
   return null;
+}
+
+/* ---------- 任务引擎 ---------- */
+function actionTypeOf(task) {
+  return String(((task.actionConfig || {}).actionType) || '').toUpperCase();
+}
+function stageState(task) {
+  var stages = task.missionStageDTOS || [];
+  for (var i = 0; i < stages.length; i++) {
+    var st = stages[i] || {};
+    var sa = st.sourceAction || {};
+    var claimable = st.status === 'FINISH' && st.rewardStatus !== 'SUCCESS' &&
+      sa.actionSubtype !== 'NO_REWARD' &&
+      sa.actionSubSubType !== 'REWARD_SEND_AUTO' &&
+      sa.actionSubSubType !== 'NOTIFY_REACH_STAGE';
+    if (claimable) return st;
+  }
+  return null;
+}
+function taskQuery(s, collId) {
+  return s.call(A_TASK_QUERY, '1.0', {
+    bizScene: BIZ,
+    accountPlan: 'HAVANA_COMMON',
+    longitude: s.lng,
+    latitude: s.lat,
+    locationInfos: s.locInfo(),
+    missionCollectionId: collId,
+    launchChannels: '[]'
+  }, { aladdin: true });
+}
+function doPageview(s, task, collId) {
+  var kv = (task.actionConfig || {}).actionValue || {};
+  var st = parseInt(kv.pageStageTime, 10);
+  var payload = {
+    sync: true, bizScene: BIZ, accountPlan: 'HAVANA_COMMON',
+    longitude: s.lng, latitude: s.lat, locationInfos: s.locInfo(),
+    collectionId: task.missionCollectionId, missionId: task.missionDefId,
+    pageFrom: kv.pageSpm || '', actionCode: 'PAGEVIEW',
+    viewTime: String(isFinite(st) && st > 0 ? st : 15),
+    asac: ASAC_PAGEVIEW
+  };
+  if (task.instanceId) payload.instanceId = task.instanceId;
+  return s.call(A_TASK_PAGEVIEW, '1.1', payload, { aladdin: true, asac: ASAC_PAGEVIEW });
+}
+function doTrigger(s, task) {
+  var av = (task.actionConfig || {}).actionValue || {};
+  var scene = av.scenceCode || '';
+  var times = Number(av.finalStageCount) || 1;
+  var bizScene = String(task.missionDefId);
+  var run = function (k) {
+    if (k >= times) return Promise.resolve(true);
+    var now = Date.now();
+    var payload = {
+      bizScene: bizScene, latitude: s.lat, longitude: s.lng,
+      riskScene: 'duobao_external', eventType: 'THIRD', eventSubType: 'EVENT_FINISH',
+      eventId: now, eventIdemPotent: now, eventTime: now, triggerType: 'SYNC',
+      collectionId: String(task.missionCollectionId), missionId: String(task.missionDefId),
+      missionXId: task.missionXId || '', accountPlan: 'HAVANA_COMMON',
+      locationInfos: s.locInfo()
+    };
+    return s.call(A_TASK_TRIGGER, '1.1', payload, { aladdin: true, asac: ASAC_TRIGGER }).then(function (r) {
+      var ret = String((r && r.ret) || '');
+      if (!r.ok && /417/.test(ret) && scene && bizScene !== scene) {
+        bizScene = scene;
+        return run(k);
+      }
+      if (!r.ok) return false;
+      return run(k + 1);
+    });
+  };
+  return run(0);
+}
+function doPrize(s, task) {
+  var st = stageState(task);
+  if (!st) return Promise.resolve(false);
+  var payload = {
+    missionCollectionId: task.missionCollectionId,
+    missionId: task.missionDefId,
+    missionXId: task.missionXId,
+    extInfo: JSON.stringify({ triggerScene: 'MISSION_LIST' }),
+    asac: ASAC_PRIZE,
+    bizScene: BIZ,
+    accountPlan: 'HAVANA_COMMON',
+    latitude: s.lat,
+    longitude: s.lng,
+    locationInfos: s.locInfo()
+  };
+  if (task.instanceId) payload.instanceId = task.instanceId;
+  if (st.stageCount) payload.count = st.stageCount;
+  if (st.stageSum) payload.sum = st.stageSum;
+  return s.call(A_TASK_PRIZE, '1.0', payload, { aladdin: true, asac: ASAC_PRIZE }).then(function (r) {
+    return !!(r && r.ok);
+  });
+}
+function runTasks(s, collId, out) {
+  return taskQuery(s, collId).then(function (q) {
+    var ret = String((q && q.ret) || '');
+    if (!q || !q.ok) {
+      if (/USER_VALIDATE/.test(ret)) out.push('⚠️ 任务接口要人机验证（滑块），本轮跳过');
+      else out.push('任务查询失败：' + ret.slice(0, 40));
+      return null;
+    }
+    var list = (q.data && q.data.mlist) || [];
+    if (!list.length) { out.push('任务列表为空'); return null; }
+    var acted = 0;
+    var idx = 0;
+    var next = function () {
+      if (idx >= list.length) return Promise.resolve();
+      var task = list[idx++];
+      var type = actionTypeOf(task);
+      var step;
+      if (type === 'BROWSE') step = doPageview(s, task, collId).then(function (r) { return !!(r && r.ok); });
+      else if (type === 'THIRD') step = doTrigger(s, task);
+      else step = Promise.resolve(false);
+      return step.then(function (okd) { if (okd) acted++; return next(); })
+        .catch(function () { return next(); });
+    };
+    return next().then(function () {
+      return taskQuery(s, collId).then(function (q2) {
+        var fresh = (q2 && q2.data && q2.data.mlist) || [];
+        var claimed = 0;
+        var j = 0;
+        var claimNext = function () {
+          if (j >= fresh.length) return Promise.resolve();
+          var t = fresh[j++];
+          return doPrize(s, t).then(function (okd) { if (okd) claimed++; return claimNext(); })
+            .catch(function () { return claimNext(); });
+        };
+        return claimNext().then(function () {
+          out.push('任务：打点 ' + acted + ' 项，领奖 ' + claimed + ' 个');
+        });
+      });
+    });
+  });
 }
 
 /* ---------- 抓包分支 ---------- */
@@ -322,6 +483,7 @@ else {
     try { acc = JSON.parse(raw); } catch (e) { acc = { cookie: raw }; }
     var s = new Session(acc);
     var out = [];
+    var collId = COLLECTION;
     var finish = function () {
       if (s.cookie && s.cookie !== acc.cookie) {
         acc.cookie = s.cookie;
@@ -341,6 +503,7 @@ else {
         cpnCodes: JSON.stringify(CPN)
       }).then(function (home) {
         var lh = home.data || {};
+        if (lh.missionCollectionId) collId = lh.missionCollectionId;
         var star = findStar(lh, 0);
         if (star === null) star = Number((((lh.property || {}).data || {}).STAR || {}).amount || 0);
         out.push('⭐ 幸运星 ' + star);
@@ -390,6 +553,8 @@ else {
         };
         return attempt(0);
       });
+    }).then(function () {
+      return runTasks(s, collId, out).catch(function () {});
     }).then(function () {
       finish();
     }).catch(function (e) {
