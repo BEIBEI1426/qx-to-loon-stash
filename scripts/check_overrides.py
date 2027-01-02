@@ -180,6 +180,18 @@ def check_file(path, network=False):
         if not isinstance(mk, dict) or not mk.get('match'):
             errs.append(f'mock[{i}] 缺少 match')
 
+    # 名字里写了 v9 这类版本号时，必须和脚本地址的 ?vN 对得上，避免装完分不清版本
+    nv = re.search(r'\bv(\d+)\b', str(data.get('name') or ''))
+    if nv and providers:
+        vers = set()
+        for p in providers.values():
+            mm = re.search(r'\?v(\d+)$', str((p or {}).get('url') or ''))
+            if mm:
+                vers.add(mm.group(1))
+        if vers and nv.group(1) not in vers:
+            errs.append(f'名字里的 v{nv.group(1)} 与脚本地址的 '
+                        + '/'.join('v' + v for v in sorted(vers)) + ' 不一致')
+
     if network:
         for name, p in providers.items():
             url = (p or {}).get('url')
