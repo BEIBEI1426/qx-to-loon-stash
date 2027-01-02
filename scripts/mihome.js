@@ -74,7 +74,27 @@ var LEGO = 'https://act-api.retail.mi.com/mtop/act/lego/task/done/v2';
 var BAL = 'https://xiaomishop.retail.mi.com/mtop/xiaomishop/mi/amount/personal/center/info';
 var UA_APP = 'MiHome/11.10.201.367 CFNetwork/3896.100.1.2.1 Darwin/27.0.0';
 var KEEP = ['equipmenttype', 'x-user-agent', 'd-id', 'd-model', 'cookie', 'user-agent'];
-var BUILD = 'v7';
+var BUILD = 'v8';
+/* 节奏：像真人一样停留、间隔，避免十来条任务在几十秒内做完
+ * 测试时可以注入 __MIHOME_PACE 把等待压到毫秒级 */
+var PACE = (typeof __MIHOME_PACE !== 'undefined' && __MIHOME_PACE) ? __MIHOME_PACE : {
+  start: [10, 60],     /* 开跑前随机等，别每天都在整点同一秒 */
+  sign: [2, 4],        /* 签到 do → done */
+  dwell: [10, 12],     /* 「浏览 10 秒」类任务，do → done 之间真的待一会儿 */
+  gap: [6, 15],        /* 两条任务之间 */
+  budget: 340          /* 整轮预算（秒），超了就留到明天 */
+};
+function rnd(pair) {
+  var a = Number(pair[0]) || 0;
+  var b = Number(pair[1]) || a;
+  return a + Math.floor(Math.random() * (b - a + 1));
+}
+function sleep(ms) {
+  return new Promise(function (r) { setTimeout(r, ms); });
+}
+function wait(range) {
+  return sleep(rnd(range) * 1000);
+}
 
 function rd(k) {
   try {
@@ -279,6 +299,7 @@ else {
     }
     var t0 = today();
     var now = Date.now();
+    var startedAt = 0;
     var hh = heads(d);
     var lines = [];
     var okSign = 0, okTask = 0, gain = 0, fails = 0;
@@ -296,7 +317,9 @@ else {
       var s = signList[si++];
       return token(s.taskId, s.actId).then(function (tk) {
         if (!tk) { fails++; lines.push('⚠️ ' + s.name + ' 没拿到 token'); return nextSign(); }
-        return post(SHOP + 'done', JSON.stringify([{}, { taskToken: tk, actId: s.actId, taskType: 110 }]), hh)
+        return wait(PACE.sign).then(function () {
+          return post(SHOP + 'done', JSON.stringify([{}, { taskToken: tk, actId: s.actId, taskType: 110 }]), hh);
+        })
           .then(function (r) {
             var aw = (r && r.data && r.data.awardList) || [];
             if (r && r.code === 0 && aw.length) {
@@ -328,13 +351,23 @@ else {
     });
     var ti = 0;
     var lh = heads(d, { needlogin: 'true' });
+    /* 每做完一条，随机歇一会儿再下一条；最后一条不再等 */
+    var afterEach = function () {
+      return ti < taskList.length ? wait(PACE.gap).then(nextTask) : nextTask();
+    };
     var nextTask = function () {
       if (ti >= taskList.length) return Promise.resolve();
+      if (Date.now() - startedAt > PACE.budget * 1000) {
+        lines.push('⏸ 还剩 ' + (taskList.length - ti) + ' 条，明天接着跑');
+        return Promise.resolve();
+      }
       var id = taskList[ti++];
       var t = d.tasks[id];
       return token(id, t.actId).then(function (tk) {
         if (!tk) { fails++; lines.push('⚠️ ' + t.name + ' 没拿到 token'); return nextTask(); }
-        return post(LEGO, JSON.stringify([{}, { taskToken: tk, taskType: '200' }]), lh)
+        return wait(PACE.dwell).then(function () {
+          return post(LEGO, JSON.stringify([{}, { taskToken: tk, taskType: '200' }]), lh);
+        })
           .then(function (r) {
             var aw = (r && r.data && r.data.awardList) || [];
             if (r && r.code === 0 && aw.length) {
@@ -348,12 +381,12 @@ else {
               lines.push('❌ ' + t.name + '：' + why(r).slice(0, 40));
             }
             save(d);
-            return nextTask();
+            return afterEach();
           });
       }).catch(function (e) {
         fails++;
         lines.push('❌ ' + t.name + ' 异常：' + String(e).slice(0, 40));
-        return nextTask();
+        return afterEach();
       });
     };
 
@@ -363,7 +396,8 @@ else {
         .catch(function () { return null; });
     };
 
-    nextSign().then(nextTask).then(balance).then(function (amt) {
+    wait(PACE.start).then(function () { startedAt = Date.now(); return nextSign(); })
+      .then(nextTask).then(balance).then(function (amt) {
       var head;
       if (gain > 0) head = '✅ 米金 +' + gain;
       else if (okSign + okTask > 0) head = '✅ 签到 ' + okSign + ' · 任务 ' + okTask;
@@ -372,7 +406,7 @@ else {
       var tail = lines.slice(0, 8).join('\n');
       if (lines.length > 8) tail += '\n…另 ' + (lines.length - 8) + ' 条';
       if (amt !== null && amt !== undefined) tail += '\n💰 米金余额 ' + amt;
-      tail += '\n· 脚本 ' + BUILD;
+      tail += '\n· 用时 ' + Math.round((Date.now() - startedAt) / 1000) + 's · 脚本 ' + BUILD;
       say('米家商城', head, tail);
       $done();
     }).catch(function (e) {

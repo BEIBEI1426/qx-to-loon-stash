@@ -1,6 +1,7 @@
 name: 米家商城 签到与任务 · @beiqiu88
 desc: |-
   - 每天 08:50 自动签到（两个签到活动）+ 做完浏览类米金任务，支付类与过期任务自动跳过
+  - 按真人节奏走：每条约停留 10 秒、任务间随机歇几秒，整轮 3-5 分钟
   - 打开米家 App → 商城 随便翻一页就会抓设备头；进一次签到页/任务页会抓到签到活动与任务清单
   - 任务清单来自导航页响应，之后页面刷新会自动补新任务，无需重新导入
 author: '@beiqiu88'
@@ -15,20 +16,20 @@ http:
   - act-api.retail.mi.com
   - xiaomishop.retail.mi.com
   script:
-  - name: mihome_v7
+  - name: mihome_v8
     match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/act\/infinite\/
     type: request
     engine: auto
     require-body: true
     max-size: 1048576
     timeout: 20
-  - name: mihome_v7
+  - name: mihome_v8
     match: ^https:\/\/shop-api\.retail\.mi\.com\/
     type: response
     engine: auto
     require-body: false
     timeout: 20
-  - name: mihome_v7
+  - name: mihome_v8
     match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/venue\/(page|batch)
     type: response
     engine: auto
@@ -37,10 +38,10 @@ http:
     timeout: 20
 cron:
   script:
-  - name: mihome_v7
+  - name: mihome_v8
     cron: 50 8 * * *
-    timeout: 90
+    timeout: 400
 script-providers:
-  mihome_v7:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v7
+  mihome_v8:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v8
     interval: 3600
