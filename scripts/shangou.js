@@ -92,7 +92,7 @@ var CPN = ['PLAY_NOTICE_CPN', 'INTERACT_RESOURCE_CPN', 'MORE_MENU_CPN', 'STAR_MS
 var RISK_RE = /FAIL_BIZ_USER_RISK|RISK_USER|USER_RISK|risk_check_error|用户存在风险/;
 var ALREADY_RE = /HAS_SIGN_IN|ALREADY|REPEAT|已经签到|已签到/;
 var DIAG = {};
-var BUILD = 'v19';
+var BUILD = 'v20';
 
 function rd(k) {
   try {
@@ -420,6 +420,18 @@ function deepFindKey(node, re, depth) {
   }
   return null;
 }
+/* 首页里所有 15 位以上的长 ID（mtop 的活动/集合 id 都是这种），带字段路径 */
+function collectIds(node, path, out, depth) {
+  if (!node || typeof node !== 'object' || (depth || 0) > 6 || out.length >= 8) return;
+  for (var k in node) {
+    if (!Object.prototype.hasOwnProperty.call(node, k)) continue;
+    var v = node[k];
+    var p = path ? path + '.' + k : k;
+    if (typeof v === 'string' && /^\d{15,}$/.test(v)) { out.push(p + '=' + v); continue; }
+    if (typeof v === 'number' && v > 1e14) { out.push(p + '=' + v); continue; }
+    if (v && typeof v === 'object') collectIds(v, p, out, (depth || 0) + 1);
+  }
+}
 
 /* ---------- 任务引擎 ---------- */
 function actionTypeOf(task) {
@@ -521,6 +533,7 @@ function runTasks(s, collId, out) {
       else {
         out.push('任务查询失败：' + (ret || '无返回').slice(0, 40) + ' 集合=' + collId);
         if (DIAG.homeKeys) out.push('首页字段：' + DIAG.homeKeys);
+        if (DIAG.ids) out.push('首页长ID：' + DIAG.ids);
         if (s.trace && s.trace.length) out.push('通道明细：' + s.trace.join(' | '));
       }
       return null;
@@ -635,6 +648,9 @@ else {
       }).then(function (home) {
         var lh = home.data || {};
         DIAG.homeKeys = Object.keys(lh).slice(0, 8).join(',');
+        var idList = [];
+        collectIds(lh, '', idList, 0);
+        DIAG.ids = idList.join(' | ');
         var cid = deepFindKey(lh, /missionCollectionId/i, 0) || deepFindKey(lh, /^collectionId$/i, 0);
         if (cid && !rd(K_TASK)) collId = cid;
         var star = findStar(lh, 0);
