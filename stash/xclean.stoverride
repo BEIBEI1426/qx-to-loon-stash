@@ -4,8 +4,8 @@ author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 icon: https://beibei1426.github.io/qx-to-loon-stash/icons/xclean.webp
 category: ad
-version: '2026-12-27'
-date: '2026-12-27'
+version: '2027-01-02'
+date: '2027-01-02'
 http:
   mitm:
   - x.com
@@ -40,5 +40,5 @@ http:
     binary-mode: false
 script-providers:
   xclean:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XClean.js?v3
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XClean.js?v6
     interval: 86400

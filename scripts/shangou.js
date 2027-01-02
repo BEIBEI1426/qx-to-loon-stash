@@ -1,7 +1,7 @@
 /* --- 签到战报上报（added by BEIBEI1426，勿删） --- */
 (function () {
   var g = (typeof globalThis !== "undefined") ? globalThis : this;
-  var KEY = "shangou", NAME = "淘宝幸运星 签到", AUTHOR = "beiqiu";
+  var KEY = "shangou", NAME = "淘宝闪购 幸运星签到 v11", AUTHOR = "beiqiu";
   var lastT = 0;
   function rd(k) {
     try {
@@ -327,7 +327,8 @@ Session.prototype.call = function (api, ver, data, opt) {
     var t = String(Date.now());
     var sign = md5(self.token() + '&' + t + '&' + APPKEY + '&' + payload);
     var qs = 'jsv=' + JSV + '&appKey=' + APPKEY + '&t=' + t + '&sign=' + sign + '&api=' + api +
-      '&v=' + ver + '&type=originaljson&dataType=json&data=' + encodeURIComponent(payload) + (extraQs || '');
+      '&v=' + ver + '&type=originaljson&dataType=json&data=' + encodeURIComponent(payload) +
+      (extraQs || '') + (o.extraQs || '');
     var hh = self.headers();
     if (o.asac) hh.asac = o.asac;
     hh['x-eleme-requestid'] = randHex(32) + '|' + t;
@@ -341,6 +342,7 @@ Session.prototype.call = function (api, ver, data, opt) {
     plans.push({ name: 'form-body', payload: plans[0].payload, qs: aladQs, mode: 'post', body: formOf(plans[0].payload) });
     plans.push({ name: 'nested', payload: JSON.stringify(Object.assign({}, base, { aladdin: alad })), qs: '', mode: 'post' });
   }
+  self.trace = [];
   var run = function (i, last) {
     if (i >= plans.length) return last || { ok: false, ret: '无响应', data: {} };
     var p = plans[i];
@@ -348,6 +350,7 @@ Session.prototype.call = function (api, ver, data, opt) {
     var send = (p.mode === 'get') ? getReq(req.url, req.headers) : postReq(req.url, p.body || '', req.headers);
     return send.then(function (r) {
       var res = parse(r);
+      self.trace.push(p.name + ':' + String(res.ret || '').slice(0, 40));
       if (res.ok) { self.variant = p.name; return res; }
       if (!/CLIENT_PARAM_ALADDIN|BIZPARAM_MISSED|PARAM_MISSED|缺少业务参数/i.test(res.ret)) { self.variant = p.name; return res; }
       return run(i + 1, res);
@@ -403,7 +406,7 @@ function taskQuery(s, collId) {
     locationInfos: s.locInfo(),
     missionCollectionId: collId,
     launchChannels: '[]'
-  }, { aladdin: true });
+  }, { aladdin: true, extraQs: '&missionCollectionId=' + encodeURIComponent(collId) });
 }
 function doPageview(s, task, collId) {
   var kv = (task.actionConfig || {}).actionValue || {};
@@ -474,7 +477,10 @@ function runTasks(s, collId, out) {
     var ret = String((q && q.ret) || '');
     if (!q || !q.ok) {
       if (/USER_VALIDATE/.test(ret)) out.push('⚠️ 任务接口要人机验证（滑块），本轮跳过');
-      else out.push('任务查询失败：' + (ret || '无返回').slice(0, 70) + (s.variant ? '（通道 ' + s.variant + '）' : ''));
+      else {
+        out.push('任务查询失败：' + (ret || '无返回').slice(0, 40));
+        if (s.trace && s.trace.length) out.push('通道明细：' + s.trace.join(' | '));
+      }
       return null;
     }
     var list = (q.data && q.data.mlist) || [];

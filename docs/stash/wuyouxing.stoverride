@@ -1,0 +1,43 @@
+name: 无忧行签到与每日任务 · @Nzmgs
+desc: |-
+  - 签到 · 来源 ZenmoFeiShi/Qx · 自动转换
+  - 定时：每天 07:37
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/wuyouxing.webp
+category: sign
+version: '2027-01-02'
+date: '2027-01-02'
+http:
+  mitm:
+  - app.jegotrip.com.cn
+  - app3.jegotrip.com.cn
+  force-http-engine:
+  - app.jegotrip.com.cn
+  - app3.jegotrip.com.cn
+  script:
+  - name: wuyouxing
+    match: ^https:\/\/app3\.jegotrip\.com\.cn\/api\/userCenter\/v3\/signIn(\?.*)?$
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+  - name: wuyouxing
+    match: ^https:\/\/app3?\.jegotrip\.com\.cn\/.*
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 2097152
+    timeout: 60
+    binary-mode: false
+cron:
+  script:
+  - name: wuyouxing
+    cron: 37 7 * * *
+    timeout: 60
+script-providers:
+  wuyouxing:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wuyouxing.js?v2
+    interval: 86400
