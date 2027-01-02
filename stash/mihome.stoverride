@@ -1,7 +1,8 @@
-name: 米家商城 签到 · @beiqiu88
+name: 绫冲鍟嗗煄 绛惧埌涓庝换鍔?路 @beiqiu88
 desc: |-
-  - 每天 08:50 自动签两个签到活动（米家商城「签到得米金」），do → done 领奖
-  - 首次需打开米家 App → 商城 → 签到页，各点一次签到，脚本自动抓设备头和活动 id
+  - 姣忓ぉ 08:50 鑷姩绛惧埌锛堜袱涓鍒版椿鍔級+ 鍋氬畬娴忚绫荤背閲戜换鍔★紝鏀粯/杩囨湡浠诲姟鑷姩璺宠繃
+  - 棣栨闇€鍦ㄧ背瀹?App 鈫?鍟嗗煄 閲岀偣涓€娆＄鍒般€佽繘涓€娆′换鍔￠〉锛岃剼鏈嚜鍔ㄦ姄璁惧澶村拰浠诲姟娓呭崟
+  - 浠诲姟娓呭崟鏉ヨ嚜瀵艰埅椤靛搷搴旓紝涔嬪悗椤甸潰鍒锋柊浼氳嚜鍔ㄨˉ鏂颁换鍔★紝鏃犻渶閲嶆柊瀵煎叆
 author: '@beiqiu88'
 homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
 icon: https://beibei1426.github.io/qx-to-loon-stash/icons/mihome.webp
@@ -11,20 +12,29 @@ date: '2027-01-03'
 http:
   mitm:
   - shop-api.retail.mi.com
+  - act-api.retail.mi.com
+  - xiaomishop.retail.mi.com
   script:
-  - name: mihome
+  - name: mihome_v5
     match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/act\/infinite\/
     type: request
     engine: auto
     require-body: true
     max-size: 1048576
     timeout: 20
+  - name: mihome_v5
+    match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/venue\/(page|batch)
+    type: response
+    engine: auto
+    require-body: true
+    max-size: 3145728
+    timeout: 20
 cron:
   script:
-  - name: mihome
+  - name: mihome_v5
     cron: 50 8 * * *
-    timeout: 60
+    timeout: 90
 script-providers:
-  mihome:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v2
+  mihome_v5:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v5
     interval: 3600
