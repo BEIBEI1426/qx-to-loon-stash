@@ -90,6 +90,7 @@ var BIZ = 'interact_center', PAGE_VER = '1.4.34';
 var CPN = ['PLAY_NOTICE_CPN', 'INTERACT_RESOURCE_CPN', 'MORE_MENU_CPN', 'STAR_MSG_CONTENT_CPN', 'PLAY_RESOURCE_CPN', 'INTERACT_CENTER_SKIN_COMPONENT', 'INTERACT_CENTER_BUBBLE', 'INTERACT_CENTER_LOTTERY'];
 var RISK_RE = /FAIL_BIZ_USER_RISK|RISK_USER|USER_RISK|risk_check_error|用户存在风险/;
 var ALREADY_RE = /HAS_SIGN_IN|ALREADY|REPEAT|已经签到|已签到/;
+var DIAG = {};
 
 function rd(k) {
   try {
@@ -506,6 +507,7 @@ function runTasks(s, collId, out) {
       if (/USER_VALIDATE/.test(ret)) out.push('⚠️ 任务接口要人机验证（滑块），本轮跳过');
       else {
         out.push('任务查询失败：' + (ret || '无返回').slice(0, 40) + ' 集合=' + collId);
+        if (DIAG.homeKeys) out.push('首页字段：' + DIAG.homeKeys);
         if (s.trace && s.trace.length) out.push('通道明细：' + s.trace.join(' | '));
       }
       return null;
@@ -600,6 +602,7 @@ else {
         cpnCodes: JSON.stringify(CPN)
       }).then(function (home) {
         var lh = home.data || {};
+        DIAG.homeKeys = Object.keys(lh).slice(0, 8).join(',');
         var cid = deepFindKey(lh, /missionCollectionId/i, 0) || deepFindKey(lh, /^collectionId$/i, 0);
         if (cid) collId = cid;
         var star = findStar(lh, 0);
