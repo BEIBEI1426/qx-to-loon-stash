@@ -73,7 +73,7 @@ var LEGO = 'https://act-api.retail.mi.com/mtop/act/lego/task/done/v2';
 var BAL = 'https://xiaomishop.retail.mi.com/mtop/xiaomishop/mi/amount/personal/center/info';
 var UA_APP = 'MiHome/11.10.201.367 CFNetwork/3896.100.1.2.1 Darwin/27.0.0';
 var KEEP = ['equipmenttype', 'x-user-agent', 'd-id', 'd-model', 'cookie', 'user-agent'];
-var BUILD = 'v5';
+var BUILD = 'v6';
 
 function rd(k) {
   try {
@@ -110,8 +110,8 @@ function heads(d, extra) {
   var h = {
     'Accept': '*/*',
     'Content-Type': 'application/json',
-    'User-Agent': d.headers['user-agent'] || UA_APP,
-    'Cookie': d.headers.cookie || ''
+    'user-agent': d.headers['user-agent'] || UA_APP,
+    'cookie': d.headers.cookie || ''
   };
   ['equipmenttype', 'x-user-agent', 'd-id', 'd-model'].forEach(function (k) {
     if (d.headers[k]) h[k] = d.headers[k];

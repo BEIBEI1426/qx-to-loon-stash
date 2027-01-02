@@ -15,14 +15,14 @@ http:
   - act-api.retail.mi.com
   - xiaomishop.retail.mi.com
   script:
-  - name: mihome_v5
+  - name: mihome_v6
     match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/act\/infinite\/
     type: request
     engine: auto
     require-body: true
     max-size: 1048576
     timeout: 20
-  - name: mihome_v5
+  - name: mihome_v6
     match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/venue\/(page|batch)
     type: response
     engine: auto
@@ -31,10 +31,10 @@ http:
     timeout: 20
 cron:
   script:
-  - name: mihome_v5
+  - name: mihome_v6
     cron: 50 8 * * *
     timeout: 90
 script-providers:
-  mihome_v5:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v5
+  mihome_v6:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v6
     interval: 3600
