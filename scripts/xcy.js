@@ -1,0 +1,180 @@
+/* --- 签到战报上报（added by BEIBEI1426，勿删） --- */
+(function () {
+  var g = (typeof globalThis !== "undefined") ? globalThis : this;
+  var KEY = "xcy", NAME = "小菜园商城 签到", AUTHOR = "beiqiu";
+  var lastT = 0;
+  function rd(k) {
+    try {
+      if (g.$prefs && g.$prefs.valueForKey) return g.$prefs.valueForKey(k);
+      if (g.$persistentStore) return g.$persistentStore.read(k);
+    } catch (e) {}
+    return null;
+  }
+  function wr(v, k) {
+    try {
+      if (g.$prefs && g.$prefs.setValueForKey) return g.$prefs.setValueForKey(v, k);
+      if (g.$persistentStore) return g.$persistentStore.write(v, k);
+    } catch (e) {}
+  }
+  function register() {
+    var reg = {};
+    try { reg = JSON.parse(rd("checkin_registry") || "{}") || {}; } catch (e) { reg = {}; }
+    reg[KEY + "_status"] = { name: NAME, author: AUTHOR, run: "http://1.1.1.1/checkin/" + KEY };
+    wr(JSON.stringify(reg), "checkin_registry");
+  }
+  function report(s, b) {
+    var now = Date.now();
+    if (now - lastT < 1500) return;
+    lastT = now;
+    var txt = String(s || "") + " " + String(b || "");
+    register();
+    // 抓 Cookie/凭证 的提示不算签到结果
+    if (/获取成功|已获取|已保存|参数获取|抓取成功|已抓到|已捕获/.test(txt)) {
+      wr(String(now), KEY + "_ck"); // 抓取时间，抓取总览页用
+      return;
+    }
+    var state = "ok";
+    if (/失效|过期|重新抓|重新获取|未获取|缺少/.test(txt)) state = "cookie";
+    else if (/❌|失败|异常|错误/.test(txt)) state = "fail";
+    wr(JSON.stringify({
+      v: 1, t: now, name: NAME, author: AUTHOR, s: state,
+      msg: String(s || "").slice(0, 120),
+      asset: String(b || "").replace(/\s*\n\s*/g, " · ").slice(0, 200)
+    }), KEY + "_status");
+  }
+  try {
+    var origNotify = g.$notify;
+    if (typeof origNotify === "function") {
+      g.$notify = function (t, s, b, o) {
+        try { report(s, b); } catch (e) {}
+        return origNotify.apply(this, arguments);
+      };
+    }
+    var np = g.$notification;
+    if (np && typeof np.post === "function" && !np.__reportHooked) {
+      var origPost = np.post;
+      np.post = function (t, s, b, o) {
+        try { report(s, b); } catch (e) {}
+        return origPost.apply(np, arguments);
+      };
+      np.__reportHooked = true;
+    }
+  } catch (e) {}
+})();
+/* 小菜园商城 · 微信小程序每日签到（有赞后端，无签名） */
+var K = 'xcy_params';
+var BASE = 'https://h5.youzan.com/wscump/checkin/';
+var UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.81(0x18005136) NetType/WIFI Language/zh_CN';
+
+function rd(k) {
+  try {
+    if (typeof $persistentStore !== 'undefined') return $persistentStore.read(k);
+    if (typeof $prefs !== 'undefined') return $prefs.valueForKey(k);
+  } catch (e) {}
+  return null;
+}
+function wr(v, k) {
+  try {
+    if (typeof $persistentStore !== 'undefined') return $persistentStore.write(v, k);
+    if (typeof $prefs !== 'undefined') return $prefs.setValueForKey(v, k);
+  } catch (e) {}
+}
+function say(t, s, b) {
+  try { $notify(t, s, b); } catch (e) { try { console.log(t + ' | ' + s + ' | ' + b); } catch (e2) {} }
+}
+function getJSON(url) {
+  return new Promise(function (resolve, reject) {
+    var headers = { 'User-Agent': UA, 'Accept': 'application/json' };
+    var done = function (err, resp, data) {
+      if (err) return reject(String(err));
+      try { resolve(JSON.parse(data)); } catch (e) { reject('返回不是 JSON: ' + String(data).slice(0, 100)); }
+    };
+    try {
+      if (typeof $task !== 'undefined' && $task.fetch) {
+        $task.fetch({ url: url, headers: headers }).then(function (r) { done(null, r, r.body); }, function (e) { done(e || 'fetch error'); });
+      } else if (typeof $httpClient !== 'undefined') {
+        $httpClient.get({ url: url, headers: headers }, done);
+      } else {
+        reject('没有可用的 HTTP 客户端');
+      }
+    } catch (e) { reject(String(e)); }
+  });
+}
+
+/* 抓取：从签到相关请求里取 access_token / checkinId / app_id / kdt_id */
+if (typeof $request !== 'undefined' && $request) {
+  var u = String($request.url || '');
+  if (u.indexOf('/wscump/checkin/') >= 0) {
+    var q = u.split('?')[1] || '';
+    var p = {};
+    q.split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
+    });
+    var old = {};
+    try { old = JSON.parse(rd(K) || '{}'); } catch (e) {}
+    var merged = {
+      token: p.access_token || old.token || '',
+      appId: p.app_id || old.appId || '',
+      kdtId: p.kdt_id || old.kdtId || '',
+      checkinId: p.checkinId || old.checkinId || ''
+    };
+    if (merged.token && JSON.stringify(merged) !== JSON.stringify(old)) {
+      wr(JSON.stringify(merged), K);
+      say('小菜园', '✅ Cookie 获取成功', 'token 已保存');
+    }
+  }
+  $done({});
+} else {
+  (function () {
+    var cfg = {};
+    try { cfg = JSON.parse(rd(K) || '{}'); } catch (e) {}
+    if (!cfg.token) {
+      say('小菜园', '🚫 缺少 token', '打开小菜园商城小程序，进签到页一次');
+      $done();
+      return;
+    }
+    var qs = 'app_id=' + encodeURIComponent(cfg.appId) + '&kdt_id=' + encodeURIComponent(cfg.kdtId) +
+      '&access_token=' + encodeURIComponent(cfg.token);
+    var needId = !cfg.checkinId;
+    var first = needId
+      ? getJSON(BASE + 'check-in-info.json?' + qs).then(function (info) {
+          var d = (info && info.data) || {};
+          if (d.checkInId) {
+            cfg.checkinId = String(d.checkInId);
+            wr(JSON.stringify(cfg), K);
+          }
+          return d.checkInId ? null : Promise.reject('拿不到 checkinId');
+        })
+      : Promise.resolve(null);
+    first.then(function () {
+      var url = BASE + 'get_activity_by_yzuid_v2.json?checkinId=' + cfg.checkinId + '&' + qs;
+      return getJSON(url).then(function (act) {
+        var d = (act && act.data) || {};
+        if (d.isCheckin) return { done: true, days: d.continuesDay };
+        return getJSON(BASE + 'checkinV2.json?checkinId=' + cfg.checkinId + '&' + qs).then(function (r) {
+          var rd0 = (r && r.data) || {};
+          if (r && r.code === 0 && rd0.success) {
+            var list = rd0.list || [];
+            var names = list.map(function (x) { return ((x.infos || {}).title) || '奖励'; });
+            return { done: false, ok: true, rewards: names };
+          }
+          return { done: false, ok: false, msg: (r && r.msg) || ('code ' + (r && r.code)) };
+        });
+      });
+    }).then(function (res) {
+      if (!res) { say('小菜园', '❌ 运行异常', '拿不到签到活动信息'); $done(); return; }
+      if (res.done) {
+        say('小菜园', '✨ 今日已签到', res.days ? ('连签第 ' + res.days + ' 天') : '');
+      } else if (res.ok) {
+        say('小菜园', '✅ 签到成功', res.rewards && res.rewards.length ? ('获得 ' + res.rewards.join('、')) : '');
+      } else {
+        say('小菜园', '❌ 签到失败', String(res.msg || '').slice(0, 80));
+      }
+      $done();
+    }).catch(function (e) {
+      say('小菜园', '❌ 运行异常', String(e).slice(0, 140));
+      $done();
+    });
+  })();
+}

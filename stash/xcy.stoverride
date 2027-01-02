@@ -1,0 +1,30 @@
+name: 小菜园商城 签到 · @beiqiu88
+desc: |-
+  - 每天 08:40 自动签到（有赞后端，接口无签名，只要 access_token）
+  - 首次需打开「小菜园商城」小程序进一次签到页，脚本自动抓 token
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/xcy.webp
+category: sign
+version: '2027-01-03'
+date: '2027-01-03'
+http:
+  mitm:
+  - h5.youzan.com
+  script:
+  - name: xcy
+    match: ^https:\/\/h5\.youzan\.com\/wscump\/checkin\/
+    type: request
+    engine: auto
+    require-body: false
+    max-size: 1048576
+    timeout: 20
+cron:
+  script:
+  - name: xcy
+    cron: 40 8 * * *
+    timeout: 60
+script-providers:
+  xcy:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/xcy.js?v2
+    interval: 3600
