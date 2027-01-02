@@ -414,11 +414,15 @@ function runTasks(s, collId, out) {
     var ret = String((q && q.ret) || '');
     if (!q || !q.ok) {
       if (/USER_VALIDATE/.test(ret)) out.push('⚠️ 任务接口要人机验证（滑块），本轮跳过');
-      else out.push('任务查询失败：' + ret.slice(0, 40));
+      else out.push('任务查询失败：' + (ret || '无返回').slice(0, 60));
       return null;
     }
     var list = (q.data && q.data.mlist) || [];
-    if (!list.length) { out.push('任务列表为空'); return null; }
+    if (!list.length) {
+      var keys = Object.keys(q.data || {}).slice(0, 6).join(',');
+      out.push('任务列表为空（data keys: ' + keys + '）');
+      return null;
+    }
     var acted = 0;
     var idx = 0;
     var next = function () {
@@ -554,7 +558,9 @@ else {
         return attempt(0);
       });
     }).then(function () {
-      return runTasks(s, collId, out).catch(function () {});
+      return runTasks(s, collId, out).catch(function (e) {
+        out.push('任务异常：' + String((e && e.message) || e).slice(0, 90));
+      });
     }).then(function () {
       finish();
     }).catch(function (e) {
