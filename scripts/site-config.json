@@ -66,6 +66,7 @@
   "hidden": [
     "mlnb-inline",
     "mlnb-ghproxy",
-    "mlnb-now"
+    "mlnb-now",
+    "route-dewu"
   ]
 }

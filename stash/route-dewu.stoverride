@@ -1,0 +1,15 @@
+name: 得物 抓包分流 · @beiqiu88
+desc: |-
+  - 临时用：把得物相关域名转到本机 mitmproxy（192.168.43.163:8080）
+  - 抓完就删掉，不影响正常上网
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+category: tool
+version: '2027-01-03'
+date: '2027-01-03'
+rules:
+- DOMAIN-SUFFIX,dewu.com,mitmproxy
+- DOMAIN-SUFFIX,dewuapp.com,mitmproxy
+- DOMAIN-SUFFIX,poizon.com,mitmproxy
+- DOMAIN-KEYWORD,dewu,mitmproxy
+- DOMAIN-KEYWORD,poizon,mitmproxy
