@@ -392,6 +392,20 @@ function findStar(node, depth) {
   }
   return null;
 }
+/* 递归找 missionCollectionId / collectionId 这类集合号 */
+function deepFindKey(node, re, depth) {
+  if (!node || typeof node !== 'object' || (depth || 0) > 7) return null;
+  for (var k in node) {
+    if (!Object.prototype.hasOwnProperty.call(node, k)) continue;
+    var v = node[k];
+    if (re.test(k) && (typeof v === 'string' || typeof v === 'number') && String(v) !== '') return String(v);
+    if (v && typeof v === 'object') {
+      var hit = deepFindKey(v, re, (depth || 0) + 1);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
 
 /* ---------- 任务引擎 ---------- */
 function actionTypeOf(task) {
@@ -586,7 +600,8 @@ else {
         cpnCodes: JSON.stringify(CPN)
       }).then(function (home) {
         var lh = home.data || {};
-        if (lh.missionCollectionId) collId = lh.missionCollectionId;
+        var cid = deepFindKey(lh, /missionCollectionId/i, 0) || deepFindKey(lh, /^collectionId$/i, 0);
+        if (cid) collId = cid;
         var star = findStar(lh, 0);
         if (star === null) star = Number((((lh.property || {}).data || {}).STAR || {}).amount || 0);
         out.push('⭐ 幸运星 ' + star);
