@@ -66,6 +66,7 @@
  * 浏览：shop-api  infinite/do → act-api act/lego/task/done/v2（taskType "200"）
  * 任务清单来自 navi/venue/page|batch 响应里 taskType 110 / 200 的条目
  *   110 = 签到（每天一次）  200 = 浏览任务（浏览 10 秒 +5 米金之类）
+ * 设备头（Cookie 等）在两个阶段都抓：签到请求里抓，页面响应里的 $request 也抓
  */
 var K = 'mihome_acts';
 var SHOP = 'https://shop-api.retail.mi.com/mtop/mf/act/infinite/';
@@ -73,7 +74,7 @@ var LEGO = 'https://act-api.retail.mi.com/mtop/act/lego/task/done/v2';
 var BAL = 'https://xiaomishop.retail.mi.com/mtop/xiaomishop/mi/amount/personal/center/info';
 var UA_APP = 'MiHome/11.10.201.367 CFNetwork/3896.100.1.2.1 Darwin/27.0.0';
 var KEEP = ['equipmenttype', 'x-user-agent', 'd-id', 'd-model', 'cookie', 'user-agent'];
-var BUILD = 'v6';
+var BUILD = 'v7';
 
 function rd(k) {
   try {
@@ -106,6 +107,21 @@ function load() {
   return d;
 }
 function save(d) { wr(JSON.stringify(d), K); }
+/* 从任意请求头里挑出要留的几项（键名大小写不敏感） */
+function pickKeep(src) {
+  var out = {};
+  var h = src || {};
+  KEEP.forEach(function (k) {
+    var v = h[k];
+    if (!v) {
+      for (var kk in h) {
+        if (String(kk).toLowerCase() === k) { v = h[kk]; break; }
+      }
+    }
+    if (v) out[k] = v;
+  });
+  return out;
+}
 function heads(d, extra) {
   var h = {
     'Accept': '*/*',
@@ -163,19 +179,9 @@ function why(r) {
 if (typeof $response === 'undefined' && typeof $request !== 'undefined' && $request) {
   var u = String($request.url || '');
   if (/\/mtop\/mf\/act\/infinite\/do(\?|$)/.test(u)) {
-    var hd = $request.headers || {};
-    var keep = {};
-    KEEP.forEach(function (k) {
-      var v = hd[k];
-      if (!v) {
-        for (var kk in hd) {
-          if (String(kk).toLowerCase() === k) { v = hd[kk]; break; }
-        }
-      }
-      if (v) keep[k] = v;
-    });
     var d0 = load();
     var before = d0.signs.length + Object.keys(d0.tasks).length;
+    var keep = pickKeep($request.headers);
     for (var k1 in keep) d0.headers[k1] = keep[k1];
     var p = {};
     try {
@@ -195,15 +201,26 @@ if (typeof $response === 'undefined' && typeof $request !== 'undefined' && $requ
   }
   $done({});
 }
-/* ---------- 从商城页面响应里收集签到 / 浏览任务 ---------- */
+/* ---------- 响应阶段：任何商城响应都能补设备头；导航页响应还能补任务清单 ---------- */
 else if (typeof $response !== 'undefined' && $response) {
+  var d1 = load();
+  var touched = false;
+  var rq = (typeof $request !== 'undefined' && $request) ? ($request.headers || {}) : {};
+  var keep2 = pickKeep(rq);
+  var hadCookie = !!d1.headers.cookie;
+  if (keep2.cookie) {
+    for (var k3 in keep2) {
+      if (d1.headers[k3] !== keep2[k3]) { d1.headers[k3] = keep2[k3]; touched = true; }
+    }
+  }
+  d1.seen = (Number(d1.seen || 0) || 0) + 1;
+  var addS = 0, addT = 0, fin = 0;
   try {
     var body = String($response.body || '');
-    if (body && body.length < 3000000 && body.indexOf('taskName') >= 0) {
-      var d1 = load();
+    if (body && body.length < 3000000 && body.indexOf('taskName') >= 0 && body.indexOf('taskType') >= 0) {
+      var t0r = today();
       var list = [];
       walkTasks(JSON.parse(body), list, 0);
-      var t0 = today(), addS = 0, addT = 0, fin = 0;
       list.forEach(function (t) {
         var id = String(t.taskId || '');
         var type = Number(t.taskType);
@@ -221,7 +238,7 @@ else if (typeof $response !== 'undefined' && $response) {
           }
           s.actId = String(t.actId);
           s.name = name;
-          if (doneNow && s.at !== t0) { s.at = t0; fin++; }
+          if (doneNow && s.at !== t0r) { s.at = t0r; fin++; }
         } else if (type === 200) {
           var tk = d1.tasks[id];
           if (!tk) {
@@ -233,17 +250,19 @@ else if (typeof $response !== 'undefined' && $response) {
           tk.name = name;
           tk.subType = Number(t.subType || 0);
           if (t.endTime) tk.end = Number(t.endTime);
-          if (doneNow && tk.at !== t0) { tk.at = t0; fin++; }
+          if (doneNow && tk.at !== t0r) { tk.at = t0r; fin++; }
         }
       });
-      if (addS || addT || fin) {
-        save(d1);
-        say('米家商城', (addS || addT) ? '✅ 任务清单已保存' : '✅ 任务状态已同步',
-          '签到 ' + d1.signs.length + ' 个 · 浏览任务 ' + Object.keys(d1.tasks).length + ' 个' +
-          (fin ? '\n今日已完成 ' + fin + ' 项' : ''));
-      }
     }
   } catch (e) {}
+  if (touched || addS || addT || fin || !hadCookie) save(d1);
+  if (!hadCookie && d1.headers.cookie) {
+    say('米家商城', '✅ 参数已保存', 'Cookie 已抓到 · 签到 ' + d1.signs.length + ' 个 · 浏览任务 ' + Object.keys(d1.tasks).length + ' 个');
+  } else if (addS || addT || fin) {
+    say('米家商城', (addS || addT) ? '✅ 任务清单已保存' : '✅ 任务状态已同步',
+      '签到 ' + d1.signs.length + ' 个 · 浏览任务 ' + Object.keys(d1.tasks).length + ' 个' +
+      (fin ? '\n今日已完成 ' + fin + ' 项' : ''));
+  }
   $done({});
 }
 /* ---------- 定时执行 ---------- */
@@ -251,7 +270,10 @@ else {
   (function () {
     var d = load();
     if (!d.headers.cookie) {
-      say('米家商城', '🚫 缺少登录态', '米家 App → 商城 → 进一次签到页和任务页');
+      var seen = Number(d.seen || 0) || 0;
+      say('米家商城', '🚫 缺少登录态',
+        seen ? ('已看到 ' + seen + ' 个米家请求，但没有取到 Cookie。\n在米家 → 商城 里随便打开一个页面，再看有没有「参数已保存」通知')
+             : '脚本还没看到任何米家请求。\n1) 覆写是否已启用  2) 打开米家 → 商城 随便翻一下，应弹「参数已保存」');
       $done();
       return;
     }
