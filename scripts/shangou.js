@@ -231,11 +231,16 @@ function getReq(url, headers) {
 function Session(acc) {
   this.cookie = String(acc.cookie || '').trim();
   this.umt = acc.umt || '';
-  this.utdid = acc.utdid || '';
-  this.eleUa = acc.eleUa || '';
   this.uid = (/UTUSER=([^;]+)/.exec(this.cookie) || [])[1] || '';
   this.lat = 0;
   this.lng = 0;
+  // 小程序设备指纹：按 cookie 派生，保证每个账号稳定
+  var seed = md5(this.cookie + '|mp');
+  var models = ['22081212C', 'PHB110', 'V2134A', 'SM-S9080', 'PJZ110', 'LIO-AN00', 'M2011K2C', 'PGT-AN10'];
+  var vers = ['13', '12', '14', '11'];
+  this.model = models[parseInt(seed.slice(0, 2), 16) % models.length];
+  this.aver = vers[parseInt(seed.slice(2, 4), 16) % vers.length];
+  this.utdid = (seed + seed).slice(0, 24);
 }
 Session.prototype.token = function () {
   var tk = ckGet(this.cookie, '_m_h5_tk');
@@ -252,13 +257,19 @@ Session.prototype.headers = function () {
     'content-type': 'application/x-www-form-urlencoded',
     'referer': 'https://servicewechat.com/' + MP_APPID + '/831/page-frame.html',
     'origin': 'https://servicewechat.com',
-    'x-tap': 'wx'
+    'x-tap': 'wx',
+    'x-utdid': this.utdid,
+    'x-ele-ua': 'RenderWay/miniProgram MiniAppId/' + MP_APPID + ' MiniAppVersion/' + MP_VER +
+      ' DeviceId/' + (this.uid || '') + ' AppName/Wechat Xiaomi/' + this.model + '/Android ' + this.aver +
+      ' Wechat/' + WX_VER + ' channel/wechat_app subChannel/wechat_app.default Longitude/' +
+      Number(this.lng).toFixed(4) + ' Latitude/' + Number(this.lat).toFixed(4),
+    'user-agent': 'Mozilla/5.0 (Linux; Android ' + this.aver + '; ' + this.model +
+      ' Build/TKQ1.220829.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/107.0.0.0 ' +
+      'Mobile Safari/537.36 XWEB/1160 MMWEBSDK/20230805 MicroMessenger/' + WX_VER +
+      ' WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64 MiniProgramEnv/android'
   };
-  if (this.utdid) h['x-utdid'] = this.utdid;
-  if (this.eleUa) h['x-ele-ua'] = this.eleUa;
   if (this.umt) h['x-umt'] = this.umt;
   if (this.uid) h['x-uid'] = this.uid;
-  h['user-agent'] = 'Mozilla/5.0 (Linux; Android 13; PHB110 Build/TKQ1.220829.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/107.0.0.0 Mobile Safari/537.36 XWEB/1160 MMWEBSDK/20230805 MicroMessenger/' + WX_VER + ' WeChat/arm64 Weixin NetType/WIFI Language/zh_CN ABI/arm64 MiniProgramEnv/android';
   return h;
 };
 Session.prototype.absorb = function (headers) {
