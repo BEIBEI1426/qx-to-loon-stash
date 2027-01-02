@@ -1,0 +1,30 @@
+name: 米家商城 签到 · @beiqiu88
+desc: |-
+  - 每天 08:50 自动签两个签到活动（米家商城「签到得米金」），do → done 领奖
+  - 首次需打开米家 App → 商城 → 签到页，各点一次签到，脚本自动抓设备头和活动 id
+author: '@beiqiu88'
+homepage: https://github.com/BEIBEI1426/qx-to-loon-stash
+icon: https://beibei1426.github.io/qx-to-loon-stash/icons/mihome.webp
+category: sign
+version: '2027-01-03'
+date: '2027-01-03'
+http:
+  mitm:
+  - shop-api.retail.mi.com
+  script:
+  - name: mihome
+    match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/act\/infinite\/
+    type: request
+    engine: auto
+    require-body: true
+    max-size: 1048576
+    timeout: 20
+cron:
+  script:
+  - name: mihome
+    cron: 50 8 * * *
+    timeout: 60
+script-providers:
+  mihome:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v2
+    interval: 3600
