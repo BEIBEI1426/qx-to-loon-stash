@@ -298,43 +298,59 @@ Session.prototype.prime = function () {
 Session.prototype.call = function (api, ver, data, opt) {
   var self = this;
   var o = (typeof opt === 'string') ? { asac: opt } : (opt || {});
-  var body = data || {};
-  if (o.aladdin) {
-    body = Object.assign({}, body, {
-      platform: 'android',
-      product: 'eleme',
-      prodVersion: ALADDIN.prodVersion,
-      ttid: ALADDIN.ttid,
-      locationInfos: this.locInfo()
-    });
-  }
-  var payload = JSON.stringify(body);
-  var t = String(Date.now());
-  var sign = md5(this.token() + '&' + t + '&' + APPKEY + '&' + payload);
-  var qs = 'jsv=' + JSV + '&appKey=' + APPKEY + '&t=' + t + '&sign=' + sign + '&api=' + api +
-    '&v=' + ver + '&type=originaljson&dataType=json&data=' + encodeURIComponent(payload);
-  if (o.aladdin) {
-    qs += '&platform=android&product=eleme&prodVersion=' + ALADDIN.prodVersion +
-      '&ttid=' + encodeURIComponent(ALADDIN.ttid) +
-      '&locationInfos=' + encodeURIComponent(this.locInfo());
-  }
-  var url = 'https://' + HOST + '/h5/' + api + '/' + ver + '/' + SUBVER + '/?' + qs;
-  var hh = this.headers();
-  if (o.asac) hh.asac = o.asac;
-  hh['x-eleme-requestid'] = randHex(32) + '|' + t;
+  var base = data || {};
+  var alad = {
+    platform: 'android',
+    product: 'eleme',
+    prodVersion: ALADDIN.prodVersion,
+    ttid: ALADDIN.ttid,
+    locationInfos: this.locInfo()
+  };
+  var aladQs = '&platform=android&product=eleme&prodVersion=' + ALADDIN.prodVersion +
+    '&ttid=' + encodeURIComponent(ALADDIN.ttid) +
+    '&locationInfos=' + encodeURIComponent(ALADDIN.locationInfos || this.locInfo());
+  var aladBody = 'platform=android&product=eleme&prodVersion=' + ALADDIN.prodVersion +
+    '&ttid=' + encodeURIComponent(ALADDIN.ttid) +
+    '&locationInfos=' + encodeURIComponent(this.locInfo());
   var parse = function (r) {
     self.absorb(r.headers);
-    var body = {};
-    try { body = JSON.parse(r.body) || {}; } catch (e) { body = {}; }
-    var ret = Array.isArray(body.ret) ? (body.ret[0] || '') : String(body.ret || '');
-    var d = (body.data && body.data.data) || body.data || {};
+    var jb = {};
+    try { jb = JSON.parse(r.body) || {}; } catch (e) { jb = {}; }
+    var ret = Array.isArray(jb.ret) ? (jb.ret[0] || '') : String(jb.ret || '');
+    var d = (jb.data && jb.data.data) || jb.data || {};
     return { ok: ret.indexOf('SUCCESS') === 0, ret: ret, data: d };
   };
-  return postReq(url, '', hh).then(function (r) {
-    var res = parse(r);
-    if (res.ok || !/CLIENT_PARAM_ALADDIN/i.test(res.ret)) return res;
-    return getReq(url, hh).then(parse).catch(function () { return res; });
-  });
+  var build = function (payload, extraQs) {
+    var t = String(Date.now());
+    var sign = md5(self.token() + '&' + t + '&' + APPKEY + '&' + payload);
+    var qs = 'jsv=' + JSV + '&appKey=' + APPKEY + '&t=' + t + '&sign=' + sign + '&api=' + api +
+      '&v=' + ver + '&type=originaljson&dataType=json&data=' + encodeURIComponent(payload) + (extraQs || '');
+    var hh = self.headers();
+    if (o.asac) hh.asac = o.asac;
+    hh['x-eleme-requestid'] = randHex(32) + '|' + t;
+    return { url: 'https://' + HOST + '/h5/' + api + '/' + ver + '/' + SUBVER + '/?' + qs, headers: hh };
+  };
+  // 四种投放通道：query+POST / query+GET / form-body / data 内嵌 aladdin
+  var mergedPayload = o.aladdin ? JSON.stringify(Object.assign({}, base, alad)) : JSON.stringify(base);
+  var plans = [{ name: 'query', payload: mergedPayload, qs: o.aladdin ? aladQs : '', mode: 'post' }];
+  if (o.aladdin) {
+    plans.push({ name: 'query-get', payload: plans[0].payload, qs: aladQs, mode: 'get' });
+    plans.push({ name: 'form-body', payload: plans[0].payload, qs: aladQs, mode: 'post', body: aladBody });
+    plans.push({ name: 'nested', payload: JSON.stringify(Object.assign({}, base, { aladdin: alad })), qs: '', mode: 'post' });
+  }
+  var run = function (i, last) {
+    if (i >= plans.length) return last || { ok: false, ret: '无响应', data: {} };
+    var p = plans[i];
+    var req = build(p.payload, p.qs);
+    var send = (p.mode === 'get') ? getReq(req.url, req.headers) : postReq(req.url, p.body || '', req.headers);
+    return send.then(function (r) {
+      var res = parse(r);
+      if (res.ok) { self.variant = p.name; return res; }
+      if (!/CLIENT_PARAM_ALADDIN/i.test(res.ret)) { self.variant = p.name; return res; }
+      return run(i + 1, res);
+    }).catch(function () { return run(i + 1, last); });
+  };
+  return run(0, null);
 };
 function num() {
   for (var i = 0; i < arguments.length; i++) {
@@ -489,7 +505,7 @@ function runTasks(s, collId, out) {
             .catch(function () { return claimNext(); });
         };
         return claimNext().then(function () {
-          out.push('任务：打点 ' + acted + ' 项，领奖 ' + claimed + ' 个');
+          out.push('任务：打点 ' + acted + ' 项，领奖 ' + claimed + ' 个' + (s.variant ? '（通道 ' + s.variant + '）' : ''));
         });
       });
     });
