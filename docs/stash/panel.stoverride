@@ -39,7 +39,7 @@ tiles:
   backgroundColor: '#64D2FF'
 script-providers:
   ypc-panel:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v8
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v9
     interval: 86400
   mlnb-panel:
     url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mlnb-inline2.js
@@ -48,8 +48,8 @@ script-providers:
     url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/cmcc-inline.js
     interval: 86400
   tangdaren-panel:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Tangdaren.js?v3
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Tangdaren.js?v4
     interval: 86400
   weigang-panel:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v6
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v7
     interval: 86400

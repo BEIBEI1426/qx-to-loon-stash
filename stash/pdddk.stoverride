@@ -18,7 +18,7 @@ http:
   - api.pinduoduo.com
   - mobile.yangkeduo.com
   script:
-  - name: pdddk
+  - name: pdddk_r2
     match: ^https:\/\/m\.pinduoduo\.net\/
     type: request
     engine: auto
@@ -26,7 +26,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: pdddk
+  - name: pdddk_r2
     match: ^https:\/\/api\.pinduoduo\.com\/api\/
     type: request
     engine: auto
@@ -34,7 +34,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: pdddk
+  - name: pdddk_r2
     match: ^https:\/\/mobile\.yangkeduo\.com\/
     type: request
     engine: auto
@@ -44,10 +44,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: pdddk
-    cron: 18 8 * * *
+  - name: pdddk_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  pdddk:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js?v5
+  pdddk_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pdddk.js?v7
     interval: 86400

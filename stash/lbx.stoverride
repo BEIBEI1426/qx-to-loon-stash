@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - mall.lbxcn.com
   script:
-  - name: lbx
+  - name: lbx_r2
     match: ^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in
     type: request
     engine: auto
@@ -24,10 +24,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: lbx
-    cron: 1 0 * * *
+  - name: lbx_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  lbx:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LKXDYF.js?v5
+  lbx_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LKXDYF.js?v7
     interval: 86400

@@ -103,6 +103,40 @@
       np.__reportHooked = true;
     }
   } catch (e) {}
+
+  /* --- 随机时段：定时任务带 argument=zw=1 时，每天在 08:00-12:00 里随机挑一个 20 分钟档 --- */
+  try {
+    var ARG = (typeof g.$argument !== "undefined") ? String(g.$argument == null ? "" : g.$argument) : "";
+    var inHttp = (typeof g.$request !== "undefined" && g.$request) || (typeof g.$response !== "undefined" && g.$response);
+    if (!inHttp && ARG.indexOf("zw") >= 0) {
+      var nw = new Date();
+      var mins = nw.getHours() * 60 + nw.getMinutes();
+      var W0 = 480, W1 = 720, STEP = 20;      // 08:00 - 12:00
+      var total = Math.floor((W1 - W0) / STEP);
+      var skip = mins < W0;
+      if (mins >= W0) {
+        var slot = mins >= W1 ? total - 1 : Math.floor((mins - W0) / STEP);
+        var dnum = nw.getFullYear() * 10000 + (nw.getMonth() + 1) * 100 + nw.getDate();
+        var zk = KEY + "_zw";
+        var rec = null;
+        try { rec = JSON.parse(rd(zk) || "null"); } catch (e) { rec = null; }
+        if (!rec || rec.d !== dnum) {
+          rec = { d: dnum, s: Math.floor(Math.random() * total) };
+          wr(JSON.stringify(rec), zk);
+        }
+        if (mins < W1 && slot < rec.s) skip = true;   // 还没轮到今天的档，错过就顺延到下一档
+      }
+      if (skip) {
+        var noop = function () {};
+        var failCb = function (o, cb) { if (typeof cb === "function") cb("zw-skip"); };
+        try { g.$notify = noop; } catch (e) {}
+        try { g.$notification = { post: noop }; } catch (e) {}
+        try { g.$task = { fetch: function () { return Promise.reject("zw-skip"); } }; } catch (e) {}
+        try { g.$httpClient = { get: failCb, post: failCb, put: failCb, delete: failCb }; } catch (e) {}
+        try { if (typeof g.$done === "function") g.$done(); } catch (e) {}
+      }
+    }
+  } catch (e) {}
 })();
 //2026/07/06
 /*

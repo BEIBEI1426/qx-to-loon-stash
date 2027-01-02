@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - app.mixcapp.com
   script:
-  - name: mixc
+  - name: mixc_r2
     match: ^https?:\/\/app\.mixcapp\.com\/mixc\/gateway
     type: request
     engine: auto
@@ -24,10 +24,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: mixc
-    cron: 1 0 * * *
+  - name: mixc_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  mixc:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js?v5
+  mixc_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mixc_signin.js?v7
     interval: 86400

@@ -33,7 +33,7 @@ http:
   - ypc-services.shanghaicang.com.cn
   - ypch5.shanghaicang.com.cn
   script:
-  - name: ypc
+  - name: ypc_r2
     match: ^https?://ypc-services\.shanghaicang\.com\.cn/
     type: request
     engine: auto
@@ -43,11 +43,11 @@ http:
     argument: 'draw=${args.draw}'
 cron:
   script:
-  - name: ypc
-    cron: 5 8 * * *
+  - name: ypc_r2
+    cron: '*/20 8-11 * * *'
     timeout: 60
-    argument: 'draw=${args.draw}'
+    argument: 'draw=${args.draw}&zw=1'
 script-providers:
-  ypc:
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v8
+  ypc_r2:
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ypc.js?v10
     interval: 86400

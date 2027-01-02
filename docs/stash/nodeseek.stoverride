@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - www.nodeseek.com
   script:
-  - name: nodeseek
+  - name: nodeseek_r2
     match: ^https:\/\/www\.nodeseek\.com\/api\/account\/getInfo\/\d+\?readme=1$
     type: request
     engine: auto
@@ -24,10 +24,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: nodeseek
-    cron: 1 0 * * *
+  - name: nodeseek_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  nodeseek:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js?v5
+  nodeseek_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/Nodeseek_NsCheckin.js?v7
     interval: 86400

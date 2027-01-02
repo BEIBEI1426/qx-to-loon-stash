@@ -23,7 +23,7 @@ http:
 cron:
   script:
   - name: summary
-    cron: 30 11 * * *
+    cron: 5 12 * * *
     timeout: 30
 script-providers:
   summary:

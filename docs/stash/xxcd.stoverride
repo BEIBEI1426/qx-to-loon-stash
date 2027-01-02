@@ -16,7 +16,7 @@ http:
   - gateway.starcharge.com
   - gateway.sccncdn.com
   script:
-  - name: xxcd
+  - name: xxcd_r2
     match: ^https:\/\/gateway\.(sccncdn\.com|starcharge\.com)\/apph5\/.*
     type: request
     engine: auto
@@ -26,10 +26,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: xxcd
-    cron: 50 8 * * *
+  - name: xxcd_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  xxcd:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js?v5
+  xxcd_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/XXCD.js?v7
     interval: 86400

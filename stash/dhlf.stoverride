@@ -30,7 +30,7 @@ http:
   - '*.commacube.com'
   - commacube.com
   script:
-  - name: dhlf
+  - name: dhlf_r2
     match: ^https:\/\/[a-z0-9-]+\.commacube\.com\/api\/
     type: request
     engine: auto
@@ -39,11 +39,11 @@ http:
     timeout: 20
 cron:
   script:
-  - name: dhlf
-    cron: 50 8 * * *
+  - name: dhlf_r2
+    cron: '*/20 8-11 * * *'
     timeout: 60
-    argument: 'rank=${args.rank}'
+    argument: 'rank=${args.rank}&zw=1'
 script-providers:
-  dhlf:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/dhlf.js?v5
+  dhlf_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/dhlf.js?v7
     interval: 86400

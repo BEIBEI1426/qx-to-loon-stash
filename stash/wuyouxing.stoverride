@@ -16,7 +16,7 @@ http:
   - app.jegotrip.com.cn
   - app3.jegotrip.com.cn
   script:
-  - name: wuyouxing
+  - name: wuyouxing_r2
     match: ^https:\/\/app3\.jegotrip\.com\.cn\/api\/userCenter\/v3\/signIn(\?.*)?$
     type: request
     engine: auto
@@ -24,7 +24,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: wuyouxing
+  - name: wuyouxing_r2
     match: ^https:\/\/app3?\.jegotrip\.com\.cn\/.*
     type: request
     engine: auto
@@ -34,10 +34,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: wuyouxing
-    cron: 37 7 * * *
+  - name: wuyouxing_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  wuyouxing:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wuyouxing.js?v2
+  wuyouxing_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wuyouxing.js?v4
     interval: 86400

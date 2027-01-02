@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - apigw.zzgqsh.com
   script:
-  - name: guoquan
+  - name: guoquan_r2
     match: ^https:\/\/apigw\.zzgqsh\.com\/mapp\/req\/customer\.(signInList|taskGroup)
     type: request
     engine: auto
@@ -24,10 +24,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: guoquan
-    cron: 20 8 * * *
+  - name: guoquan_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  guoquan:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js?v5
+  guoquan_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/GQSH.js?v7
     interval: 86400

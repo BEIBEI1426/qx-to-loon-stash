@@ -12,7 +12,7 @@ http:
   mitm:
   - m.restosuite.cn
   script:
-  - name: lxz
+  - name: lxz_r2
     match: ^https:\/\/m\.restosuite\.cn\/api\/(user-auth\/auth|base\/customer\/userinfo|crm\/marketing\/sign_in_send_gift\/)
     type: request
     engine: auto
@@ -21,10 +21,11 @@ http:
     timeout: 20
 cron:
   script:
-  - name: lxz
-    cron: 30 8 * * *
+  - name: lxz_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  lxz:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/lxz.js?v2
+  lxz_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/lxz.js?v4
     interval: 86400

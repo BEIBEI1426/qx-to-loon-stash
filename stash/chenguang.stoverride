@@ -16,7 +16,7 @@ http:
   - www.tianshangding.net
   - vip.tianshangding.net
   script:
-  - name: chenguang
+  - name: chenguang_r2
     match: ^https:\/\/www\.tianshangding\.net\/XcxWebService\/TsdXcx\.asmx\/(?:get_vipId|GetOpenid_v2|Get_sessionKey)(?:\?|$)
     type: response
     engine: auto
@@ -24,7 +24,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: chenguang
+  - name: chenguang_r2
     match: ^https:\/\/www\.tianshangding\.net\/.*[?&](?:nzid|openid|vipId)=
     type: request
     engine: auto
@@ -32,7 +32,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: chenguang
+  - name: chenguang_r2
     match: ^https:\/\/vip\.tianshangding\.net\/api\/
     type: request
     engine: auto
@@ -42,10 +42,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: chenguang
-    cron: 16 8 * * *
+  - name: chenguang_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  chenguang:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/chenguang.js?v2
+  chenguang_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/chenguang.js?v4
     interval: 86400

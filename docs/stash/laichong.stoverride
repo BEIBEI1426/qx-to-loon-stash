@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - saas.laichon.com
   script:
-  - name: laichong
+  - name: laichong_r2
     match: ^https:\/\/saas\.laichon\.com\/api\/app\/.*
     type: request
     engine: auto
@@ -24,10 +24,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: laichong
-    cron: 45 8 * * *
+  - name: laichong_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  laichong:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js?v5
+  laichong_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/LaiChong.js?v7
     interval: 86400

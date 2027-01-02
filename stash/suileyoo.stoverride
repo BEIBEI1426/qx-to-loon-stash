@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - m.suileyoo.com
   script:
-  - name: suileyoo
+  - name: suileyoo_r2
     match: ^https:\/\/m\.suileyoo\.com\/api\/user\/profile
     type: request
     engine: auto
@@ -24,10 +24,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: suileyoo
-    cron: 1 0 * * *
+  - name: suileyoo_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  suileyoo:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js?v5
+  suileyoo_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/SLY.js?v7
     interval: 86400

@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - msmarket.msx.digitalyili.com
   script:
-  - name: hlyl
+  - name: hlyl_r2
     match: ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/.*
     type: request
     engine: auto
@@ -22,7 +22,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: hlyl
+  - name: hlyl_r2
     match: ^https?:\/\/msmarket\.msx\.digitalyili\.com\/gateway\/api\/auth\/.*
     type: response
     engine: auto
@@ -32,10 +32,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: hlyl
-    cron: 23 8 * * *
+  - name: hlyl_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  hlyl:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlyl.js?v2
+  hlyl_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/hlyl.js?v4
     interval: 86400

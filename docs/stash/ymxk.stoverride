@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - appapi.changan-mazda.com.cn
   script:
-  - name: ymxk
+  - name: ymxk_r2
     match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/
     type: request
     engine: auto
@@ -22,7 +22,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: ymxk
+  - name: ymxk_r2
     match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)?
     type: response
     engine: auto
@@ -30,7 +30,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: ymxk
+  - name: ymxk_r2
     match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user
     type: response
     engine: auto
@@ -38,7 +38,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: ymxk
+  - name: ymxk_r2
     match: ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2
     type: response
     engine: auto
@@ -48,10 +48,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: ymxk
-    cron: 30 8 * * *
+  - name: ymxk_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  ymxk:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js?v5
+  ymxk_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ymxk.js?v7
     interval: 86400

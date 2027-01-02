@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - parking.whcsbc.com
   script:
-  - name: wytc
+  - name: wytc_r2
     match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/
     type: request
     engine: auto
@@ -22,7 +22,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: wytc
+  - name: wytc_r2
     match: ^https:\/\/parking\.whcsbc\.com\/app\/api\/objs\/.*(?:[Ll]ogin|thirdLogin).*
     type: response
     engine: auto
@@ -32,10 +32,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: wytc
-    cron: 5 9 * * *
+  - name: wytc_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  wytc:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v5
+  wytc_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wytc.js?v7
     interval: 86400

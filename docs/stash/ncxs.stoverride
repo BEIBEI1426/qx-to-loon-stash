@@ -16,7 +16,7 @@ http:
   - pos.meituan.com
   - rms.meituan.com
   script:
-  - name: ncxs
+  - name: ncxs_r2
     match: ^https?:\/\/(?:pos|rms)\.meituan\.com\/(?:api\/v1\/crm\/|api\/v1\/rmsmina\/|diancan\/api\/)
     type: request
     engine: auto
@@ -24,7 +24,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: ncxs
+  - name: ncxs_r2
     match: ^https?:\/\/pos\.meituan\.com\/api\/v1\/adapters\/crm\/member\/(?:login|register)
     type: response
     engine: auto
@@ -34,10 +34,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: ncxs
-    cron: 35 7 * * *
+  - name: ncxs_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  ncxs:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ncxs.js?v5
+  ncxs_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/ncxs.js?v7
     interval: 86400

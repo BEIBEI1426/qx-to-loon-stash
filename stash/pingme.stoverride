@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - api.pingmeapp.net
   script:
-  - name: pingme
+  - name: pingme_r2
     match: ^https:\/\/api\.pingmeapp\.net\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
     type: request
     engine: auto
@@ -22,7 +22,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: pingme
+  - name: pingme_r2
     match: ^https:\/\/api\.pingmeapp\.net\/app\/getInviteCode
     type: response
     engine: auto
@@ -32,10 +32,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: pingme
-    cron: 25 8 * * *
+  - name: pingme_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  pingme:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js?v5
+  pingme_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/pingme.js?v7
     interval: 86400

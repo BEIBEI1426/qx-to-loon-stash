@@ -16,7 +16,7 @@ http:
   - app.nio.com
   - gateway-front-external.nio.com
   script:
-  - name: nio
+  - name: nio_r2
     match: ^https:\/\/gateway-front-external\.nio\.com\/moat\/2001244\/n\/c\/csd-config\/config
     type: request
     engine: auto
@@ -24,7 +24,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: nio
+  - name: nio_r2
     match: ^https:\/\/app\.nio\.com\/n\/c\/award\/v2\/checkin
     type: request
     engine: auto
@@ -34,10 +34,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: nio
-    cron: 40 8 * * *
+  - name: nio_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  nio:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js?v5
+  nio_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/NIO.js?v7
     interval: 86400

@@ -20,7 +20,7 @@ http:
   - shop19400645.m.youzan.com
   - shop19400645.youzan.com
   script:
-  - name: baidi
+  - name: baidi_r2
     match: ^https:\/\/(?:h5(?:\.m)?\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=19208477|(?:app_id|appId)=wxa1dd37e8fb080d9a)(?:&|$)|shop19400645(?:\.m)?\.youzan\.com\/)
     type: request
     engine: auto
@@ -30,10 +30,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: baidi
-    cron: 12 8 * * *
+  - name: baidi_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  baidi:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/baidi.js?v2
+  baidi_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/baidi.js?v4
     interval: 86400

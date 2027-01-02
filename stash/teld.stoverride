@@ -16,7 +16,7 @@ http:
   - sgi.teld.cn
   - sgi.teld.cc
   script:
-  - name: teld
+  - name: teld_r2
     match: ^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke
     type: request
     engine: auto
@@ -26,10 +26,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: teld
-    cron: 25 8 * * *
+  - name: teld_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  teld:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js?v5
+  teld_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/teld.js?v7
     interval: 86400

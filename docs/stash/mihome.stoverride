@@ -16,20 +16,20 @@ http:
   - act-api.retail.mi.com
   - xiaomishop.retail.mi.com
   script:
-  - name: mihome_v8
+  - name: mihome_v8_r2
     match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/act\/infinite\/
     type: request
     engine: auto
     require-body: true
     max-size: 1048576
     timeout: 20
-  - name: mihome_v8
+  - name: mihome_v8_r2
     match: ^https:\/\/shop-api\.retail\.mi\.com\/
     type: response
     engine: auto
     require-body: false
     timeout: 20
-  - name: mihome_v8
+  - name: mihome_v8_r2
     match: ^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/venue\/(page|batch)
     type: response
     engine: auto
@@ -38,10 +38,11 @@ http:
     timeout: 20
 cron:
   script:
-  - name: mihome_v8
-    cron: 50 8 * * *
+  - name: mihome_v8_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 400
 script-providers:
-  mihome_v8:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v8
+  mihome_v8_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/mihome.js?v10
     interval: 3600

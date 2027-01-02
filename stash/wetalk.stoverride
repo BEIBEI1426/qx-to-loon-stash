@@ -32,7 +32,7 @@ http:
   force-http-engine:
   - api.wetalkapp.com
   script:
-  - name: wetalk
+  - name: wetalk_r2
     match: ^https:\/\/api\.wetalkapp\.com\/app\/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)
     type: request
     engine: auto
@@ -41,7 +41,7 @@ http:
     timeout: 60
     binary-mode: false
     argument: 'video=${args.video}'
-  - name: wetalk
+  - name: wetalk_r2
     match: ^https:\/\/api\.wetalkapp\.com\/app\/getInviteCode
     type: response
     engine: auto
@@ -52,11 +52,11 @@ http:
     argument: 'video=${args.video}'
 cron:
   script:
-  - name: wetalk
-    cron: 55 8 * * *
+  - name: wetalk_r2
+    cron: '*/20 8-11 * * *'
     timeout: 60
-    argument: 'video=${args.video}'
+    argument: 'video=${args.video}&zw=1'
 script-providers:
-  wetalk:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js?v6
+  wetalk_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/wetalk.js?v8
     interval: 86400

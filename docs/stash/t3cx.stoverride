@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - passenger.t3go.cn
   script:
-  - name: t3cx
+  - name: t3cx_r2
     match: ^https:\/\/passenger\.t3go\.cn\/
     type: request
     engine: auto
@@ -22,7 +22,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: t3cx
+  - name: t3cx_r2
     match: ^https:\/\/passenger\.t3go\.cn\/cua-user-api-c\/api\/passenger\/v1\/wpn\/checkLogin
     type: response
     engine: auto
@@ -32,10 +32,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: t3cx
-    cron: 18 9 * * *
+  - name: t3cx_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  t3cx:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js?v5
+  t3cx_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/t3.js?v7
     interval: 86400

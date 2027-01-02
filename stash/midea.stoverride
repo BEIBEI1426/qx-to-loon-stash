@@ -16,7 +16,7 @@ http:
   - mcsp.midea.com
   - mcsp-api.midea.com
   script:
-  - name: midea
+  - name: midea_r2
     match: ^https:\/\/mcsp\.midea\.com\/api\/cms_bff\/mcsp-uc-mvip-bff\/app\/login\/wx\/mini\/getLoginInfo\.do
     type: response
     engine: auto
@@ -24,7 +24,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: midea
+  - name: midea_r2
     match: ^https:\/\/mcsp\.midea\.com\/api\/
     type: request
     engine: auto
@@ -32,7 +32,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: midea
+  - name: midea_r2
     match: ^https:\/\/mcsp-api\.midea\.com\/api\/
     type: request
     engine: auto
@@ -42,10 +42,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: midea
-    cron: 10 9 * * *
+  - name: midea_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  midea:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js?v5
+  midea_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/midea.js?v7
     interval: 86400

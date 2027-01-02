@@ -16,7 +16,7 @@ http:
   - uic.youzan.com
   - h5.youzan.com
   script:
-  - name: weigang
+  - name: weigang_r2
     match: ^https:\/\/uic\.youzan\.com\/passport\/
     type: request
     engine: auto
@@ -24,7 +24,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: weigang
+  - name: weigang_r2
     match: ^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json
     type: response
     engine: auto
@@ -32,7 +32,7 @@ http:
     max-size: 2097152
     timeout: 60
     binary-mode: false
-  - name: weigang
+  - name: weigang_r2
     match: ^https:\/\/h5\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=93047526|(?:app_id|appId)=wx4aecbcde2d174feb)(?:&|$)
     type: request
     engine: auto
@@ -42,10 +42,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: weigang
-    cron: 12 8 * * *
+  - name: weigang_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  weigang:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v7
+  weigang_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/weigang.js?v9
     interval: 86400

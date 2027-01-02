@@ -14,7 +14,7 @@ http:
   force-http-engine:
   - calshotapi.sdtsdt.net
   script:
-  - name: calshot
+  - name: calshot_r2
     match: ^https:\/\/calshotapi\.sdtsdt\.net\/api\/v1\/(check-ins\/statistics|co-builder\/profile)
     type: request
     engine: auto
@@ -24,10 +24,11 @@ http:
     binary-mode: false
 cron:
   script:
-  - name: calshot
-    cron: 1 8 * * *
+  - name: calshot_r2
+    cron: '*/20 8-11 * * *'
+    argument: zw=1
     timeout: 60
 script-providers:
-  calshot:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js?v5
+  calshot_r2:
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/CalShot.js?v7
     interval: 86400
