@@ -68,6 +68,7 @@
  */
 var K_ACC = 'shangou_acc';      // {cookie, umt, utdid, eleUa}
 var K_COPY = 'shangou_copy';
+var K_TASK = 'shangou_task';    // App 真实 querytask 的请求体（含 missionCollectionId）
 var HOST = 'waimai-guide.ele.me';
 var APPKEY = '12574478', JSV = '2.7.5', SUBVER = '5.0';
 var PRIME_API = 'mtop.alsc.user.session.ele.check';
@@ -91,7 +92,7 @@ var CPN = ['PLAY_NOTICE_CPN', 'INTERACT_RESOURCE_CPN', 'MORE_MENU_CPN', 'STAR_MS
 var RISK_RE = /FAIL_BIZ_USER_RISK|RISK_USER|USER_RISK|risk_check_error|用户存在风险/;
 var ALREADY_RE = /HAS_SIGN_IN|ALREADY|REPEAT|已经签到|已签到/;
 var DIAG = {};
-var BUILD = 'v16';
+var BUILD = 'v17';
 
 function rd(k) {
   try {
@@ -568,6 +569,20 @@ if (typeof $request !== 'undefined' && $request) {
       say('淘宝幸运星', '✅ Cookie 获取成功', 'cookie/x-umt/x-utdid 已保存');
     }
   }
+  // 抓 App 真实的任务查询请求：把 data 里的真实参数（尤其 missionCollectionId）存下来
+  if (String($request.url || '').indexOf('querytask') >= 0) {
+    var dq = String($request.url).split('data=')[1];
+    if (dq) {
+      dq = dq.split('&')[0];
+      try {
+        var dj = JSON.parse(decodeURIComponent(dq));
+        if (dj && dj.missionCollectionId) {
+          wr(JSON.stringify({ coll: String(dj.missionCollectionId), data: decodeURIComponent(dq) }), K_TASK);
+          say('淘宝幸运星', '✅ 任务参数已抓取', '集合号 ' + dj.missionCollectionId);
+        }
+      } catch (e) {}
+    }
+  }
   $done({});
 }
 /* ---------- 定时分支 ---------- */
@@ -584,6 +599,10 @@ else {
     var s = new Session(acc);
     var out = [];
     var collId = COLLECTION;
+    try {
+      var tpl = JSON.parse(rd(K_TASK) || 'null');
+      if (tpl && tpl.coll) collId = String(tpl.coll);
+    } catch (e) {}
     var finish = function () {
       out.push('· 脚本 ' + BUILD);
       if (s.cookie && s.cookie !== acc.cookie) {
@@ -606,7 +625,7 @@ else {
         var lh = home.data || {};
         DIAG.homeKeys = Object.keys(lh).slice(0, 8).join(',');
         var cid = deepFindKey(lh, /missionCollectionId/i, 0) || deepFindKey(lh, /^collectionId$/i, 0);
-        if (cid) collId = cid;
+        if (cid && !rd(K_TASK)) collId = cid;
         var star = findStar(lh, 0);
         if (star === null) star = Number((((lh.property || {}).data || {}).STAR || {}).amount || 0);
         out.push('⭐ 幸运星 ' + star);
