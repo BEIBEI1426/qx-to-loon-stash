@@ -168,6 +168,11 @@ function md5(str) {
   return (h(a) + h(b) + h(c) + h(d)).toLowerCase();
 }
 /* ---------- cookie ---------- */
+function randHex(len) {
+  var out = '';
+  while (out.length < len) out += Math.floor(Math.random() * 16).toString(16);
+  return out.slice(0, len).toUpperCase();
+}
 function ckGet(cookie, name) {
   var parts = String(cookie || '').split(';');
   for (var i = 0; i < parts.length; i++) {
@@ -279,14 +284,16 @@ Session.prototype.call = function (api, ver, data, opt) {
   var sign = md5(this.token() + '&' + t + '&' + APPKEY + '&' + payload);
   var qs = 'jsv=' + JSV + '&appKey=' + APPKEY + '&t=' + t + '&sign=' + sign + '&api=' + api +
     '&v=' + ver + '&type=originaljson&dataType=json&data=' + encodeURIComponent(payload);
-  if (o.asac) qs += '&asac=' + o.asac;
   if (o.aladdin) {
     qs += '&platform=android&product=eleme&prodVersion=' + ALADDIN.prodVersion +
       '&ttid=' + encodeURIComponent(ALADDIN.ttid) +
       '&locationInfos=' + encodeURIComponent(this.locInfo());
   }
   var url = 'https://' + HOST + '/h5/' + api + '/' + ver + '/' + SUBVER + '/?' + qs;
-  return postReq(url, '', this.headers()).then(function (r) {
+  var hh = this.headers();
+  if (o.asac) hh.asac = o.asac;
+  hh['x-eleme-requestid'] = randHex(16) + '|' + t;
+  return postReq(url, '', hh).then(function (r) {
     self.absorb(r.headers);
     var body = {};
     try { body = JSON.parse(r.body) || {}; } catch (e) { body = {}; }
