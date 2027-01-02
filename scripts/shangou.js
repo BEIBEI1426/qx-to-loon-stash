@@ -208,6 +208,24 @@ function postReq(url, body, headers) {
     } catch (e) { reject(String(e)); }
   });
 }
+function getReq(url, headers) {
+  return new Promise(function (resolve, reject) {
+    var done = function (err, resp, data) {
+      if (err) return reject(String(err));
+      resolve({ status: (resp && (resp.status || resp.statusCode)) || 0, headers: (resp && resp.headers) || {}, body: data || '' });
+    };
+    try {
+      if (typeof $task !== 'undefined' && $task.fetch) {
+        $task.fetch({ url: url, method: 'GET', headers: headers })
+          .then(function (r) { done(null, r, r.body); }, function (e) { done(e || 'fetch error'); });
+      } else if (typeof $httpClient !== 'undefined') {
+        $httpClient.get({ url: url, headers: headers }, done);
+      } else {
+        reject('没有可用的 HTTP 客户端');
+      }
+    } catch (e) { reject(String(e)); }
+  });
+}
 
 /* ---------- 会话 ---------- */
 function Session(acc) {
@@ -292,14 +310,19 @@ Session.prototype.call = function (api, ver, data, opt) {
   var url = 'https://' + HOST + '/h5/' + api + '/' + ver + '/' + SUBVER + '/?' + qs;
   var hh = this.headers();
   if (o.asac) hh.asac = o.asac;
-  hh['x-eleme-requestid'] = randHex(16) + '|' + t;
-  return postReq(url, '', hh).then(function (r) {
+  hh['x-eleme-requestid'] = randHex(32) + '|' + t;
+  var parse = function (r) {
     self.absorb(r.headers);
     var body = {};
     try { body = JSON.parse(r.body) || {}; } catch (e) { body = {}; }
     var ret = Array.isArray(body.ret) ? (body.ret[0] || '') : String(body.ret || '');
     var d = (body.data && body.data.data) || body.data || {};
     return { ok: ret.indexOf('SUCCESS') === 0, ret: ret, data: d };
+  };
+  return postReq(url, '', hh).then(function (r) {
+    var res = parse(r);
+    if (res.ok || !/CLIENT_PARAM_ALADDIN/i.test(res.ret)) return res;
+    return getReq(url, hh).then(parse).catch(function () { return res; });
   });
 };
 function num() {
