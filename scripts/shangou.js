@@ -275,6 +275,20 @@ function num() {
   }
   return 0;
 }
+/* 余额：不同版本字段路径不一样，递归找 key 里带 STAR 且带 amount 的对象 */
+function findStar(node, depth) {
+  if (!node || typeof node !== 'object' || (depth || 0) > 6) return null;
+  for (var k in node) {
+    if (!Object.prototype.hasOwnProperty.call(node, k)) continue;
+    var v = node[k];
+    if (v && typeof v === 'object') {
+      if (/star/i.test(k) && v.amount !== undefined && isFinite(Number(v.amount))) return Number(v.amount);
+      var hit = findStar(v, (depth || 0) + 1);
+      if (hit !== null) return hit;
+    }
+  }
+  return null;
+}
 
 /* ---------- 抓包分支 ---------- */
 if (typeof $request !== 'undefined' && $request) {
@@ -327,7 +341,8 @@ else {
         cpnCodes: JSON.stringify(CPN)
       }).then(function (home) {
         var lh = home.data || {};
-        var star = Number((((lh.property || {}).data || {}).STAR || {}).amount || 0);
+        var star = findStar(lh, 0);
+        if (star === null) star = Number((((lh.property || {}).data || {}).STAR || {}).amount || 0);
         out.push('⭐ 幸运星 ' + star);
         return s.call(A_SIGN_QUERY, '1.0', { bizScene: BIZ, latitude: s.lat, longitude: s.lng }, ASAC_PAGEVIEW);
       }).then(function (sq) {

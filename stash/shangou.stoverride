@@ -29,5 +29,5 @@ cron:
     timeout: 60
 script-providers:
   shangou:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/shangou.js?v2
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/shangou.js?v3
     interval: 86400
