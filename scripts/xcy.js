@@ -82,9 +82,10 @@ function wr(v, k) {
 function say(t, s, b) {
   try { $notify(t, s, b); } catch (e) { try { console.log(t + ' | ' + s + ' | ' + b); } catch (e2) {} }
 }
-function getJSON(url) {
+function getJSON(url, extraHeaders) {
   return new Promise(function (resolve, reject) {
     var headers = { 'User-Agent': UA, 'Accept': 'application/json' };
+    if (extraHeaders) for (var k in extraHeaders) headers[k] = extraHeaders[k];
     var done = function (err, resp, data) {
       if (err) return reject(String(err));
       try { resolve(JSON.parse(data)); } catch (e) { reject('返回不是 JSON: ' + String(data).slice(0, 100)); }
@@ -117,11 +118,12 @@ if (typeof $request !== 'undefined' && $request) {
       token: p.access_token || old.token || '',
       appId: p.app_id || old.appId || '',
       kdtId: p.kdt_id || old.kdtId || '',
-      checkinId: p.checkinId || old.checkinId || ''
+      checkinId: p.checkinId || old.checkinId || '',
+      cookie: (($request.headers || {}).cookie || ($request.headers || {}).Cookie || old.cookie || '')
     };
-    if (merged.token && JSON.stringify(merged) !== JSON.stringify(old)) {
+    if (merged.token && (merged.token !== old.token || merged.cookie !== old.cookie)) {
       wr(JSON.stringify(merged), K);
-      say('小菜园', '✅ Cookie 获取成功', 'token 已保存');
+      say('小菜园', '✅ Cookie 获取成功', 'token/cookie 已保存');
     }
   }
   $done({});
@@ -134,11 +136,12 @@ if (typeof $request !== 'undefined' && $request) {
       $done();
       return;
     }
+    var hdr = cfg.cookie ? { cookie: cfg.cookie } : {};
     var qs = 'app_id=' + encodeURIComponent(cfg.appId) + '&kdt_id=' + encodeURIComponent(cfg.kdtId) +
       '&access_token=' + encodeURIComponent(cfg.token);
     var needId = !cfg.checkinId;
     var first = needId
-      ? getJSON(BASE + 'check-in-info.json?' + qs).then(function (info) {
+      ? getJSON(BASE + 'check-in-info.json?' + qs, hdr).then(function (info) {
           var d = (info && info.data) || {};
           if (d.checkInId) {
             cfg.checkinId = String(d.checkInId);
@@ -149,10 +152,10 @@ if (typeof $request !== 'undefined' && $request) {
       : Promise.resolve(null);
     first.then(function () {
       var url = BASE + 'get_activity_by_yzuid_v2.json?checkinId=' + cfg.checkinId + '&' + qs;
-      return getJSON(url).then(function (act) {
+      return getJSON(url, hdr).then(function (act) {
         var d = (act && act.data) || {};
         if (d.isCheckin) return { done: true, days: d.continuesDay };
-        return getJSON(BASE + 'checkinV2.json?checkinId=' + cfg.checkinId + '&' + qs).then(function (r) {
+        return getJSON(BASE + 'checkinV2.json?checkinId=' + cfg.checkinId + '&' + qs, hdr).then(function (r) {
           var rd0 = (r && r.data) || {};
           if (r && r.code === 0 && rd0.success) {
             var list = rd0.list || [];
