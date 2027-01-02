@@ -309,9 +309,12 @@ Session.prototype.call = function (api, ver, data, opt) {
   var aladQs = '&platform=android&product=eleme&prodVersion=' + ALADDIN.prodVersion +
     '&ttid=' + encodeURIComponent(ALADDIN.ttid) +
     '&locationInfos=' + encodeURIComponent(ALADDIN.locationInfos || this.locInfo());
-  var aladBody = 'platform=android&product=eleme&prodVersion=' + ALADDIN.prodVersion +
-    '&ttid=' + encodeURIComponent(ALADDIN.ttid) +
-    '&locationInfos=' + encodeURIComponent(this.locInfo());
+  var formOf = function (payload) {
+    return 'data=' + encodeURIComponent(payload) +
+      '&platform=android&product=eleme&prodVersion=' + ALADDIN.prodVersion +
+      '&ttid=' + encodeURIComponent(ALADDIN.ttid) +
+      '&locationInfos=' + encodeURIComponent(self.locInfo());
+  };
   var parse = function (r) {
     self.absorb(r.headers);
     var jb = {};
@@ -335,7 +338,7 @@ Session.prototype.call = function (api, ver, data, opt) {
   var plans = [{ name: 'query', payload: mergedPayload, qs: o.aladdin ? aladQs : '', mode: 'post' }];
   if (o.aladdin) {
     plans.push({ name: 'query-get', payload: plans[0].payload, qs: aladQs, mode: 'get' });
-    plans.push({ name: 'form-body', payload: plans[0].payload, qs: aladQs, mode: 'post', body: aladBody });
+    plans.push({ name: 'form-body', payload: plans[0].payload, qs: aladQs, mode: 'post', body: formOf(plans[0].payload) });
     plans.push({ name: 'nested', payload: JSON.stringify(Object.assign({}, base, { aladdin: alad })), qs: '', mode: 'post' });
   }
   var run = function (i, last) {
@@ -346,7 +349,7 @@ Session.prototype.call = function (api, ver, data, opt) {
     return send.then(function (r) {
       var res = parse(r);
       if (res.ok) { self.variant = p.name; return res; }
-      if (!/CLIENT_PARAM_ALADDIN/i.test(res.ret)) { self.variant = p.name; return res; }
+      if (!/CLIENT_PARAM_ALADDIN|BIZPARAM_MISSED|PARAM_MISSED|缺少业务参数/i.test(res.ret)) { self.variant = p.name; return res; }
       return run(i + 1, res);
     }).catch(function () { return run(i + 1, last); });
   };
@@ -471,7 +474,7 @@ function runTasks(s, collId, out) {
     var ret = String((q && q.ret) || '');
     if (!q || !q.ok) {
       if (/USER_VALIDATE/.test(ret)) out.push('⚠️ 任务接口要人机验证（滑块），本轮跳过');
-      else out.push('任务查询失败：' + (ret || '无返回').slice(0, 60));
+      else out.push('任务查询失败：' + (ret || '无返回').slice(0, 70) + (s.variant ? '（通道 ' + s.variant + '）' : ''));
       return null;
     }
     var list = (q.data && q.data.mlist) || [];
