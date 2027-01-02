@@ -1,4 +1,4 @@
-name: 淘宝闪购 幸运星签到 v12 · @beiqiu88
+name: 淘宝闪购 幸运星签到 v13 · @beiqiu88
 desc: |-
   - 每天 09:30 自动签到（淘宝闪购 / 原饿了么「幸运星」互动中心），通知里报余额、奖励和任务进度
   - 首次需打开「淘宝」App →「淘宝闪购」（原饿了么）→「幸运星」一次，自动抓 cookie / x-umt / x-utdid / x-ele-ua
@@ -29,5 +29,5 @@ cron:
     timeout: 60
 script-providers:
   shangou:
-    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/shangou.js?v12
+    url: https://raw.githubusercontent.com/BEIBEI1426/qx-to-loon-stash/main/scripts/shangou.js?v13
     interval: 86400

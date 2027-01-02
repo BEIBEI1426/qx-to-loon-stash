@@ -341,6 +341,19 @@ Session.prototype.call = function (api, ver, data, opt) {
     plans.push({ name: 'query-get', payload: plans[0].payload, qs: aladQs, mode: 'get' });
     plans.push({ name: 'form-body', payload: plans[0].payload, qs: aladQs, mode: 'post', body: formOf(plans[0].payload) });
     plans.push({ name: 'nested', payload: JSON.stringify(Object.assign({}, base, { aladdin: alad })), qs: '', mode: 'post' });
+    if (o.bizId) {
+      // missionCollectionId 位置试探：平铺 collectionId / 塞进 aladdin
+      plans.push({
+        name: 'nested-collection',
+        payload: JSON.stringify(Object.assign({}, base, { aladdin: alad, collectionId: o.bizId })),
+        qs: '', mode: 'post'
+      });
+      plans.push({
+        name: 'nested-alad-coll',
+        payload: JSON.stringify(Object.assign({}, base, { aladdin: Object.assign({}, alad, { missionCollectionId: o.bizId }) })),
+        qs: '', mode: 'post'
+      });
+    }
   }
   self.trace = [];
   var run = function (i, last) {
@@ -406,7 +419,7 @@ function taskQuery(s, collId) {
     locationInfos: s.locInfo(),
     missionCollectionId: collId,
     launchChannels: '[]'
-  }, { aladdin: true, extraQs: '&missionCollectionId=' + encodeURIComponent(collId) });
+  }, { aladdin: true, bizId: collId, extraQs: '&missionCollectionId=' + encodeURIComponent(collId) });
 }
 function doPageview(s, task, collId) {
   var kv = (task.actionConfig || {}).actionValue || {};
@@ -478,7 +491,7 @@ function runTasks(s, collId, out) {
     if (!q || !q.ok) {
       if (/USER_VALIDATE/.test(ret)) out.push('⚠️ 任务接口要人机验证（滑块），本轮跳过');
       else {
-        out.push('任务查询失败：' + (ret || '无返回').slice(0, 40));
+        out.push('任务查询失败：' + (ret || '无返回').slice(0, 40) + ' 集合=' + collId);
         if (s.trace && s.trace.length) out.push('通道明细：' + s.trace.join(' | '));
       }
       return null;
